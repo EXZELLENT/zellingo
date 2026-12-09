@@ -1,0 +1,9 @@
+---
+import type { Lang } from '../i18n';
+interface Fact { label: Record<Lang, string>; value: Record<Lang, string> }
+interface Props { facts: Fact[]; lang: Lang }
+const { facts, lang } = Astro.props;
+---
+<dl class="facts">
+  {facts.map((f) => <div><dt>{f.label[lang]}</dt><dd>{f.value[lang]}</dd></div>)}
+</dl>

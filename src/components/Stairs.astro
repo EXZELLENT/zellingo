@@ -1,0 +1,8 @@
+---
+// The Sprachwerk picture: one step per level.
+interface Props { levels: string[]; label: string }
+const { levels, label } = Astro.props;
+---
+<ol class="stairs" aria-label={label} data-reveal style={`--n:${levels.length}`}>
+  {levels.map((lv, i) => <li style={`--i:${i}`}><span>{lv}</span></li>)}
+</ol>

@@ -1,0 +1,4 @@
+{
+  "_note": "Site-wide settings. web3formsKey: paste the real Web3Forms access key here. While it still says PLACEHOLDER the wish form on the Labs page does not send anything and tells the visitor so.",
+  "web3formsKey": "WEB3FORMS_ACCESS_KEY_PLACEHOLDER"
+}

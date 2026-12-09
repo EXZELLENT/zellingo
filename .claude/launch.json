@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "zellingo-fable", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "4403"], "port": 4403 }
+  ]
+}

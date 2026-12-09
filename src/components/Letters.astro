@@ -1,0 +1,11 @@
+---
+// Renders text as single letters so CSS can move them one by one.
+// Screen readers get the plain text; the letter spans are hidden from them.
+interface Props { text: string }
+const { text } = Astro.props;
+let i = 0;
+const words = text.split(' ').map((w) => [...w].map((ch) => ({ ch, i: i++ })));
+---
+<span class="sr-only">{text}</span><span class="letters" aria-hidden="true">{words.map((w, n) => (
+  <Fragment>{n > 0 ? ' ' : ''}<span class="w">{w.map((l) => <span class="l" style={`--i:${l.i}`}>{l.ch}</span>)}</span></Fragment>
+))}</span>

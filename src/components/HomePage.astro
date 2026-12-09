@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Letters from './Letters.astro';
+import Stairs from './Stairs.astro';
+import Clock from './Clock.astro';
+import Facts from './Facts.astro';
+import { copy, href, type Lang } from '../i18n';
+import labsData from '../data/labs.json';
+import wordsData from '../data/words.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].home;
+const tl = copy[lang].labs;
+const anchor = lang === 'de' ? 'labore' : 'labs';
+const words = wordsData.words.map((w) => ({
+  lang: w.lang, dir: w.dir, word: w.word, roman: w.roman, endonym: w.endonym, joined: w.joined ?? false,
+  name: w.name[lang], gloss: w.lang === 'de' ? t.glossSelf : t.gloss,
+}));
+const total = String(words.length).padStart(2, '0');
+const labs = labsData.labs.filter((l) => l.status === 'open');
+const lab = (id: string) => labs.find((l) => l.id === id);
+---
+<Base title={t.title} description={t.description} lang={lang} page="home" headerOnAccent>
+  <main id="main">
+    <section class="stage on-accent" data-stage data-words={JSON.stringify(words)} style={`--steps:${words.length - 1}`}>
+      <div class="stage__pin">
+        <div class="wrap stage__grid">
+          <div class="stage__head">
+            <h1 class="rise-now"><Letters text={t.h1} /></h1>
+            <p class="stage__lede">{t.lede}</p>
+          </div>
+          <div class="word-box" aria-hidden="true">
+            <span class="guides">
+              <span class="g g-cap"><b>{t.guides[0]}</b></span><span class="g g-x"><b>{t.guides[1]}</b></span><span class="g g-base"><b>{t.guides[2]}</b></span>
+            </span>
+            <span class="word" lang="de">{words[0].word}</span>
+          </div>
+          <p class="stage__note live-only" aria-hidden="true">
+            <span class="note__count">{t.sample} <span data-count>01</span> / {total}</span>
+            <span class="note__lang" data-endonym>{words[0].endonym}</span>
+            <span class="note__gloss" data-gloss>{words[0].gloss}</span>
+          </p>
+          <ol class="rail" aria-label={t.specimen}>
+            {words.map((w, i) => (
+              <li class:list={{ 'is-on': i === 0 }}>
+                <span class="rail__word" lang={w.lang} dir={w.dir}>{w.word}</span>
+                <span class="rail__meta"><span lang={w.lang}>{w.endonym}</span><span class="rail__roman">{w.endonym !== w.name ? ` · ${w.name}` : ''}{w.roman ? ` · ${w.roman}` : ''}</span></span>
+              </li>
+            ))}
+          </ol>
+          <p class="stage__hint live-only">
+            <span><span class="nudge" aria-hidden="true">↓</span> {t.hint}</span>
+            <a href={`#${anchor}`}>{t.skipStage}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <p class="statement">{t.intro}</p>
+    </section>
+
+    <section class="wrap section" id={anchor} aria-labelledby="house-h">
+      <div class="section__head">
+        <h2 id="house-h" class="rise" data-reveal><Letters text={t.houseH2} /></h2>
+        <p>{t.houseP}</p>
+      </div>
+      <div class="house">
+        <svg class="house__roof" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M1 109 L380 2 L1199 109 Z" />
+          <path d="M860 64 V26 H930 V74" />
+        </svg>
+        <div class="house__rooms">
+          {labs.map((l) => (
+            <article class:list={['room', `room--${l.visual}`, { 'on-accent': l.visual === 'stairs' }]}>
+              <div class="room__top">
+                <div>
+                  <h3>{l.name}</h3>
+                  <p class="room__kind">{l.kind[lang]}</p>
+                </div>
+                {l.visual === 'clock' && <Clock label={tl.clockAlt} />}
+              </div>
+              <p class="room__tag">{l.tagline[lang]}</p>
+              {l.visual === 'stairs' && l.levels && <Stairs levels={l.levels} label={tl.stairsAlt} />}
+              <Facts facts={l.facts.filter((f) => f.home)} lang={lang} />
+              <a class="btn" href={l.url}>{t.visit} {l.name} <span class="arrow" aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+          <div class="room room--free">
+            <h3>{t.freeH3}</h3>
+            <p>{t.freeP}</p>
+            <a class="link-arrow" href={href('labs', lang)}>{t.allLabs} <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section router" aria-labelledby="router-h">
+      <div class="section__head">
+        <h2 id="router-h" class="rise" data-reveal><Letters text={t.routerH2} /></h2>
+      </div>
+      <ul>
+        {t.router.map((r) => (
+          <li>
+            <a href={r.lab ? lab(r.lab)!.url : href('labs', lang)}>
+              <span class="router__say"><Letters text={r.say} /></span>
+              <span class="router__to"><b><span aria-hidden="true">{r.lab ? '↗' : '→'}</span> {r.to}</b><small>{r.note}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wrap section soon" aria-labelledby="soon-h">
+      <div class="soon__head">
+        <h2 id="soon-h" class="rise" data-reveal><Letters text={t.soonH2} /></h2>
+        <p>{t.soonP}</p>
+      </div>
+      <ul>
+        {t.soon.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}
+      </ul>
+    </section>
+  </main>
+  <script>
+    import '../scripts/stage.ts';
+  </script>
+</Base>

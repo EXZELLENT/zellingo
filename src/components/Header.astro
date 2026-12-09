@@ -1,0 +1,18 @@
+---
+import { copy, href, type Lang, type Page } from '../i18n';
+interface Props { lang: Lang; page: Page; onAccent?: boolean }
+const { lang, page, onAccent = false } = Astro.props;
+const t = copy[lang];
+const other: Lang = lang === 'de' ? 'en' : 'de';
+---
+<header class:list={['site-header', { 'on-accent': onAccent }]}>
+  <div class="wrap site-header__in">
+    <a class="logo" href={href('home', lang)} aria-label={t.nav.home} aria-current={page === 'home' ? 'page' : undefined}>
+      <span aria-hidden="true">{[...'Zellingo'].map((ch, i) => <span class="l" style={`--i:${i}`}>{ch}</span>)}</span>
+    </a>
+    <nav aria-label={t.nav.label}>
+      <a href={href('labs', lang)} aria-current={page === 'labs' ? 'page' : undefined}>{t.nav.labs}</a>
+      <a class="lang" href={href(page, other)} hreflang={other} lang={other} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,15 @@
+---
+// The Sprach Café picture: a clock face with the two café hours marked (17:00 to 19:00).
+interface Props { label: string }
+const { label } = Astro.props;
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+<svg class="clock" viewBox="0 0 200 200" role="img" aria-label={label} data-reveal>
+  <circle class="clock__face" cx="100" cy="100" r="96" />
+  <path class="clock__band" d="M141 171 A82 82 0 0 1 59 171" />
+  {ticks.map((a) => <line class="clock__tick" x1="100" y1="12" x2="100" y2={a % 90 === 0 ? 24 : 19} transform={`rotate(${a} 100 100)`} />)}
+  <g class="clock__hand"><line x1="100" y1="100" x2="100" y2="48" /></g>
+  <circle class="clock__pin" cx="100" cy="100" r="6" />
+  <text class="clock__num" x="131" y="152" text-anchor="middle">17</text>
+  <text class="clock__num" x="69" y="152" text-anchor="middle">19</text>
+</svg>

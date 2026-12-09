@@ -1,0 +1,46 @@
+{
+  "_note": "One entry per lab. The home page and the Labs page are both built from this file. status: open | planned. visual: stairs | clock. Only facts the owner has confirmed belong here.",
+  "labs": [
+    {
+      "id": "sprachwerk",
+      "status": "open",
+      "visual": "stairs",
+      "name": "Sprachwerk",
+      "url": "https://sprachwerk.exzellent.co",
+      "urlLabel": "sprachwerk.exzellent.co",
+      "kind": { "de": "Das Kurs-Labor", "en": "The course lab" },
+      "tagline": {
+        "de": "Deutsch lernen mit Ziel: Kurse von A1 bis C1, ausgerichtet auf die telc-Prüfung.",
+        "en": "German with a goal: courses from A1 to C1, built around the telc exam."
+      },
+      "levels": ["A1", "A2", "B1", "B2", "C1"],
+      "facts": [
+        { "home": false, "label": { "de": "Sprache", "en": "Language" }, "value": { "de": "Deutsch", "en": "German" } },
+        { "home": false, "label": { "de": "Niveaus", "en": "Levels" }, "value": { "de": "A1 bis C1", "en": "A1 to C1" } },
+        { "home": false, "label": { "de": "Prüfung im Blick", "en": "Exam in view" }, "value": { "de": "telc", "en": "telc" } },
+        { "home": true, "label": { "de": "Umfang", "en": "Course length" }, "value": { "de": "40 Stunden je Teilstufe", "en": "40 hours per sub-level" } },
+        { "home": true, "label": { "de": "Unter der Woche", "en": "Weekday track" }, "value": { "de": "4 Stunden pro Woche", "en": "4 hours a week" } },
+        { "home": true, "label": { "de": "Wochenend-intensiv", "en": "Weekend intensive" }, "value": { "de": "6 Stunden pro Woche", "en": "6 hours a week" } }
+      ]
+    },
+    {
+      "id": "sprachcafe",
+      "status": "open",
+      "visual": "clock",
+      "name": "Sprach Café",
+      "url": "https://sprachcafe.exzellent.co",
+      "urlLabel": "sprachcafe.exzellent.co",
+      "kind": { "de": "Das Gesprächs-Labor", "en": "The conversation lab" },
+      "tagline": {
+        "de": "Kostenlose Sprachcafé-Treffen: dazusetzen, zuhören, mitreden.",
+        "en": "Free language café meetups: pull up a chair, listen, join in."
+      },
+      "facts": [
+        { "home": true, "label": { "de": "Eintritt", "en": "Entry" }, "value": { "de": "kostenlos", "en": "free" } },
+        { "home": true, "label": { "de": "Zeit", "en": "Time" }, "value": { "de": "17:00 bis 19:00 Uhr", "en": "17:00 to 19:00" } },
+        { "home": true, "label": { "de": "Berlin", "en": "Berlin" }, "value": { "de": "Café Madame", "en": "Café Madame" } },
+        { "home": true, "label": { "de": "Cottbus", "en": "Cottbus" }, "value": { "de": "Cosmix", "en": "Cosmix" } }
+      ]
+    }
+  ]
+}
