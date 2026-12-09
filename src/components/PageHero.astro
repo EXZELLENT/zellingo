@@ -1,0 +1,12 @@
+---
+// The opening of every inner page: one very large word in violet, one sentence under it.
+// size: how long the longest word of the heading is, so it still fits a 375 px screen.
+import Letters from './Letters.astro';
+interface Props { h1: string; lede: string; size?: 'short' | 'mid' | 'long' }
+const { h1, lede, size = 'short' } = Astro.props;
+---
+<section class:list={['wrap', 'page-hero', `page-hero--${size}`]}>
+  <h1 class="rise-now"><Letters text={h1} /></h1>
+  <p class="page-hero__lede">{lede}</p>
+  <slot />
+</section>
