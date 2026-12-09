@@ -1,0 +1,4 @@
+{
+  "_note": "The Teachers page is built from this file. It stays empty until a teacher has agreed in writing to appear. Add one entry per teacher: { \"name\": \"\", \"lab\": \"sprachwerk\", \"languages\": { \"de\": \"\", \"en\": \"\" }, \"bio\": { \"de\": \"\", \"en\": \"\" }, \"photo\": \"\", \"consent\": true }. Entries without consent: true are never shown. photo is optional: a file name inside public/teachers/.",
+  "teachers": []
+}

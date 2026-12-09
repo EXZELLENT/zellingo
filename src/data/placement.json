@@ -1,0 +1,18 @@
+{
+  "_note": "The quick level check. Three questions per level, in rising order. `text` has one gap written as ___ ; `answer` is the position of the right option, counting from 0. Every wrong option must be wrong German, not just less usual: have a teacher check any change. A level counts as reached with 2 of 3 right.",
+  "passMark": 2,
+  "questions": [
+    { "level": "A1", "text": "Ich ___ aus Spanien.", "options": ["kommst", "komme", "kommt", "kommen"], "answer": 1 },
+    { "level": "A1", "text": "Wie ___ du?", "options": ["heißt", "heiße", "heißen", "heiß"], "answer": 0 },
+    { "level": "A1", "text": "Das ist ___ Buch.", "options": ["eine", "einen", "ein", "einer"], "answer": 2 },
+    { "level": "A2", "text": "Gestern ___ ich ins Kino gegangen.", "options": ["habe", "hat", "ist", "bin"], "answer": 3 },
+    { "level": "A2", "text": "Ich bleibe heute zu Hause, ___ ich krank bin.", "options": ["denn", "weil", "deshalb", "aber"], "answer": 1 },
+    { "level": "A2", "text": "Ich helfe ___ Freund beim Umzug.", "options": ["meinem", "meinen", "mein", "meiner"], "answer": 0 },
+    { "level": "B1", "text": "Wenn ich mehr Zeit ___, würde ich öfter kochen.", "options": ["habe", "hatte", "hätte", "haben"], "answer": 2 },
+    { "level": "B1", "text": "Das ist der Mann, ___ ich gestern geholfen habe.", "options": ["den", "dem", "der", "dessen"], "answer": 1 },
+    { "level": "B1", "text": "Je mehr ich übe, ___ besser spreche ich.", "options": ["als", "wie", "dann", "desto"], "answer": 3 },
+    { "level": "B2", "text": "Er tut so, ___ er alles wüsste.", "options": ["als ob", "damit", "obwohl", "sodass"], "answer": 0 },
+    { "level": "B2", "text": "Sie legt großen Wert ___ Pünktlichkeit.", "options": ["an", "für", "auf", "über"], "answer": 2 },
+    { "level": "B2", "text": "Dieser Vorschlag kommt für uns nicht in ___.", "options": ["Antwort", "Frage", "Meinung", "Bitte"], "answer": 1 }
+  ]
+}

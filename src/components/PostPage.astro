@@ -1,0 +1,35 @@
+---
+// One journal post.
+import Base from '../layouts/Base.astro';
+import { render } from 'astro:content';
+import { href, type Lang } from '../i18n';
+import { alternates, formatDate, type Post } from '../journal';
+interface Props { lang: Lang; post: Post }
+const { lang, post } = Astro.props;
+const { Content } = await render(post);
+const alt = await alternates(post);
+const t = {
+  de: { back: 'Alle Beiträge', kicker: 'Journal', next: 'Gleich ausprobieren:', play: 'Der, die oder das? spielen', test: 'Einstufungstest machen' },
+  en: { back: 'All posts', kicker: 'Journal', next: 'Try it right away:', play: 'Play der, die or das?', test: 'Take the placement test' },
+}[lang];
+---
+<Base title={`${post.data.title} | Zellingo`} description={post.data.description} lang={lang} page="journal" alt={alt} ogType="article">
+  <main id="main">
+    <article class="wrap post page-end">
+      <header class="post__head">
+        <p class="post__meta"><a href={href('journal', lang)}>{t.kicker}</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time></p>
+        <h1>{post.data.title}</h1>
+        <p class="post__lede">{post.data.description}</p>
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+      <p class="post__next">
+        <span>{t.next}</span>
+        <a class="link-arrow" href={href('play', lang)}>{t.play} <span aria-hidden="true">→</span></a>
+        <a class="link-arrow" href={href('test', lang)}>{t.test} <span aria-hidden="true">→</span></a>
+      </p>
+      <p class="post__back"><a class="link-arrow" href={href('journal', lang)}><span aria-hidden="true">←</span> {t.back}</a></p>
+    </article>
+  </main>
+</Base>

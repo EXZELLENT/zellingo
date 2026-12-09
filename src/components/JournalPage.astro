@@ -1,0 +1,40 @@
+---
+// Journal index: every post of this language, newest first.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import Letters from './Letters.astro';
+import { postHref, type Lang } from '../i18n';
+import { postsIn, postSlug, formatDate } from '../journal';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  de: { title: 'Journal: Nützliches zum Deutschlernen | Zellingo', description: 'Das Zellingo-Journal: kurze, geprüfte Beiträge zum Deutschlernen, von Artikelregeln bis zum ersten Besuch im Sprachcafé.',
+    h1: 'Journal', lede: 'Kurze Beiträge, die beim Lernen wirklich helfen. Lieber wenige und richtig als viele.', list: 'Beiträge', read: 'Lesen', empty: 'Noch keine Beiträge.' },
+  en: { title: 'Journal: useful notes for learning German | Zellingo', description: 'The Zellingo journal: short, checked posts about learning German, from article rules to a first visit to a language café.',
+    h1: 'Journal', lede: 'Short posts that really help with learning. Rather few and right than many.', list: 'Posts', read: 'Read', empty: 'No posts yet.' },
+}[lang];
+const posts = await postsIn(lang);
+---
+<Base title={t.title} description={t.description} lang={lang} page="journal">
+  <main id="main">
+    <PageHero h1={t.h1} lede={t.lede} />
+    <section class="wrap page-end" aria-label={t.list}>
+      {posts.length === 0 ? <p class="empty">{t.empty}</p> : (
+        <ul class="posts">
+          {posts.map((p) => (
+            <li>
+              <a href={postHref(lang, postSlug(p))}>
+                <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date, lang)}</time>
+                <span class="posts__body">
+                  <span class="posts__title"><Letters text={p.data.title} /></span>
+                  <span class="posts__desc">{p.data.description}</span>
+                </span>
+                <span class="posts__go"><span aria-hidden="true">→</span> {t.read}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </main>
+</Base>

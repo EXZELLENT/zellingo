@@ -1,0 +1,27 @@
+{
+  "_note": "The Languages page is built from this file. One entry in `languages` per language, one entry in `offers` per thing a lab offers in that language. status: now | planned. Only list a planned offer once the owner has decided it: the page shows a wish link while there are none. levels: the CEFR levels the offer covers; leave it empty and set allLevels to true for offers that are not split by level.",
+  "levels": ["A1", "A2", "B1", "B2", "C1"],
+  "languages": [
+    { "id": "de", "name": { "de": "Deutsch", "en": "German" } }
+  ],
+  "offers": [
+    {
+      "language": "de",
+      "lab": "sprachwerk",
+      "status": "now",
+      "levels": ["A1", "A2", "B1", "B2", "C1"],
+      "allLevels": false,
+      "format": { "de": "Kurs, ausgerichtet auf die telc-Prüfung", "en": "Course, built around the telc exam" },
+      "note": { "de": "40 Stunden je Teilstufe, unter der Woche oder am Wochenende intensiv.", "en": "40 hours per sub-level, on weekdays or as a weekend intensive." }
+    },
+    {
+      "language": "de",
+      "lab": "sprachcafe",
+      "status": "now",
+      "levels": [],
+      "allLevels": true,
+      "format": { "de": "Gesprächstreff, kostenlos", "en": "Conversation meetup, free" },
+      "note": { "de": "Kein Kurs mit Stufen: Laut Sprach Café ist jedes Niveau willkommen. 17 bis 19 Uhr in Berlin und Cottbus.", "en": "Not a course with levels: Sprach Café says every level is welcome. 17:00 to 19:00 in Berlin and Cottbus." }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+---
+// Play: a taster of a German word game. Der, die or das? Nouns come from src/data/nouns.json.
+// The streak is kept in this browser only (localStorage). Without scripts the word list is still readable.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { href, postHref, type Lang } from '../i18n';
+import data from '../data/nouns.json';
+import labsData from '../data/labs.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  de: {
+    title: 'Spielen: der, die oder das? | Zellingo',
+    description: 'Ein kleines deutsches Wortspiel zum Ausprobieren: der, die oder das? Mit Serienzähler im Browser und einem Link zu den Spielen im Sprachwerk.',
+    h1: 'Spielen',
+    lede: 'Eine Kostprobe: Welcher Artikel gehört zum Wort? Jede richtige Antwort verlängert deine Serie.',
+    gameLabel: 'Wortspiel: der, die oder das?', ask: 'Der, die oder das?', articles: 'Artikel wählen',
+    streak: 'Serie', best: 'Rekord', next: 'Nächstes Wort',
+    right: 'Richtig:', wrong: 'Nicht ganz. Richtig ist:', english: 'Englisch',
+    rules: {
+      ung: 'Wörter auf -ung sind fast immer „die“.', heit: 'Wörter auf -heit sind „die“.', chen: 'Verkleinerungen auf -chen sind „das“.',
+      day: 'Wochentage sind „der“.', season: 'Jahreszeiten sind „der“.', compound: 'Bei zusammengesetzten Wörtern entscheidet der letzte Teil.',
+    },
+    stored: 'Serie und Rekord liegen nur in diesem Browser. Wir sehen sie nicht.',
+    reset: 'Rekord löschen',
+    noscript: 'Das Spiel braucht JavaScript. Die Wörter mit ihren Artikeln findest du unten in der Liste.',
+    listH2: 'Alle Wörter dieser Kostprobe', listP: (n: number) => `${n} Wörter, nach Artikel geordnet.`,
+    moreH2: 'Lust auf mehr?',
+    moreP: 'Das war nur ein Vorgeschmack. Weitere Spiele findest du im Sprachwerk.',
+    moreLink: 'Zu den Spielen im Sprachwerk',
+    rulesP: 'Warum „die Zeitung“, aber „das Mädchen“? Drei Regeln helfen fast immer.',
+    rulesLink: 'Zum Journal-Beitrag',
+  },
+  en: {
+    title: 'Play: der, die or das? | Zellingo',
+    description: 'A small German word game to try: der, die or das? With a streak counter in your browser and a link to the games at Sprachwerk.',
+    h1: 'Play',
+    lede: 'A taster: which article goes with the word? Every right answer makes your streak longer.',
+    gameLabel: 'Word game: der, die or das?', ask: 'Der, die or das?', articles: 'Choose the article',
+    streak: 'Streak', best: 'Best', next: 'Next word',
+    right: 'Right:', wrong: 'Not quite. It is:', english: 'English',
+    rules: {
+      ung: 'Words ending in -ung are almost always “die”.', heit: 'Words ending in -heit are “die”.', chen: 'Diminutives ending in -chen are “das”.',
+      day: 'Days of the week are “der”.', season: 'Seasons are “der”.', compound: 'In compound words the last part decides.',
+    },
+    stored: 'Streak and best score stay in this browser only. We do not see them.',
+    reset: 'Clear best score',
+    noscript: 'The game needs JavaScript. You will find the words with their articles in the list below.',
+    listH2: 'Every word in this taster', listP: (n: number) => `${n} words, sorted by article.`,
+    moreH2: 'Want more?',
+    moreP: 'This was only a taste. You will find more games at Sprachwerk.',
+    moreLink: 'Go to the Sprachwerk games',
+    rulesP: 'Why “die Zeitung” but “das Mädchen”? Three rules help almost every time.',
+    rulesLink: 'Read the journal post',
+  },
+}[lang];
+const werk = labsData.labs.find((l) => l.id === 'sprachwerk')!;
+const articles = ['der', 'die', 'das'] as const;
+const first = data.nouns[0];
+const postSlug = { de: 'der-die-das-drei-regeln', en: 'der-die-das-three-rules' }[lang];
+---
+<Base title={t.title} description={t.description} lang={lang} page="play">
+  <main id="main">
+    <PageHero h1={t.h1} lede={t.lede} />
+
+    <section class="wrap game-wrap">
+      <noscript><p class="note">{t.noscript}</p></noscript>
+      <div class="game on-accent" role="group" aria-label={t.gameLabel} data-game data-nouns={JSON.stringify(data.nouns)}
+        data-right={t.right} data-wrong={t.wrong} data-english={t.english} data-rules={JSON.stringify(t.rules)}>
+        <dl class="game__score">
+          <div><dt>{t.streak}</dt><dd data-streak>0</dd></div>
+          <div><dt>{t.best}</dt><dd data-best>0</dd></div>
+        </dl>
+        <p class="game__ask" id="game-ask">{t.ask}</p>
+        <div class="game__stage" lang="de">
+          <span class="game__art" data-art aria-hidden="true"></span>
+          <div class="word-box">
+            <span class="guides" aria-hidden="true"><span class="g g-cap"></span><span class="g g-x"></span><span class="g g-base"></span></span>
+            <span class="word"><span class="sr-only" data-word-text>{first.word}</span><span aria-hidden="true" data-word>{first.word}</span></span>
+          </div>
+        </div>
+        <div class="game__articles" role="group" aria-label={t.articles}>
+          {articles.map((a) => <button type="button" lang="de" data-article={a}>{a}</button>)}
+        </div>
+        <div class="game__after">
+          <p class="game__feedback" role="status" data-feedback></p>
+          <button class="btn" type="button" data-next hidden>{t.next} <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="game__stored">{t.stored} <button type="button" class="game__reset" data-reset>{t.reset}</button></p>
+      </div>
+    </section>
+
+    <section class="wrap section game-more">
+      <div>
+        <h2>{t.moreH2}</h2>
+        <p>{t.moreP}</p>
+        <a class="btn" href={werk.gamesUrl}>{t.moreLink} <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <p>{t.rulesP}</p>
+        <a class="link-arrow" href={postHref(lang, postSlug)}>{t.rulesLink} <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="wrap page-end">
+      <details class="wordlist">
+        <summary><h2>{t.listH2}</h2><span>{t.listP(data.nouns.length)}</span></summary>
+        <div class="wordlist__cols" lang="de">
+          {articles.map((a) => (
+            <div>
+              <h3>{a}</h3>
+              <ul>{data.nouns.filter((x) => x.article === a).map((x) => <li>{a} {x.word}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
+  </main>
+  <script>
+    import '../scripts/game.ts';
+  </script>
+</Base>

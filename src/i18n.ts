@@ -1,19 +1,39 @@
 // Copy and routes for both languages. Facts about the labs live in src/data/labs.json.
 export type Lang = 'de' | 'en';
-export type Page = 'home' | 'labs';
+export type Page = 'home' | 'labs' | 'languages' | 'test' | 'play' | 'teachers' | 'journal' | 'contact';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const routes: Record<Page, Record<Lang, string>> = {
   home: { de: '/', en: '/en/' },
   labs: { de: '/labore/', en: '/en/labs/' },
+  languages: { de: '/sprachen/', en: '/en/languages/' },
+  test: { de: '/einstufungstest/', en: '/en/placement-test/' },
+  play: { de: '/spielen/', en: '/en/play/' },
+  teachers: { de: '/lehrkraefte/', en: '/en/teachers/' },
+  journal: { de: '/journal/', en: '/en/journal/' },
+  contact: { de: '/kontakt/', en: '/en/contact/' },
 };
+/** Pages in the order of the header navigation. */
+export const navPages = ['labs', 'languages', 'test', 'play', 'teachers', 'journal', 'contact'] as const;
 export const href = (page: Page, lang: Lang, hash = '') => base + routes[page][lang] + hash;
+/** A journal post lives under the journal index of its language. */
+export const postHref = (lang: Lang, slug: string) => `${base}${routes.journal[lang]}${slug}/`;
+/** Legal pages are shared by the whole family and live on the group site. */
+export const legal = { impressum: 'https://exzellentgruppe.de/impressum', privacy: 'https://exzellentgruppe.de/datenschutz' };
 export const asset = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 
 export const copy = {
   de: {
     skip: 'Zum Inhalt springen',
-    nav: { label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', labs: 'Labore', other: 'English', otherLabel: 'English: switch language' },
+    nav: { label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', menu: 'Menü', other: 'English', otherLabel: 'English: switch language',
+      labs: 'Labore', languages: 'Sprachen', test: 'Einstufungstest', play: 'Spielen', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' },
+    form: {
+      pending: 'Das Formular ist noch nicht freigeschaltet. Deine Nachricht wurde nicht gesendet. Bitte versuch es später noch einmal.',
+      ok: 'Danke! Deine Nachricht ist angekommen.',
+      fail: 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal.',
+      privacy: 'Deine Angaben nutzen wir nur, um deine Nachricht zu bearbeiten.',
+      privacyLink: 'Datenschutz',
+    },
     home: {
       title: 'Zellingo: Jede Sprache ist ein Labor',
       description: 'Zellingo ist das Zuhause aller Sprachlabore von Exzellent: Sprachwerk für Deutschkurse von A1 bis C1 und das kostenlose Sprach Café in Berlin und Cottbus.',
@@ -33,22 +53,29 @@ export const copy = {
       freeH3: 'Noch frei.',
       freeP: 'Weitere Sprachen und Formate ziehen nach und nach als Labore ein.',
       allLabs: 'Alle Labore ansehen',
-      routerH2: 'Was hast du vor?',
-      router: [
-        { say: 'Ich brauche ein Deutsch-Zertifikat.', to: 'Sprachwerk', note: 'Kurse A1 bis C1, auf telc ausgerichtet', lab: 'sprachwerk' },
-        { say: 'Ich will einfach reden.', to: 'Sprach Café', note: 'kostenlos, 17 bis 19 Uhr, Berlin und Cottbus', lab: 'sprachcafe' },
-        { say: 'Ich schaue mich erst einmal um.', to: 'Alle Labore', note: 'beide Labore im Überblick', lab: '' },
-      ],
-      soonH2: 'Das Haus wird noch eingerichtet.',
-      soonP: 'Diese Räume sind in Arbeit. Bis sie fertig sind, findest du alles Wichtige direkt in den Laboren.',
-      soon: [
-        ['Sprachen', 'nach Sprache und Niveau filtern'],
-        ['Einstufungstest', 'herausfinden, wo du stehst'],
-        ['Spielen', 'ein Wortspiel zum Ausprobieren'],
-        ['Lehrkräfte', 'die Menschen hinter den Laboren'],
-        ['Journal', 'Notizen aus den Laboren'],
-        ['Kontakt', 'schreib uns'],
-      ],
+      chooser: {
+        h2: 'Welches Labor?',
+        p: 'Sag, was du vorhast. Ein Link bringt dich an die richtige Tür.',
+        legend: 'Was hast du vor?',
+        idle: 'Wähl links einen Satz. Hier erscheint deine Tür.',
+        options: [
+          { say: 'Ich brauche ein Deutsch-Zertifikat.', to: 'sprachwerk', answer: 'Dann ins Sprachwerk: Kurse von A1 bis C1, ausgerichtet auf die telc-Prüfung.', cta: 'Zu Sprachwerk' },
+          { say: 'Ich will Deutsch Stufe für Stufe lernen.', to: 'sprachwerk', answer: 'Dann ins Sprachwerk: 40 Stunden je Teilstufe, unter der Woche mit 4 Stunden oder am Wochenende intensiv mit 6 Stunden pro Woche.', cta: 'Zu Sprachwerk' },
+          { say: 'Ich will einfach reden.', to: 'sprachcafe', answer: 'Dann ins Sprach Café: kostenlos, von 17 bis 19 Uhr, in Berlin im Café Madame und in Cottbus im Cosmix.', cta: 'Zum Sprach Café' },
+          { say: 'Ich weiß nicht, wo ich stehe.', to: 'test', answer: 'Dann zuerst zum Einstufungstest: zwölf kurze Fragen zeigen dir ungefähr dein Niveau. Eine Orientierung, kein offizieller Test.', cta: 'Zum Einstufungstest' },
+          { say: 'Ich will eine andere Sprache lernen.', to: 'wish', answer: 'Dafür gibt es noch kein Labor. Sag uns, welche Sprache dir fehlt, dann wissen wir, was als Nächstes einzieht.', cta: 'Sprache wünschen' },
+        ],
+      },
+      roomsH2: 'Noch mehr Räume im Haus.',
+      roomsP: 'Neben den Laboren gibt es Räume zum Nachschauen, Ausprobieren und Nachlesen.',
+      rooms: {
+        languages: 'welche Sprache, welches Niveau',
+        test: 'zwölf Fragen zur Orientierung',
+        play: 'der, die oder das?',
+        teachers: 'die Menschen hinter den Laboren',
+        journal: 'Nützliches zum Deutschlernen',
+        contact: 'schreib uns',
+      },
     },
     labs: {
       title: 'Labore: Sprachwerk und Sprach Café | Zellingo',
@@ -83,7 +110,15 @@ export const copy = {
   },
   en: {
     skip: 'Skip to content',
-    nav: { label: 'Main navigation', home: 'Zellingo, to the home page', labs: 'Labs', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln' },
+    nav: { label: 'Main navigation', home: 'Zellingo, to the home page', menu: 'Menu', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln',
+      labs: 'Labs', languages: 'Languages', test: 'Placement test', play: 'Play', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' },
+    form: {
+      pending: 'This form is not switched on yet. Your message was not sent. Please try again later.',
+      ok: 'Thank you! Your message has arrived.',
+      fail: 'Sorry, that did not work. Please try again later.',
+      privacy: 'We use what you enter only to handle your message.',
+      privacyLink: 'Privacy',
+    },
     home: {
       title: 'Zellingo: every language is a lab',
       description: 'Zellingo is the home of every Exzellent language lab: Sprachwerk for German courses from A1 to C1, and the free Sprach Café in Berlin and Cottbus.',
@@ -103,22 +138,29 @@ export const copy = {
       freeH3: 'Still free.',
       freeP: 'More languages and formats will move in as labs, one by one.',
       allLabs: 'See all labs',
-      routerH2: 'What are you up to?',
-      router: [
-        { say: 'I need a German certificate.', to: 'Sprachwerk', note: 'courses A1 to C1, built around telc', lab: 'sprachwerk' },
-        { say: 'I just want to talk.', to: 'Sprach Café', note: 'free, 17:00 to 19:00, Berlin and Cottbus', lab: 'sprachcafe' },
-        { say: 'I would like to look around first.', to: 'All labs', note: 'both labs at a glance', lab: '' },
-      ],
-      soonH2: 'The house is still being furnished.',
-      soonP: 'These rooms are in the works. Until they are ready, you will find everything important in the labs themselves.',
-      soon: [
-        ['Languages', 'filter by language and level'],
-        ['Placement test', 'find out where you stand'],
-        ['Play', 'a word game to try'],
-        ['Teachers', 'the people behind the labs'],
-        ['Journal', 'notes from the labs'],
-        ['Contact', 'write to us'],
-      ],
+      chooser: {
+        h2: 'Which lab?',
+        p: 'Say what you are up to. One link takes you to the right door.',
+        legend: 'What are you up to?',
+        idle: 'Pick a sentence on the left. Your door appears here.',
+        options: [
+          { say: 'I need a German certificate.', to: 'sprachwerk', answer: 'Then Sprachwerk: courses from A1 to C1, built around the telc exam.', cta: 'Go to Sprachwerk' },
+          { say: 'I want to learn German step by step.', to: 'sprachwerk', answer: 'Then Sprachwerk: 40 hours per sub-level, on weekdays at 4 hours a week or as a weekend intensive at 6 hours a week.', cta: 'Go to Sprachwerk' },
+          { say: 'I just want to talk.', to: 'sprachcafe', answer: 'Then Sprach Café: free, from 17:00 to 19:00, in Berlin at Café Madame and in Cottbus at Cosmix.', cta: 'Go to Sprach Café' },
+          { say: 'I do not know where I stand.', to: 'test', answer: 'Then start with the placement test: twelve short questions show you roughly where you are. A quick orientation, not an official test.', cta: 'Take the placement test' },
+          { say: 'I want to learn a different language.', to: 'wish', answer: 'There is no lab for that yet. Tell us which language you are missing, so we know what moves in next.', cta: 'Wish for a language' },
+        ],
+      },
+      roomsH2: 'More rooms in the house.',
+      roomsP: 'Next to the labs there are rooms for looking things up, trying things out and reading.',
+      rooms: {
+        languages: 'which language, which level',
+        test: 'twelve questions for orientation',
+        play: 'der, die or das?',
+        teachers: 'the people behind the labs',
+        journal: 'useful notes for learning German',
+        contact: 'write to us',
+      },
     },
     labs: {
       title: 'Labs: Sprachwerk and Sprach Café | Zellingo',

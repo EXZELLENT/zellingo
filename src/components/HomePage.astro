@@ -4,7 +4,8 @@ import Letters from './Letters.astro';
 import Stairs from './Stairs.astro';
 import Clock from './Clock.astro';
 import Facts from './Facts.astro';
-import { copy, href, type Lang } from '../i18n';
+import Chooser from './Chooser.astro';
+import { copy, href, navPages, type Lang } from '../i18n';
 import labsData from '../data/labs.json';
 import wordsData from '../data/words.json';
 interface Props { lang: Lang }
@@ -18,7 +19,7 @@ const words = wordsData.words.map((w) => ({
 }));
 const total = String(words.length).padStart(2, '0');
 const labs = labsData.labs.filter((l) => l.status === 'open');
-const lab = (id: string) => labs.find((l) => l.id === id);
+const rooms = navPages.filter((p) => p !== 'labs');
 ---
 <Base title={t.title} description={t.description} lang={lang} page="home" headerOnAccent>
   <main id="main">
@@ -95,29 +96,17 @@ const lab = (id: string) => labs.find((l) => l.id === id);
       </div>
     </section>
 
-    <section class="wrap section router" aria-labelledby="router-h">
-      <div class="section__head">
-        <h2 id="router-h" class="rise" data-reveal><Letters text={t.routerH2} /></h2>
-      </div>
-      <ul>
-        {t.router.map((r) => (
-          <li>
-            <a href={r.lab ? lab(r.lab)!.url : href('labs', lang)}>
-              <span class="router__say"><Letters text={r.say} /></span>
-              <span class="router__to"><b><span aria-hidden="true">{r.lab ? '↗' : '→'}</span> {r.to}</b><small>{r.note}</small></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Chooser lang={lang} />
 
-    <section class="wrap section soon" aria-labelledby="soon-h">
-      <div class="soon__head">
-        <h2 id="soon-h" class="rise" data-reveal><Letters text={t.soonH2} /></h2>
-        <p>{t.soonP}</p>
+    <section class="wrap section rooms" aria-labelledby="rooms-h">
+      <div class="rooms__head">
+        <h2 id="rooms-h" class="rise" data-reveal><Letters text={t.roomsH2} /></h2>
+        <p>{t.roomsP}</p>
       </div>
       <ul>
-        {t.soon.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}
+        {rooms.map((p) => (
+          <li><a href={href(p, lang)}><b>{copy[lang].nav[p]} <span aria-hidden="true">→</span></b><span>{t.rooms[p]}</span></a></li>
+        ))}
       </ul>
     </section>
   </main>

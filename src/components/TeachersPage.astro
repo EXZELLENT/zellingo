@@ -1,0 +1,80 @@
+---
+// Teachers: built from src/data/teachers.json. Only people who have agreed to appear are shown,
+// so until the owner adds someone the page says honestly that it is still empty.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { href, asset, type Lang } from '../i18n';
+import data from '../data/teachers.json';
+import labsData from '../data/labs.json';
+interface Teacher { name: string; lab?: string; languages?: Record<Lang, string>; bio?: Record<Lang, string>; photo?: string; consent?: boolean }
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  de: {
+    title: 'Lehrkräfte | Zellingo',
+    description: 'Hier stellen wir die Lehrkräfte der Zellingo-Labore vor: nur echte Menschen und nur mit ihrer Einwilligung.',
+    h1: 'Lehrkräfte',
+    lede: 'Die Menschen, die in den Laboren unterrichten.',
+    emptyH2: 'Hier ist noch niemand zu sehen.',
+    emptyP: 'Wir stellen unsere Lehrkräfte hier vor, sobald sie zugestimmt haben: mit Namen, Sprachen und Labor. Bis dahin zeigen wir lieber eine leere Seite als erfundene Gesichter.',
+    rulesH2: 'Was hier stehen wird',
+    rules: ['Nur Menschen, die wirklich in einem Labor unterrichten.', 'Nur mit ihrer ausdrücklichen Einwilligung, die sie jederzeit zurücknehmen können.', 'Keine Agenturfotos und keine erfundenen Zitate.'],
+    meanwhile: 'Wer unterrichtet, erfährst du bis dahin direkt im Labor.',
+    labs: 'Zu den Laboren', contact: 'Frage stellen',
+    teaches: 'Unterrichtet', in: 'Labor',
+  },
+  en: {
+    title: 'Teachers | Zellingo',
+    description: 'This is where we introduce the teachers of the Zellingo labs: real people only, and only with their consent.',
+    h1: 'Teachers',
+    lede: 'The people who teach in the labs.',
+    emptyH2: 'Nobody to see here yet.',
+    emptyP: 'We will introduce our teachers here once they have agreed: with name, languages and lab. Until then we would rather show an empty page than invented faces.',
+    rulesH2: 'What will appear here',
+    rules: ['Only people who really teach in a lab.', 'Only with their explicit consent, which they can withdraw at any time.', 'No agency photos and no invented quotes.'],
+    meanwhile: 'Until then, each lab tells you who teaches there.',
+    labs: 'See the labs', contact: 'Ask a question',
+    teaches: 'Teaches', in: 'Lab',
+  },
+}[lang];
+const teachers = (data.teachers as Teacher[]).filter((p) => p.consent === true);
+const labName = (id?: string) => labsData.labs.find((l) => l.id === id)?.name;
+---
+<Base title={t.title} description={t.description} lang={lang} page="teachers">
+  <main id="main">
+    <PageHero h1={t.h1} lede={t.lede} size="mid" />
+    <section class="wrap page-end teachers">
+      {teachers.length === 0 ? (
+        <div class="empty">
+          <h2>{t.emptyH2}</h2>
+          <p>{t.emptyP}</p>
+        </div>
+      ) : (
+        <ul class="teachers__list">
+          {teachers.map((p) => (
+            <li>
+              {p.photo && <img src={asset(`teachers/${p.photo}`)} alt="" width="160" height="160" loading="lazy" />}
+              <div>
+                <h2>{p.name}</h2>
+                <dl class="facts">
+                  {p.languages && <div><dt>{t.teaches}</dt><dd>{p.languages[lang]}</dd></div>}
+                  {labName(p.lab) && <div><dt>{t.in}</dt><dd>{labName(p.lab)}</dd></div>}
+                </dl>
+                {p.bio && <p>{p.bio[lang]}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="teachers__rules">
+        <h2>{t.rulesH2}</h2>
+        <ul>{t.rules.map((r) => <li>{r}</li>)}</ul>
+        <p>{t.meanwhile}</p>
+        <p class="teachers__links">
+          <a class="btn" href={href('labs', lang)}>{t.labs} <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href={href('contact', lang)}>{t.contact} <span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>

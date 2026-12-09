@@ -1,0 +1,110 @@
+---
+// Contact: one Web3Forms form. The access key comes from src/data/site.json; while it is still the
+// placeholder the form has no action and src/scripts/form.ts tells the visitor that nothing was sent.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { copy, href, legal, type Lang } from '../i18n';
+import site from '../data/site.json';
+import labsData from '../data/labs.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = copy[lang].form;
+const t = {
+  de: {
+    title: 'Kontakt | Zellingo',
+    description: 'Schreib Zellingo: Fragen zu den Laboren, zu einer neuen Sprache oder zur Seite. Fragen zu Kursen und Terminen beantworten die Labore direkt.',
+    h1: 'Kontakt',
+    lede: 'Schreib uns. Manche Fragen sind im Labor selbst schneller beantwortet.',
+    whereH2: 'Wohin mit welcher Frage?',
+    where: [
+      { q: 'Kurse, Einstufung, Anmeldung', a: 'direkt beim Sprachwerk', lab: 'sprachwerk' },
+      { q: 'Termine und Plätze im Sprach Café', a: 'direkt beim Sprach Café', lab: 'sprachcafe' },
+      { q: 'Eine Sprache, die noch fehlt', a: 'über das Wunschformular', lab: 'wish' },
+      { q: 'Alles andere', a: 'über das Formular auf dieser Seite', lab: '' },
+    ],
+    formH2: 'Nachricht an Zellingo',
+    name: 'Dein Name', email: 'E-Mail', emailHint: 'Damit wir dir antworten können.',
+    topic: 'Worum geht es?', topics: ['Allgemeine Frage', 'Sprachwerk', 'Sprach Café', 'Diese Website'],
+    message: 'Deine Nachricht', send: 'Nachricht senden', subject: 'Zellingo: Nachricht über das Kontaktformular',
+    required: 'Alle Felder sind Pflichtfelder.',
+    legalP: 'Impressum und Datenschutz gelten für die ganze Exzellent Gruppe und stehen auf deren Seite.',
+    impressum: 'Impressum', privacy: 'Datenschutz',
+  },
+  en: {
+    title: 'Contact | Zellingo',
+    description: 'Write to Zellingo: questions about the labs, a new language or this site. The labs answer questions about courses and dates themselves.',
+    h1: 'Contact',
+    lede: 'Write to us. Some questions are answered faster by the lab itself.',
+    whereH2: 'Which question goes where?',
+    where: [
+      { q: 'Courses, placement, enrolment', a: 'straight to Sprachwerk', lab: 'sprachwerk' },
+      { q: 'Dates and seats at Sprach Café', a: 'straight to Sprach Café', lab: 'sprachcafe' },
+      { q: 'A language that is still missing', a: 'through the wish form', lab: 'wish' },
+      { q: 'Everything else', a: 'through the form on this page', lab: '' },
+    ],
+    formH2: 'Message to Zellingo',
+    name: 'Your name', email: 'Email', emailHint: 'So that we can reply to you.',
+    topic: 'What is it about?', topics: ['General question', 'Sprachwerk', 'Sprach Café', 'This website'],
+    message: 'Your message', send: 'Send message', subject: 'Zellingo: message from the contact form',
+    required: 'All fields are required.',
+    legalP: 'Legal notice and privacy policy cover the whole Exzellent Gruppe and live on its site.',
+    impressum: 'Legal notice', privacy: 'Privacy',
+  },
+}[lang];
+const keyReady = !site.web3formsKey.includes('PLACEHOLDER');
+const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wish'), out: false }
+  : lab ? { url: labsData.labs.find((l) => l.id === lab)!.url, out: true } : { url: '#contact-form', out: false };
+---
+<Base title={t.title} description={t.description} lang={lang} page="contact">
+  <main id="main">
+    <PageHero h1={t.h1} lede={t.lede} />
+    <section class="wrap contact page-end">
+      <div class="contact__where">
+        <h2>{t.whereH2}</h2>
+        <ul>
+          {t.where.map((w) => {
+            const { url, out } = target(w.lab);
+            return <li><a href={url}><b>{w.q}</b><span><span aria-hidden="true">{out ? '↗' : '→'}</span> {w.a}</span></a></li>;
+          })}
+        </ul>
+        <p class="contact__legal">{t.legalP} <a href={legal.impressum}>{t.impressum}</a> · <a href={legal.privacy}>{t.privacy}</a></p>
+      </div>
+      <div class="contact__form" id="contact-form">
+        <h2>{t.formH2}</h2>
+        <form class="wish" method="post" action={keyReady ? 'https://api.web3forms.com/submit' : undefined}
+          data-w3f data-ready={keyReady ? 'true' : 'false'} data-pending={f.pending} data-ok={f.ok} data-fail={f.fail}>
+          <input type="hidden" name="access_key" value={site.web3formsKey} />
+          <input type="hidden" name="subject" value={t.subject} />
+          <input type="hidden" name="page_language" value={lang} />
+          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="wish__privacy">{t.required}</p>
+          <div class="field">
+            <label for="c-name">{t.name}</label>
+            <input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="c-email">{t.email}</label>
+            <input id="c-email" name="email" type="email" required autocomplete="email" aria-describedby="c-email-hint" />
+            <small id="c-email-hint">{t.emailHint}</small>
+          </div>
+          <div class="field">
+            <label for="c-topic">{t.topic}</label>
+            <select id="c-topic" name="topic" required>
+              {t.topics.map((o) => <option>{o}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-message">{t.message}</label>
+            <textarea id="c-message" name="message" rows="6" required maxlength="4000"></textarea>
+          </div>
+          <button class="btn" type="submit">{t.send}</button>
+          <p class="wish__privacy">{f.privacy} <a href={legal.privacy}>{f.privacyLink}</a></p>
+          <p class="wish__status" role="status" data-status></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script>
+    import '../scripts/form.ts';
+  </script>
+</Base>

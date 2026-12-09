@@ -1,0 +1,155 @@
+---
+// Languages: what is taught now and what is planned, from src/data/languages.json.
+// The filter is a small island; without scripts every offer is simply listed.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { href, type Lang } from '../i18n';
+import data from '../data/languages.json';
+import labsData from '../data/labs.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  de: {
+    title: 'Sprachen und Niveaus | Zellingo',
+    description: 'Welche Sprachen und Niveaus es bei Zellingo gibt: Deutsch von A1 bis C1 im Sprachwerk und Gespräche im Sprach Café. Filter nach Sprache und Niveau.',
+    h1: 'Sprachen',
+    lede: 'Was du jetzt schon lernen kannst, auf welchem Niveau und in welchem Labor.',
+    filter: 'Angebote filtern', language: 'Sprache', level: 'Niveau', all: 'Alle', allLevels: 'Alle Niveaus',
+    nowH2: 'Jetzt im Haus', levels: 'Niveaus', everyLevel: 'jedes Niveau', lab: 'Labor', visit: 'Zu',
+    count: (n: number) => (n === 1 ? '1 Angebot passt.' : `${n} Angebote passen.`),
+    none: 'Dazu gibt es noch kein Angebot.',
+    covered: 'dabei', notCovered: 'nicht dabei',
+    plannedH2: 'Geplant',
+    plannedEmpty: 'Noch ist keine weitere Sprache angekündigt. Wir versprechen hier nichts, was noch nicht feststeht.',
+    wishH3: 'Welche Sprache als Nächstes?',
+    wishP: 'Sag uns, welche Sprache du lernen möchtest. Deine Wünsche entscheiden mit, welches Labor als nächstes einzieht.',
+    wishLink: 'Sprache wünschen',
+    unsure: 'Du weißt nicht, welches Niveau du hast?', unsureLink: 'Zum Einstufungstest',
+    planned: 'geplant',
+  },
+  en: {
+    title: 'Languages and levels | Zellingo',
+    description: 'Which languages and levels Zellingo offers: German from A1 to C1 at Sprachwerk and conversation at Sprach Café. Filter by language and level.',
+    h1: 'Languages',
+    lede: 'What you can already learn, at which level and in which lab.',
+    filter: 'Filter the offers', language: 'Language', level: 'Level', all: 'All', allLevels: 'All levels',
+    nowH2: 'In the house now', levels: 'Levels', everyLevel: 'every level', lab: 'Lab', visit: 'Go to',
+    count: (n: number) => (n === 1 ? '1 offer fits.' : `${n} offers fit.`),
+    none: 'There is no offer for that yet.',
+    covered: 'covered', notCovered: 'not covered',
+    plannedH2: 'Planned',
+    plannedEmpty: 'No further language has been announced yet. We promise nothing here that is not settled.',
+    wishH3: 'Which language next?',
+    wishP: 'Tell us which language you want to learn. Your wishes help decide which lab moves in next.',
+    wishLink: 'Wish for a language',
+    unsure: 'Not sure which level you are?', unsureLink: 'Take the placement test',
+    planned: 'planned',
+  },
+}[lang];
+const lab = (id: string) => labsData.labs.find((l) => l.id === id)!;
+const language = (id: string) => data.languages.find((l) => l.id === id)!;
+const now = data.offers.filter((o) => o.status === 'now');
+const planned = data.offers.filter((o) => o.status === 'planned');
+const counts = { one: t.count(1), many: t.count(2).replace('2', '{n}'), none: t.none };
+---
+<Base title={t.title} description={t.description} lang={lang} page="languages">
+  <main id="main">
+    <PageHero h1={t.h1} lede={t.lede} size="mid" />
+
+    <section class="wrap offers" aria-labelledby="now-h" data-offers data-counts={JSON.stringify(counts)}>
+      <form class="filter" aria-label={t.filter} data-filter>
+        <fieldset class="filter__group">
+          <legend>{t.language}</legend>
+          <div class="filter__langs">
+            <label><input type="radio" name="language" value="" checked /><span>{t.all}</span></label>
+            {data.languages.map((l) => <label><input type="radio" name="language" value={l.id} /><span>{l.name[lang]}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset class="filter__group">
+          <legend>{t.level}</legend>
+          <div class="filter__levels" style={`--n:${data.levels.length + 1}`}>
+            <label style="--i:0"><input type="radio" name="level" value="" checked /><span>{t.all}</span></label>
+            {data.levels.map((lv, i) => <label style={`--i:${i + 1}`}><input type="radio" name="level" value={lv} /><span>{lv}</span></label>)}
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="offers__head">
+        <h2 id="now-h">{t.nowH2}</h2>
+        <p class="offers__count" role="status" data-count>{t.count(now.length)}</p>
+      </div>
+      <ul class="offers__list">
+        {now.map((o) => {
+          const l = lab(o.lab);
+          return (
+            <li class="offer" data-offer data-language={o.language} data-levels={o.allLevels ? '*' : o.levels.join(' ')}>
+              <div class="offer__what">
+                <h3>{language(o.language).name[lang]}</h3>
+                <p class="offer__lab">{l.name} · {o.format[lang]}</p>
+              </div>
+              <div class="offer__levels">
+                {o.allLevels
+                  ? <p class="offer__open">{t.levels}: <b>{t.everyLevel}</b></p>
+                  : (
+                    <ol class="steps" aria-label={t.levels}>
+                      {data.levels.map((lv, i) => (
+                        <li class:list={{ 'is-on': o.levels.includes(lv) }} style={`--i:${i}`} data-step={lv}>
+                          <span>{lv}</span><span class="sr-only">: {o.levels.includes(lv) ? t.covered : t.notCovered}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                <p class="offer__note">{o.note[lang]}</p>
+              </div>
+              <a class="btn" href={l.url}>{t.visit} {l.name} <span class="arrow" aria-hidden="true">↗</span></a>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="offers__unsure">{t.unsure} <a class="link-arrow" href={href('test', lang)}>{t.unsureLink} <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="wrap planned page-end" aria-labelledby="planned-h">
+      <h2 id="planned-h">{t.plannedH2}</h2>
+      {planned.length > 0 && (
+        <ul class="offers__list">
+          {planned.map((o) => (
+            <li class="offer">
+              <div class="offer__what"><h3>{language(o.language).name[lang]}</h3><p class="offer__lab">{lab(o.lab)?.name ?? ''} · {o.format[lang]} · {t.planned}</p></div>
+              <div class="offer__levels"><p class="offer__note">{o.note[lang]}</p></div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="empty">
+        {planned.length === 0 && <p>{t.plannedEmpty}</p>}
+        <h3>{t.wishH3}</h3>
+        <p>{t.wishP}</p>
+        <a class="btn" href={href('labs', lang, '#wish')}>{t.wishLink} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <script>
+    for (const root of document.querySelectorAll<HTMLElement>('[data-offers]')) {
+      const form = root.querySelector<HTMLFormElement>('[data-filter]')!;
+      const offers = [...root.querySelectorAll<HTMLElement>('[data-offer]')];
+      const count = root.querySelector<HTMLElement>('[data-count]')!;
+      const texts = JSON.parse(root.dataset.counts!);
+      const apply = () => {
+        const fd = new FormData(form);
+        const language = String(fd.get('language') ?? ''), level = String(fd.get('level') ?? '');
+        let n = 0;
+        for (const o of offers) {
+          const levels = o.dataset.levels!;
+          const fits = (!language || o.dataset.language === language) && (!level || levels === '*' || levels.split(' ').includes(level));
+          o.hidden = !fits;
+          if (fits) n++;
+          o.querySelectorAll<HTMLElement>('[data-step]').forEach((s) => s.classList.toggle('is-picked', s.dataset.step === level));
+        }
+        count.textContent = n === 0 ? texts.none : n === 1 ? texts.one : texts.many.replace('{n}', String(n));
+      };
+      form.addEventListener('change', apply);
+      form.addEventListener('submit', (e) => e.preventDefault());
+    }
+  </script>
+</Base>
