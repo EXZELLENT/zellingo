@@ -5,5 +5,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: process.env.PAGES_SITE ?? 'https://exzellent.github.io',
   base: process.env.PAGES_BASE ?? '/',
+  // Keep fonts as files (never inlined into the CSS) so the stylesheet stays small.
+  vite: { build: { assetsInlineLimit: 0 } },
   i18n: { defaultLocale: 'de', locales: ['de', 'en'], routing: { prefixDefaultLocale: false } },
 });

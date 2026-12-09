@@ -1,0 +1,13 @@
+{
+  "_note": "The signature word: 'house / home' in eight languages. Every string here is rendered on the home page; scripts/subset-fonts.mjs reads this file to build the script fonts, so run `npm run fonts` after any change.",
+  "words": [
+    { "lang": "de", "dir": "ltr", "script": "latin", "word": "Haus", "roman": "", "endonym": "Deutsch", "name": { "de": "Deutsch", "en": "German" } },
+    { "lang": "hi", "dir": "ltr", "script": "devanagari", "word": "घर", "roman": "ghar", "endonym": "हिन्दी", "name": { "de": "Hindi", "en": "Hindi" } },
+    { "lang": "zh-Hans", "dir": "ltr", "script": "han", "word": "家", "roman": "jiā", "endonym": "中文", "name": { "de": "Chinesisch", "en": "Chinese" } },
+    { "lang": "ar", "dir": "rtl", "script": "arabic", "joined": true, "word": "بيت", "roman": "bayt", "endonym": "العربية", "name": { "de": "Arabisch", "en": "Arabic" } },
+    { "lang": "uk", "dir": "ltr", "script": "cyrillic", "word": "дім", "roman": "dim", "endonym": "Українська", "name": { "de": "Ukrainisch", "en": "Ukrainian" } },
+    { "lang": "ko", "dir": "ltr", "script": "hangul", "word": "집", "roman": "jip", "endonym": "한국어", "name": { "de": "Koreanisch", "en": "Korean" } },
+    { "lang": "am", "dir": "ltr", "script": "ethiopic", "word": "ቤት", "roman": "bet", "endonym": "አማርኛ", "name": { "de": "Amharisch", "en": "Amharic" } },
+    { "lang": "tr", "dir": "ltr", "script": "latin", "word": "ev", "roman": "", "endonym": "Türkçe", "name": { "de": "Türkisch", "en": "Turkish" } }
+  ]
+}

@@ -1,12 +1,19 @@
 ---
-import '@fontsource-variable/hanken-grotesk';
-import '@fontsource-variable/bricolage-grotesque';
+import '../styles/fonts.css';
+import '../styles/script-fonts.css';
 import '../family/family.css';
 import '../family/zellingo.css';
+import '../styles/site.css';
+import displayFont from '../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
+import textFont from '../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import footer from '../family/footer.json';
-interface Props { title: string; description?: string; lang?: 'de' | 'en' }
-const { title, description = '', lang = 'de' } = Astro.props;
+import Header from '../components/Header.astro';
+import { copy, href, asset, type Lang, type Page } from '../i18n';
+interface Props { title: string; description?: string; lang?: Lang; page?: Page; headerOnAccent?: boolean }
+const { title, description = '', lang = 'de', page = 'home', headerOnAccent = false } = Astro.props;
 const f = footer[lang];
+const t = copy[lang];
+const abs = (p: string) => new URL(p, Astro.site).href;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -15,22 +22,45 @@ const f = footer[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#5B16D0" />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
+    <link rel="canonical" href={abs(href(page, lang))} />
+    <link rel="alternate" hreflang="de" href={abs(href(page, 'de'))} />
+    <link rel="alternate" hreflang="en" href={abs(href(page, 'en'))} />
+    <link rel="alternate" hreflang="x-default" href={abs(href(page, 'de'))} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    <script is:inline>
+      // Marks the page for motion styles only when scripts run and the visitor has not asked for less motion.
+      (function (d) { d.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion'); })(document.documentElement);
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header lang={lang} page={page} onAccent={headerOnAccent} />
     <slot />
     <footer class="wrap family-footer">
       <p>{f.partOf}</p>
       <nav aria-label={f.sisters}>
         {footer.sites.map((s) => <a href={s.url}>{s.name}</a>)}
       </nav>
-      <nav>
+      <nav aria-label={`${f.impressum}, ${f.privacy}`}>
         <a href="https://exzellentgruppe.de/impressum">{f.impressum}</a>
         <a href="https://exzellentgruppe.de/datenschutz">{f.privacy}</a>
       </nav>
     </footer>
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
   </body>
 </html>
 <style>
   .family-footer { display: flex; flex-wrap: wrap; gap: var(--s-4); padding-block: var(--s-6); border-top: 1px solid var(--brand-rule); color: var(--brand-muted); font-size: var(--t-sm); }
-  .family-footer nav { display: flex; gap: var(--s-3); }
+  .family-footer nav { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .family-footer p { margin: 0; }
+  .family-footer a { display: inline-block; padding-block: var(--s-1); }
 </style>
