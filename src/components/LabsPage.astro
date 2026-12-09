@@ -4,7 +4,7 @@ import Letters from './Letters.astro';
 import Stairs from './Stairs.astro';
 import Clock from './Clock.astro';
 import Facts from './Facts.astro';
-import { copy, type Lang } from '../i18n';
+import { copy, legal, type Lang } from '../i18n';
 import labsData from '../data/labs.json';
 import site from '../data/site.json';
 interface Props { lang: Lang }
@@ -59,7 +59,7 @@ const keyReady = !site.web3formsKey.includes('PLACEHOLDER');
           {/* Web3Forms: the access key comes from src/data/site.json. Until the real key is in place the
               form has no action and the script below tells the visitor that nothing was sent. */}
           <form class="wish" method="post" action={keyReady ? 'https://api.web3forms.com/submit' : undefined}
-            data-wish data-ready={keyReady ? 'true' : 'false'} data-pending={t.wish.pending} data-ok={t.wish.ok} data-fail={t.wish.fail}>
+            data-w3f data-ready={keyReady ? 'true' : 'false'} data-pending={t.wish.pending} data-ok={t.wish.ok} data-fail={t.wish.fail}>
             <input type="hidden" name="access_key" value={site.web3formsKey} />
             <input type="hidden" name="subject" value={t.wish.subject} />
             <input type="hidden" name="page_language" value={lang} />
@@ -75,8 +75,8 @@ const keyReady = !site.web3formsKey.includes('PLACEHOLDER');
               <small id="wish-email-hint">{t.wish.emailHint}</small>
             </div>
             <button class="btn" type="submit">{t.wish.send}</button>
-            <p class="wish__privacy">{t.wish.privacy} <a href="https://exzellentgruppe.de/datenschutz">{t.wish.privacyLink}</a></p>
-            <p class="wish__status" role="status" aria-live="polite"></p>
+            <p class="wish__privacy">{t.wish.privacy} <a href={legal.privacy}>{t.wish.privacyLink}</a></p>
+            <p class="wish__status" role="status" data-status></p>
           </form>
         </div>
       </div>
@@ -84,18 +84,6 @@ const keyReady = !site.web3formsKey.includes('PLACEHOLDER');
     <div class="labs-end"></div>
   </main>
   <script>
-    const form = document.querySelector<HTMLFormElement>('[data-wish]');
-    if (form) {
-      const status = form.querySelector<HTMLElement>('.wish__status')!;
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (form.dataset.ready !== 'true') { status.textContent = form.dataset.pending!; return; }
-        try {
-          const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-          status.textContent = res.ok ? form.dataset.ok! : form.dataset.fail!;
-          if (res.ok) form.reset();
-        } catch { status.textContent = form.dataset.fail!; }
-      });
-    }
+    import '../scripts/form.ts';
   </script>
 </Base>

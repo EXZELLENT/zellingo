@@ -1,0 +1,57 @@
+---
+// "Which lab?": pick the sentence that fits, and one link takes you to the right door.
+// Idea brought over from the Opus bake-off entry, rebuilt here in the Zellingo language.
+// Without scripts every answer is simply shown under its sentence.
+import Letters from './Letters.astro';
+import { copy, href, type Lang } from '../i18n';
+import labsData from '../data/labs.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].home.chooser;
+const target = (to: string) => {
+  if (to === 'test') return { url: href('test', lang), out: false };
+  if (to === 'wish') return { url: href('labs', lang, '#wish'), out: false };
+  return { url: labsData.labs.find((l) => l.id === to)!.url, out: true };
+};
+---
+<section class="wrap section chooser" aria-labelledby="chooser-h" data-chooser>
+  <div class="section__head">
+    <h2 id="chooser-h" class="rise" data-reveal><Letters text={t.h2} /></h2>
+    <p>{t.p}</p>
+  </div>
+  <div class="chooser__body" role="group" aria-label={t.legend}>
+    <p class="chooser__idle" data-idle aria-hidden="true"><span class="chooser__hand">←</span> {t.idle}</p>
+    {t.options.map((o, i) => {
+      const { url, out } = target(o.to);
+      return (
+        <Fragment>
+          <h3 class="chooser__say">
+            <button type="button" aria-expanded="false" aria-controls={`door-${i}`} data-pick={i}>
+              <span class="chooser__no" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+              <span>{o.say}</span>
+            </button>
+          </h3>
+          <div class="chooser__door on-accent" id={`door-${i}`} data-door={i}>
+            <p>{o.answer}</p>
+            <a class="btn" href={url}>{o.cta} <span class="arrow" aria-hidden="true">{out ? '↗' : '→'}</span></a>
+          </div>
+        </Fragment>
+      );
+    })}
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-chooser]')) {
+    const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const doors = [...root.querySelectorAll<HTMLElement>('[data-door]')];
+    const idle = root.querySelector<HTMLElement>('[data-idle]');
+    const show = (n: number) => {
+      picks.forEach((b, k) => b.setAttribute('aria-expanded', String(k === n)));
+      doors.forEach((d, k) => (d.hidden = k !== n));
+      if (idle) idle.hidden = n >= 0;
+    };
+    show(-1);
+    root.classList.add('is-live');
+    picks.forEach((b, i) => b.addEventListener('click', () => show(b.getAttribute('aria-expanded') === 'true' ? -1 : i)));
+  }
+</script>
