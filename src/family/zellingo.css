@@ -1,0 +1,4 @@
+/* Zellingo: warm, playful, human. Shares violet with Sprachwerk and Sprach Cafe */
+:root { --brand-bg: #F7F6FB; --brand-ink: #1E1530; --brand-muted: #5C5470; --brand-rule: #E2DEEE;
+  --brand-accent: #5B16D0; --brand-on-accent: #FFFFFF; --brand-signal: #FFD447; /* yellow only on violet */
+  --brand-display: "Bricolage Grotesque", system-ui, sans-serif; --brand-display-weight: 800; }
