@@ -1,0 +1,160 @@
+---
+// A quick level check: twelve gap sentences from A1 to B2 (src/data/placement.json).
+// It is an orientation, not an official test; the real placement is Sprachwerk's.
+// All questions are plain radio buttons in the page. The island shows them one at a time and adds the result.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { href, type Lang } from '../i18n';
+import data from '../data/placement.json';
+import labsData from '../data/labs.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const n = data.questions.length;
+const t = {
+  de: {
+    title: 'Einstufungstest: Wo stehst du im Deutschen? | Zellingo',
+    description: `Ein kurzer Deutsch-Check im Browser: ${n} Fragen von A1 bis B2, mit einer Empfehlung für Labor und Niveau. Eine schnelle Orientierung, kein offizieller Test.`,
+    h1: 'Einstufungstest',
+    lede: `${n} kurze Fragen von A1 bis B2. Am Ende sagen wir dir, wo du ungefähr einsteigen könntest.`,
+    noteB: 'Eine schnelle Orientierung, kein offizieller Test.',
+    note: 'Das Ergebnis ist eine grobe Schätzung aus wenigen Lückensätzen. Sprechen, Hören und Schreiben prüft es nicht, und es wird nirgends gespeichert. Die richtige Einstufung macht das Sprachwerk.',
+    real: 'Zur Einstufung im Sprachwerk',
+    noscript: 'Für die Auswertung braucht dieser Test JavaScript. Du kannst die Fragen trotzdem für dich lösen; die richtige Einstufung findest du im Sprachwerk.',
+    formLabel: 'Fragen', question: 'Frage', of: 'von', pick: 'Welches Wort passt in die Lücke?', gap: 'Lücke',
+    back: 'Zurück', next: 'Weiter', finish: 'Auswerten', choose: 'Wähl zuerst eine Antwort.',
+    resultH2: 'Dein Ergebnis',
+    scoreLine: '{n} von {total} richtig.',
+    outcomes: {
+      A1: { h: 'Fang bei A1 an.', p: 'Die Grundlagen sitzen noch nicht sicher. Das ist ein guter Ort zum Anfangen: A1 beginnt ganz vorn.' },
+      A2: { h: 'Ungefähr A2.', p: 'A1 scheint zu sitzen. Dein nächster Schritt wäre ein Kurs auf dem Niveau A2.' },
+      B1: { h: 'Ungefähr B1.', p: 'A1 und A2 scheinen zu sitzen. Dein nächster Schritt wäre ein Kurs auf dem Niveau B1.' },
+      B2: { h: 'Ungefähr B2.', p: 'Bis B1 scheint alles zu sitzen. Dein nächster Schritt wäre ein Kurs auf dem Niveau B2.' },
+      C1: { h: 'B2 scheint zu sitzen.', p: 'Dieser Test endet bei B2. Dein nächster Schritt könnte C1 sein: Lass das im Sprachwerk genauer prüfen.' },
+    },
+    labH3: 'Welches Labor?',
+    labP: 'Für einen Kurs auf deinem Niveau: Sprachwerk. Dort wirst du vor dem Kurs richtig eingestuft.',
+    cafeP: 'Zum Sprechen ohne Kurs: Sprach Café, kostenlos von 17 bis 19 Uhr in Berlin und Cottbus.',
+    cafeLink: 'Zum Sprach Café',
+    perLevel: 'Richtige Antworten je Niveau', level: 'Niveau', right: 'richtig',
+    reviewH3: 'Deine Antworten', isRight: 'Richtig.', isWrong: 'Richtig wäre:', notAnswered: 'Nicht beantwortet. Richtig wäre:',
+    again: 'Noch einmal von vorn', you: 'dein Einstieg',
+  },
+  en: {
+    title: 'Placement test: where does your German stand? | Zellingo',
+    description: `A short German check in your browser: ${n} questions from A1 to B2, with a suggestion for lab and level. A quick orientation, not an official test.`,
+    h1: 'Placement test',
+    lede: `${n} short questions from A1 to B2. At the end we tell you roughly where you could start.`,
+    noteB: 'A quick orientation, not an official test.',
+    note: 'The result is a rough estimate from a few gap sentences. It does not test speaking, listening or writing, and it is not stored anywhere. The real placement is done by Sprachwerk.',
+    real: 'Go to the Sprachwerk placement',
+    noscript: 'This test needs JavaScript to work out a result. You can still answer the questions for yourself; the real placement is at Sprachwerk.',
+    formLabel: 'Questions', question: 'Question', of: 'of', pick: 'Which word fits the gap?', gap: 'gap',
+    back: 'Back', next: 'Next', finish: 'See my result', choose: 'Please choose an answer first.',
+    resultH2: 'Your result',
+    scoreLine: '{n} of {total} correct.',
+    outcomes: {
+      A1: { h: 'Start at A1.', p: 'The basics are not secure yet. That is a good place to begin: A1 starts right at the beginning.' },
+      A2: { h: 'Roughly A2.', p: 'A1 seems secure. Your next step would be a course at level A2.' },
+      B1: { h: 'Roughly B1.', p: 'A1 and A2 seem secure. Your next step would be a course at level B1.' },
+      B2: { h: 'Roughly B2.', p: 'Everything up to B1 seems secure. Your next step would be a course at level B2.' },
+      C1: { h: 'B2 seems secure.', p: 'This test stops at B2. Your next step could be C1: have Sprachwerk check it properly.' },
+    },
+    labH3: 'Which lab?',
+    labP: 'For a course at your level: Sprachwerk. They place you properly before the course starts.',
+    cafeP: 'To speak without a course: Sprach Café, free from 17:00 to 19:00 in Berlin and Cottbus.',
+    cafeLink: 'Go to Sprach Café',
+    perLevel: 'Correct answers per level', level: 'Level', right: 'correct',
+    reviewH3: 'Your answers', isRight: 'Correct.', isWrong: 'Correct would be:', notAnswered: 'Not answered. Correct would be:',
+    again: 'Start again', you: 'your starting point',
+  },
+}[lang];
+const werk = labsData.labs.find((l) => l.id === 'sprachwerk')!;
+const cafe = labsData.labs.find((l) => l.id === 'sprachcafe')!;
+const tested = [...new Set(data.questions.map((q) => q.level))];
+const stairs = [...tested, 'C1'];
+const parts = (text: string) => text.split('___');
+---
+<Base title={t.title} description={t.description} lang={lang} page="test">
+  <main id="main">
+    <PageHero h1={t.h1} lede={t.lede} size="long">
+      <p class="note"><b>{t.noteB}</b> {t.note} <a href={werk.placementUrl}>{t.real} <span aria-hidden="true">↗</span></a></p>
+    </PageHero>
+
+    <section class="wrap quiz page-end" data-quiz data-pass={data.passMark} data-levels={tested.join(' ')} data-score={t.scoreLine}>
+      <noscript><p class="note">{t.noscript}</p></noscript>
+      <form class="quiz__form" aria-label={t.formLabel} data-form novalidate>
+        <div class="quiz__progress live-quiz" aria-hidden="true">
+          <span class="quiz__counter"><b data-now>01</b> / {String(n).padStart(2, '0')}</span>
+          <ol class="quiz__rail">{data.questions.map(() => <li></li>)}</ol>
+        </div>
+        {data.questions.map((q, i) => {
+          const [before, after] = parts(q.text);
+          return (
+            <fieldset class="q" data-q data-level={q.level} data-answer={q.answer}>
+              <legend tabindex="-1">
+                <span class="q__meta">{t.question} {i + 1} {t.of} {n} · {t.pick}</span>
+                <span class="q__text" lang="de">{before}<span class="q__gap" aria-hidden="true"></span><span class="sr-only"> ({t.gap}) </span>{after}</span>
+              </legend>
+              <div class="q__options" lang="de">
+                {q.options.map((o, k) => (
+                  <label><input type="radio" name={`q${i}`} value={k} /><span>{o}</span></label>
+                ))}
+              </div>
+              <p class="q__verdict" data-verdict="right" hidden><b>{t.isRight}</b> <span lang="de">{before}<strong>{q.options[q.answer]}</strong>{after}</span></p>
+              <p class="q__verdict q__verdict--wrong" data-verdict="wrong" hidden><b>{t.isWrong}</b> <span lang="de">{before}<strong>{q.options[q.answer]}</strong>{after}</span></p>
+              <p class="q__verdict q__verdict--wrong" data-verdict="none" hidden><b>{t.notAnswered}</b> <span lang="de">{before}<strong>{q.options[q.answer]}</strong>{after}</span></p>
+            </fieldset>
+          );
+        })}
+        <p class="quiz__hint" role="alert" data-hint data-text={t.choose}></p>
+        <div class="quiz__nav live-quiz">
+          <button class="btn btn--quiet" type="button" data-back>← {t.back}</button>
+          <button class="btn" type="button" data-next data-next-label={t.next} data-finish-label={t.finish}>{t.next} <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+      </form>
+
+      <div class="result" data-result hidden>
+        <div class="result__panel on-accent">
+          <div class="result__head">
+            <p class="result__kicker">{t.resultH2}</p>
+            {stairs.map((lv) => (
+              <div data-outcome={lv} hidden>
+                <h2 tabindex="-1">{t.outcomes[lv as keyof typeof t.outcomes].h}</h2>
+                <p>{t.outcomes[lv as keyof typeof t.outcomes].p}</p>
+              </div>
+            ))}
+            <p class="result__score" data-scoreline></p>
+            <p class="result__caveat"><b>{t.noteB}</b></p>
+          </div>
+          <div class="result__body">
+            <ol class="stairs in" aria-hidden="true" style={`--n:${stairs.length}`}>
+              {stairs.map((lv, i) => <li style={`--i:${i}`} data-stair={lv}><span>{lv}</span></li>)}
+            </ol>
+            <table class="result__table">
+              <caption>{t.perLevel}</caption>
+              <thead><tr><th scope="col">{t.level}</th><th scope="col">{t.right}</th></tr></thead>
+              <tbody>{tested.map((lv) => <tr><th scope="row">{lv}</th><td data-level-score={lv}></td></tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+        <div class="result__next">
+          <div>
+            <h3>{t.labH3}</h3>
+            <p>{t.labP}</p>
+            <a class="btn" href={werk.placementUrl}>{t.real} <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <div>
+            <p>{t.cafeP}</p>
+            <a class="link-arrow" href={cafe.url}>{t.cafeLink} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <h3 class="result__review">{t.reviewH3}</h3>
+        <div data-review></div>
+        <button class="btn btn--quiet" type="button" data-again>{t.again}</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    import '../scripts/quiz.ts';
+  </script>
+</Base>

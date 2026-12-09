@@ -1,5 +1,5 @@
 {
-  "_note": "One entry per lab. The home page and the Labs page are both built from this file. status: open | planned. visual: stairs | clock. Only facts the owner has confirmed belong here.",
+  "_note": "One entry per lab. The home page and the Labs page are both built from this file. status: open | planned. visual: stairs | clock. placementUrl and gamesUrl are the lab's own placement test and games (used by the Placement test and Play pages). Only facts the owner has confirmed belong here.",
   "labs": [
     {
       "id": "sprachwerk",
@@ -8,6 +8,8 @@
       "name": "Sprachwerk",
       "url": "https://sprachwerk.exzellent.co",
       "urlLabel": "sprachwerk.exzellent.co",
+      "placementUrl": "https://sprachwerk.exzellent.co/placement",
+      "gamesUrl": "https://sprachwerk.exzellent.co/spiele",
       "kind": { "de": "Das Kurs-Labor", "en": "The course lab" },
       "tagline": {
         "de": "Deutsch lernen mit Ziel: Kurse von A1 bis C1, ausgerichtet auf die telc-Prüfung.",
