@@ -1,0 +1,71 @@
+/* Zellingo site layer. Uses the family tokens (spacing, type, grid, motion) and only adds what the brand needs. */
+:root {
+  --violet: var(--brand-accent);
+  --yellow: var(--brand-signal); /* only ever on violet */
+  --ink: var(--brand-ink);
+  --paper: var(--brand-bg);
+  --violet-deep: #3F0C96;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --t-hero: clamp(3rem, 1.2rem + 8.2vw, 8.5rem);
+  --wall: 3px;
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: var(--s-3); top: -100px; z-index: 50; background: var(--violet); color: #fff; padding: var(--s-2) var(--s-3); border-radius: var(--radius-s); }
+.skip:focus { top: var(--s-3); }
+
+/* Violet grounds: focus ring and link colour switch to signal yellow, which is only ever used on violet. */
+.on-violet { background: var(--violet); color: #fff; }
+.on-violet :focus-visible { outline-color: var(--yellow); }
+.on-violet .signal { color: var(--yellow); }
+
+.kicker { font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.02em; color: var(--brand-muted); }
+.on-violet .kicker { color: rgb(255 255 255 / .78); }
+
+.section { padding-block: clamp(var(--s-7), 10vw, var(--s-9)); }
+.h-section { font-size: var(--t-xl); max-width: 16ch; }
+.lede { font-size: var(--t-md); max-width: 38ch; color: var(--brand-muted); }
+.on-violet .lede { color: rgb(255 255 255 / .86); }
+
+/* Buttons: one shape, two grounds */
+.btn { display: inline-flex; align-items: center; gap: .6em; font: 700 var(--t-base)/1 var(--font-text); text-decoration: none;
+  padding: 1em 1.4em; border-radius: var(--radius-m); background: var(--violet); color: #fff; border: 0; cursor: pointer;
+  transition: transform var(--dur-fast) var(--spring), background-color var(--dur-fast); }
+.btn:hover { transform: translateY(-2px) rotate(-1deg); background: var(--violet-deep); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn .arrow { transition: transform var(--dur-fast) var(--spring); }
+.btn:hover .arrow { transform: translateX(4px); }
+.on-violet .btn { background: var(--yellow); color: var(--ink); }
+.on-violet .btn:hover { background: #fff; }
+
+/* Letter-level type: every glyph is its own spring. */
+.bl { display: inline; }
+.bl-w { display: inline-block; white-space: nowrap; }
+.bl-c { display: inline-block; transform-origin: 50% 90%; transition: transform 420ms var(--spring); }
+.bl-c:hover { transform: translateY(-0.12em) rotate(-6deg); }
+.bl.is-rise .bl-c { animation: rise 900ms var(--spring) both; animation-delay: calc(var(--i) * 32ms + 80ms); }
+@keyframes rise {
+  0% { transform: translateY(.55em) rotate(8deg) scaleY(.7); }
+  60% { transform: translateY(-.06em) rotate(-2deg) scaleY(1.06); }
+  100% { transform: none; }
+}
+
+/* In-view reveal, used sparingly. Content is visible without JS and under reduced motion. */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms var(--ease-out), transform 700ms var(--spring); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+
+/* Lab number: an outlined numeral, like a label on a sample jar */
+.lab-no { font-family: var(--brand-display); font-weight: 800; font-size: clamp(4rem, 3rem + 6vw, 9rem); line-height: .8;
+  color: transparent; -webkit-text-stroke: 2px var(--stroke, var(--ink)); font-variation-settings: "wdth" 75; letter-spacing: -0.03em; }
+
+.arrow-link { font-weight: 700; text-decoration: none; display: inline-flex; gap: .4em; align-items: baseline; }
+.arrow-link span { transition: transform var(--dur-fast) var(--spring); }
+.arrow-link:hover span { transform: translateX(4px); }
+.arrow-link:hover { text-decoration: underline; }

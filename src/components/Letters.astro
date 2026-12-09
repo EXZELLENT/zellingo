@@ -1,0 +1,10 @@
+---
+/** Splits a Latin-script phrase into springy letters. Screen readers get the plain phrase once. */
+interface Props { text: string; rise?: boolean; start?: number; class?: string }
+const { text, rise = false, start = 0, class: cls = '' } = Astro.props;
+let n = start;
+const words = text.split(' ').map((w) => [...w].map((ch) => ({ ch, i: n++ })));
+---
+<span class:list={['bl', { 'is-rise': rise }, cls]}><span class="sr-only">{text}</span><span aria-hidden="true">{words.map((w, wi) => (
+  <Fragment><span class="bl-w">{w.map((c) => <span class="bl-c" style={`--i:${c.i}`}>{c.ch}</span>)}</span>{wi < words.length - 1 && ' '}</Fragment>
+))}</span></span>

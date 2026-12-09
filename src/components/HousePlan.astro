@@ -1,0 +1,79 @@
+---
+/** "The house is growing": the site map drawn as a floor plan. Open rooms are violet; rooms under construction are drawn but empty. */
+import labs from '../data/labs.json';
+import { pageUrl, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  de: { h: 'Das Haus wächst.', sub: 'Zellingo ist ein Haus mit vielen Räumen. Zwei Labore sind offen, der Rest ist im Bau.', open: 'offen', soon: 'im Bau',
+    rooms: { labs: 'Alle Labore', languages: 'Sprachen', languagesNote: 'nach Sprache und Stufe', placement: 'Einstufungstest', play: 'Play', playNote: 'Wortspiele zum Reinschnuppern', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' } },
+  en: { h: 'The house is growing.', sub: 'Zellingo is a house with many rooms. Two labs are open, the rest is being built.', open: 'open', soon: 'being built',
+    rooms: { labs: 'All labs', languages: 'Languages', languagesNote: 'by language and level', placement: 'Placement test', play: 'Play', playNote: 'word games to try', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' } },
+}[lang];
+const r = t.rooms;
+const rooms = [
+  { name: labs[0].name, note: labs[0].tagline[lang], href: labs[0].url, open: true, cls: 'r-a' },
+  { name: labs[1].name, note: labs[1].tagline[lang], href: labs[1].url, open: true, cls: 'r-b' },
+  { name: r.labs, note: '', href: pageUrl(lang, 'labs/'), open: true, cls: 'r-c' },
+  { name: r.languages, note: r.languagesNote, open: false, cls: 'r-d' },
+  { name: r.placement, note: '', open: false, cls: 'r-e' },
+  { name: r.play, note: r.playNote, open: false, cls: 'r-f' },
+  { name: r.teachers, note: '', open: false, cls: 'r-g' },
+  { name: r.journal, note: '', open: false, cls: 'r-h' },
+  { name: r.contact, note: '', open: false, cls: 'r-i' },
+];
+---
+<section class="house section wrap" aria-labelledby="house-h">
+  <div class="head">
+    <h2 id="house-h" class="h-section">{t.h}</h2>
+    <p class="lede">{t.sub}</p>
+  </div>
+  <div class="building reveal">
+    <svg class="roof" viewBox="0 0 120 22" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="0,22 60,1 120,22" vector-effect="non-scaling-stroke" />
+      <polyline points="92,12.5 92,4 99,4 99,15" vector-effect="non-scaling-stroke" />
+    </svg>
+    <ul class="plan">
+      {rooms.map((room) => (
+        <li class:list={['room', room.cls, { open: room.open }]}>
+          {room.open
+            ? <a href={room.href}><span class="name">{room.name}</span>{room.note && <span class="note">{room.note}</span>}<span class="state">{t.open} →</span></a>
+            : <div><span class="name">{room.name}</span>{room.note && <span class="note">{room.note}</span>}<span class="state">{t.soon}</span></div>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+  .building { max-width: 1000px; }
+  .roof { width: 100%; height: clamp(60px, 10vw, 120px); overflow: visible; }
+  .roof polyline { fill: none; stroke: var(--ink); stroke-width: var(--wall); stroke-linejoin: round; }
+  .plan { list-style: none; margin: 0; padding: var(--wall); background: var(--ink); display: grid; gap: var(--wall);
+    grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 760px) {
+    .plan { grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(120px, auto); }
+    .r-a { grid-column: span 3; grid-row: span 2; } .r-b { grid-column: span 3; grid-row: span 2; }
+    .r-c { grid-column: span 2; } .r-d { grid-column: span 2; } .r-e { grid-column: span 2; }
+    .r-f { grid-column: span 3; } .r-g { grid-column: span 1; } .r-h { grid-column: span 1; } .r-i { grid-column: span 1; }
+  }
+  @media (max-width: 759px) { .r-a, .r-b, .r-i { grid-column: span 2; } }
+  .room { background: var(--paper); position: relative; min-height: 110px; }
+  .room > * { display: flex; flex-direction: column; gap: var(--s-1); height: 100%; padding: var(--s-4) var(--s-3) var(--s-5); text-decoration: none; }
+  /* door: a gap in the wall plus the dashed swing of the door leaf */
+  .room::after { content: ''; position: absolute; left: 22%; bottom: calc(var(--wall) * -1); width: 34px; height: var(--wall); background: var(--paper); z-index: 1; }
+  .room::before { content: ''; position: absolute; left: 22%; bottom: 0; width: 34px; height: 34px; border: 1px dashed var(--brand-muted); border-width: 1px 1px 0 0; border-top-right-radius: 100%; opacity: .6; }
+  .name { font-family: var(--brand-display); font-weight: 800; font-size: var(--t-md); line-height: 1.15; }
+  .note { font-size: var(--t-sm); color: var(--brand-muted); max-width: 30ch; }
+  .state { margin-top: auto; padding-top: var(--s-3); font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-muted); }
+  .room:not(.open) .name { color: var(--brand-muted); font-weight: 600; }
+  .open { background: var(--violet); color: #fff; }
+  .open::after { background: var(--violet); }
+  .open::before { border-color: rgb(255 255 255 / .5); }
+  .open .note { color: rgb(255 255 255 / .85); }
+  .open .state { color: var(--yellow); }
+  .open a { transition: transform 420ms var(--spring); }
+  .open a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  .open a:focus-visible { outline: 3px solid var(--yellow); outline-offset: -6px; }
+  .r-a .name, .r-b .name { font-size: var(--t-xl); }
+</style>

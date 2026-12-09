@@ -1,0 +1,33 @@
+---
+/** A clock that runs from 17:00 to 19:00 once when it comes into view. */
+interface Props { label: string }
+const { label } = Astro.props;
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+---
+<figure class="dial reveal">
+  <svg viewBox="0 0 200 200" role="img" aria-label={label}>
+    <circle cx="100" cy="100" r="96" class="face" />
+    <path d="M100 100 L145 177.94 A90 90 0 0 1 55 177.94 Z" class="slot" />
+    {ticks.map((a) => <line x1="100" y1="12" x2="100" y2={a % 90 === 0 ? 26 : 20} transform={`rotate(${a} 100 100)`} class="tick" />)}
+    <g class="hand hour"><line x1="100" y1="100" x2="100" y2="54" /></g>
+    <g class="hand minute"><line x1="100" y1="100" x2="100" y2="28" /></g>
+    <circle cx="100" cy="100" r="6" class="pin" />
+  </svg>
+</figure>
+<style>
+  .dial { margin: 0; width: min(100%, 300px); }
+  .face { fill: var(--violet-deep); stroke: rgb(255 255 255 / .25); stroke-width: 2; }
+  .slot { fill: var(--yellow); }
+  .tick { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .hand line { stroke: #fff; stroke-linecap: round; }
+  .hour line { stroke-width: 7; }
+  .minute line { stroke-width: 4; }
+  .pin { fill: var(--yellow); }
+  .hand { transform-origin: 100px 100px; transform-box: view-box; }
+  .hour { transform: rotate(150deg); }
+  .dial.is-in .hour { animation: hour 2.4s var(--ease-out) both; }
+  .dial.is-in .minute { animation: minute 2.4s var(--ease-out) both; }
+  @keyframes hour { from { transform: rotate(150deg); } to { transform: rotate(210deg); } }
+  @keyframes minute { from { transform: rotate(0deg); } to { transform: rotate(720deg); } }
+  :global(.js) .dial.reveal { opacity: 1; transform: none; }
+</style>

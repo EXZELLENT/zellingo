@@ -1,0 +1,32 @@
+---
+import Letters from './Letters.astro';
+import { pageUrl, type Lang } from '../lib/site';
+interface Props { lang: Lang; page: '' | 'labs/' }
+const { lang, page } = Astro.props;
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const t = {
+  de: { nav: 'Hauptnavigation', home: 'Zellingo, Startseite', labs: 'Labore', switch: 'English', switchLabel: 'This page in English' },
+  en: { nav: 'Main navigation', home: 'Zellingo, home', labs: 'Labs', switch: 'Deutsch', switchLabel: 'Diese Seite auf Deutsch' },
+}[lang];
+---
+<header class="site-header wrap">
+  <a class="wordmark" href={pageUrl(lang)} aria-label={t.home}>
+    <Letters text="Zellingo" />
+    <span class="wordmark-dot" aria-hidden="true"></span>
+  </a>
+  <nav aria-label={t.nav}>
+    <a href={pageUrl(lang, 'labs/')} aria-current={page === 'labs/' ? 'page' : undefined}>{t.labs}</a>
+    <a class="lang" href={pageUrl(other, page)} hreflang={other} lang={other} aria-label={t.switchLabel}>{t.switch}</a>
+  </nav>
+</header>
+<style>
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-4); }
+  .wordmark { font-family: var(--brand-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; text-decoration: none; color: var(--violet); display: inline-flex; align-items: flex-end; gap: 2px; }
+  .wordmark-dot { width: .32em; height: .32em; border-radius: 50%; background: var(--violet); margin-bottom: .2em; transition: transform 500ms var(--spring); }
+  .wordmark:hover .wordmark-dot { transform: translateY(-.5em); }
+  nav { display: flex; gap: var(--s-4); align-items: center; font-weight: 600; }
+  nav a { text-decoration: none; padding-block: var(--s-2); }
+  nav a:hover, nav a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  .lang { border: 1.5px solid currentColor; border-radius: var(--radius-m); padding: var(--s-1) var(--s-3) !important; font-size: var(--t-sm); }
+  .lang:hover { background: var(--ink); color: var(--paper); text-decoration: none !important; }
+</style>

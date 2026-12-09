@@ -1,0 +1,229 @@
+---
+/**
+ * The signature moment: one word, "house", changing script as you scroll.
+ * Live mode (JS + motion allowed): a sticky violet stage; each scroll step swaps the word, letter by letter
+ * where the script allows it, and as one shaped word where splitting would break the script (Arabic, Devanagari, Thai).
+ * Without JS or with reduced motion: the same data as a still type-specimen sheet. Nothing is lost.
+ */
+import words from '../data/words.json';
+import type { Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  de: { title: 'Ein Wort. Acht Schriften.', hint: 'Scroll weiter: Das Haus bleibt, die Schrift wechselt.', sample: 'Probe', meaning: 'heißt „Haus“' },
+  en: { title: 'One word. Eight scripts.', hint: 'Keep scrolling: the house stays, the script changes.', sample: 'Sample', meaning: 'means “house”' },
+}[lang];
+const data = words.map((w) => ({ word: w.word, lang: w.lang, dir: w.dir, split: w.split, tr: w.translit,
+  language: w.language[lang], script: w.script[lang], note: w.note[lang] }));
+const first = data[0];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="spec on-violet" aria-labelledby="spec-h" data-spec style={`--n:${data.length}`}>
+  <div class="spec-track">
+    <div class="spec-stage">
+      <div class="spec-head wrap">
+        <h2 id="spec-h" class="spec-title">{t.title}</h2>
+        <p class="spec-hint">{t.hint}</p>
+      </div>
+
+      <div class="spec-box" aria-hidden="true">
+        <span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span><span class="mark br"></span>
+        <span class="guide g1"></span><span class="guide g2"></span>
+        <div class="spec-word" data-word>
+          <span class="w" lang={first.lang} dir={first.dir}>{first.word}</span>
+        </div>
+      </div>
+
+      <div class="spec-meta wrap" aria-hidden="true">
+        <p class="spec-count"><span class="lbl">{t.sample}</span> <span data-count>01</span><span class="of">/{pad(data.length)}</span></p>
+        <p class="spec-lang"><span data-language>{first.language}</span> <span class="dim">·</span> <span data-script>{first.script}</span></p>
+        <p class="spec-tr signal" data-tr>{first.tr}</p>
+        <p class="spec-note" data-note>{first.note}</p>
+      </div>
+
+      <ol class="spec-index wrap" data-index>
+        {data.map((w, i) => (
+          <li class:list={[{ 'is-on': i === 0 }]}>
+            <span class="idx-word" lang={w.lang} dir={w.dir}>{w.word}</span>
+            <span class="idx-meta">{w.language}, <i>{w.tr}</i>, {t.meaning}. <span class="idx-script">{w.script}.</span></span>
+            <span class="idx-note">{w.note}</span>
+          </li>
+        ))}
+        <li class="idx-bar" aria-hidden="true"><span></span></li>
+      </ol>
+    </div>
+  </div>
+  <script type="application/json" data-words set:html={JSON.stringify(data)} />
+</section>
+
+<style>
+  .spec { position: relative; }
+  .spec-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-8); }
+  .spec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-2) var(--s-5); width: 100%; }
+  .spec-title { font-size: var(--t-xl); }
+  .spec-hint { color: rgb(255 255 255 / .8); max-width: 34ch; }
+
+  /* ---------- still sheet (default, no JS, reduced motion) ---------- */
+  .spec-box, .spec-meta { display: none; }
+  .spec-index { list-style: none; margin: var(--s-5) auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 0; width: 100%; }
+  .spec-index li { padding: var(--s-4) var(--s-3) var(--s-5); border-top: 1px solid rgb(255 255 255 / .3); display: grid; gap: var(--s-2); align-content: start; }
+  .idx-word { font-family: var(--brand-display); font-weight: 800; font-size: clamp(3.5rem, 2rem + 5vw, 5.5rem); line-height: 1.25; }
+  .idx-meta { font-weight: 600; }
+  .idx-meta i { color: var(--yellow); font-style: italic; }
+  .idx-script { color: rgb(255 255 255 / .75); font-weight: 400; }
+  .idx-note { color: rgb(255 255 255 / .86); font-size: var(--t-sm); max-width: 32ch; }
+  .idx-bar { display: none !important; }
+
+  /* ---------- live stage ---------- */
+  .spec.is-live .spec-track { height: calc(var(--n) * 62svh + 100svh); }
+  .spec.is-live .spec-stage { position: sticky; top: 0; height: 100svh; min-height: 520px; padding-block: var(--s-5) var(--s-4);
+    grid-template-rows: auto 1fr auto auto; gap: var(--s-3); overflow: hidden; }
+  .spec.is-live .spec-title { font-size: var(--t-lg); }
+  .spec.is-live .spec-hint { font-size: var(--t-sm); }
+
+  .spec.is-live .spec-box { display: grid; place-items: center; position: relative; min-height: 0; margin-inline: var(--gutter); }
+  .spec-word { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+  .spec-word :global(.w) { grid-area: 1 / 1; font-family: var(--brand-display); font-weight: 800; line-height: 1.3;
+    font-size: min(32vw, 38svh, 20rem); letter-spacing: -0.02em; white-space: nowrap; padding-inline: .1em;
+    font-variation-settings: "opsz" 96; }
+  .spec-word :global(.w[lang='zh']), .spec-word :global(.w[lang='ko']) { font-size: min(26vw, 32svh, 16rem); }
+  .spec-word :global(.w[lang='el']) { font-size: min(24vw, 34svh, 17rem); }
+  .spec-word :global(.g) { display: inline-block; transform-origin: 50% 85%; }
+
+  .mark { position: absolute; width: 22px; height: 22px; border: 0 solid var(--yellow); }
+  .mark.tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+  .mark.tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+  .mark.bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+  .mark.br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+  .guide { position: absolute; left: 30px; right: 30px; height: 0; border-top: 1px dashed rgb(255 255 255 / .28); }
+  .guide.g1 { top: 24%; } .guide.g2 { bottom: 24%; }
+
+  .spec.is-live .spec-meta { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: var(--s-1) var(--s-5); width: 100%; }
+  .spec-count { font-family: var(--brand-display); font-weight: 800; font-size: var(--t-lg); font-variant-numeric: tabular-nums; }
+  .spec-count .lbl { font-family: var(--font-text); font-size: var(--t-sm); font-weight: 600; color: rgb(255 255 255 / .75); margin-right: .3em; }
+  .spec-count .of { color: rgb(255 255 255 / .5); }
+  .spec-lang { font-weight: 700; }
+  .dim { color: rgb(255 255 255 / .5); }
+  .spec-tr { font-family: var(--brand-display); font-size: var(--t-lg); font-weight: 600; font-style: italic; }
+  .spec-note { grid-column: 1 / -1; max-width: 52ch; color: rgb(255 255 255 / .88); min-height: 3.2em; }
+  .spec-meta .swap { animation: meta-in 520ms var(--spring) both; }
+  @keyframes meta-in { from { transform: translateY(.5em); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .spec.is-live .spec-index { margin: 0 auto; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: var(--s-2); position: relative; padding-top: var(--s-3); }
+  .spec.is-live .spec-index li { padding: 0; border: 0; display: block; }
+  .spec.is-live .idx-word { font-size: clamp(1rem, .8rem + .8vw, 1.5rem); line-height: 1.4; color: rgb(255 255 255 / .5); transition: color var(--dur-fast), transform 400ms var(--spring); display: inline-block; }
+  .spec.is-live .is-on .idx-word { color: var(--yellow); transform: translateY(-4px) scale(1.15); }
+  .spec.is-live .idx-meta, .spec.is-live .idx-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .spec.is-live .idx-bar { display: block !important; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgb(255 255 255 / .2); }
+  .spec.is-live .idx-bar span { display: block; height: 100%; background: var(--yellow); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+  @media (max-width: 640px) {
+    .spec.is-live .spec-meta { grid-template-columns: auto 1fr; }
+    .spec.is-live .spec-tr { grid-column: 1 / -1; }
+    .spec.is-live .spec-note { font-size: var(--t-sm); }
+    .spec.is-live .spec-hint { display: none; }
+  }
+</style>
+
+<style is:global>
+  @keyframes g-in {
+    0% { transform: translateY(70%) rotate(var(--r, 8deg)) scale(.4, .9); opacity: 0; font-variation-settings: "opsz" 96, "wdth" 75; }
+    55% { transform: translateY(-8%) rotate(calc(var(--r, 8deg) * -.4)) scale(1.08, .96); opacity: 1; }
+    100% { transform: none; opacity: 1; font-variation-settings: "opsz" 96, "wdth" 100; }
+  }
+  @keyframes g-out { to { transform: translateY(-60%) rotate(var(--r, -8deg)) scale(.6); opacity: 0; } }
+  @keyframes wipe-ltr { from { clip-path: inset(-20% 100% -20% 0); transform: translateX(-6%); } 70% { transform: translateX(1.5%); } to { clip-path: inset(-20% 0 -20% 0); transform: none; } }
+  @keyframes wipe-rtl { from { clip-path: inset(-20% 0 -20% 100%); transform: translateX(6%); } 70% { transform: translateX(-1.5%); } to { clip-path: inset(-20% 0 -20% 0); transform: none; } }
+  .w.in .g { animation: g-in 720ms var(--spring) both; animation-delay: calc(var(--i) * 70ms); }
+  .w.in.whole[dir='ltr'] { animation: wipe-ltr 760ms var(--spring) both; }
+  .w.in.whole[dir='rtl'] { animation: wipe-rtl 760ms var(--spring) both; }
+  .w.out { animation: g-out 320ms ease-in both; }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  type W = { word: string; lang: string; dir: string; split: boolean; tr: string; language: string; script: string; note: string };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-spec]')) {
+    const words: W[] = JSON.parse(root.querySelector('[data-words]')!.textContent!);
+    const track = root.querySelector<HTMLElement>('.spec-track')!;
+    const stage = root.querySelector<HTMLElement>('[data-word]')!;
+    const meta = root.querySelector<HTMLElement>('.spec-meta')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-index] li:not(.idx-bar)')];
+    const bar = root.querySelector<HTMLElement>('.idx-bar span')!;
+    const q = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const seg = 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+    let current = 0;
+    let ticking = false;
+
+    const build = (w: W) => {
+      const el = document.createElement('span');
+      el.className = 'w in' + (w.split ? '' : ' whole');
+      el.lang = w.lang; el.dir = w.dir;
+      if (w.split) {
+        const parts = seg ? [...seg.segment(w.word)].map((s) => s.segment) : [...w.word];
+        parts.forEach((p, i) => {
+          const g = document.createElement('span');
+          g.className = 'g'; g.textContent = p;
+          g.style.setProperty('--i', String(i));
+          g.style.setProperty('--r', `${(i % 2 ? -1 : 1) * (6 + i * 2)}deg`);
+          el.append(g);
+        });
+      } else el.textContent = w.word;
+      return el;
+    };
+
+    const show = (i: number) => {
+      if (i === current) return;
+      current = i;
+      const w = words[i];
+      stage.querySelectorAll('.w').forEach((old) => {
+        old.classList.remove('in'); old.classList.add('out');
+        setTimeout(() => old.remove(), 340);
+      });
+      stage.append(build(w));
+      q('[data-count]').textContent = String(i + 1).padStart(2, '0');
+      q('[data-language]').textContent = w.language;
+      q('[data-script]').textContent = w.script;
+      q('[data-tr]').textContent = w.tr;
+      q('[data-note]').textContent = w.note;
+      meta.querySelectorAll('p').forEach((p) => { p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); });
+      items.forEach((li, k) => li.classList.toggle('is-on', k === i));
+    };
+
+    const onScroll = () => {
+      ticking = false;
+      const r = track.getBoundingClientRect();
+      const total = r.height - innerHeight;
+      const p = Math.min(Math.max(-r.top / total, 0), 0.9999);
+      bar.style.setProperty('--p', String((p * words.length) / words.length));
+      show(Math.floor(p * words.length));
+    };
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+
+    let warmed = false;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting && !warmed) {
+          warmed = true; // fetch every script's font before its word appears
+          document.fonts?.load(`800 100px "Bricolage Grotesque"`, words.map((w) => w.word).join(''));
+        }
+      }
+    }, { rootMargin: '100% 0px' });
+    io.observe(root);
+
+    const setMode = () => {
+      if (reduce.matches) {
+        root.classList.remove('is-live');
+        removeEventListener('scroll', request);
+      } else {
+        root.classList.add('is-live');
+        addEventListener('scroll', request, { passive: true });
+        addEventListener('resize', request, { passive: true });
+        request();
+      }
+    };
+    setMode();
+    reduce.addEventListener('change', setMode);
+  }
+</script>

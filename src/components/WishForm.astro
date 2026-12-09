@@ -1,0 +1,53 @@
+---
+/** "Which language next?" Web3Forms; the access key is a placeholder until the owner supplies it. */
+import { WEB3FORMS_KEY, type Lang } from '../lib/site';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const t = {
+  de: { lang: 'Welche Sprache suchst du?', ph: 'z. B. Spanisch', email: 'E-Mail, falls wir dir Bescheid geben sollen (freiwillig)', send: 'Wunsch abschicken',
+    privacy: 'Wir nutzen deine Angaben nur, um neue Labore zu planen.', privacyLink: 'Datenschutz',
+    pending: 'Danke! Das Formular wird gerade eingerichtet und nimmt noch keine Wünsche an. Schau bald wieder vorbei.',
+    ok: 'Danke! Dein Wunsch ist angekommen.', fail: 'Das hat nicht geklappt. Bitte versuch es später noch einmal.' },
+  en: { lang: 'Which language are you looking for?', ph: 'e.g. Spanish', email: 'Email, if you want us to let you know (optional)', send: 'Send my wish',
+    privacy: 'We only use this to plan new labs.', privacyLink: 'Privacy',
+    pending: 'Thank you! This form is still being set up and does not accept wishes yet. Check back soon.',
+    ok: 'Thank you! Your wish has arrived.', fail: 'That did not work. Please try again later.' },
+}[lang];
+---
+<form class="wish" action="https://api.web3forms.com/submit" method="POST" data-wish data-key={WEB3FORMS_KEY}
+  data-msg-pending={t.pending} data-msg-ok={t.ok} data-msg-fail={t.fail}>
+  <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+  <input type="hidden" name="subject" value="Zellingo: Sprachwunsch" />
+  <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" aria-hidden="true" />
+  <label for={`${id}-lang`}>{t.lang}</label>
+  <input id={`${id}-lang`} name="language" required autocomplete="off" placeholder={t.ph} />
+  <label for={`${id}-mail`}>{t.email}</label>
+  <input id={`${id}-mail`} name="email" type="email" autocomplete="email" />
+  <p class="fine">{t.privacy} <a href="https://exzellentgruppe.de/datenschutz">{t.privacyLink}</a></p>
+  <button class="btn" type="submit">{t.send} <span class="arrow" aria-hidden="true">→</span></button>
+  <p class="status" role="status" data-status></p>
+</form>
+<style>
+  .wish { display: grid; gap: var(--s-2); max-width: 30rem; }
+  label { font-weight: 600; margin-top: var(--s-2); }
+  input:not([type='hidden']):not([type='checkbox']) { font: inherit; padding: .8em 1em; border-radius: var(--radius-m); border: 2px solid currentColor; background: var(--paper); color: var(--ink); width: 100%; }
+  input:focus-visible { outline-offset: 2px; }
+  .fine { font-size: var(--t-sm); opacity: .85; }
+  button { justify-self: start; margin-top: var(--s-2); }
+  .status:empty { display: none; }
+  .status { font-weight: 600; }
+</style>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-wish]')) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      if (form.dataset.key?.includes('PLACEHOLDER')) { status.textContent = form.dataset.msgPending!; return; }
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        status.textContent = res.ok ? form.dataset.msgOk! : form.dataset.msgFail!;
+        if (res.ok) form.reset();
+      } catch { status.textContent = form.dataset.msgFail!; }
+    });
+  }
+</script>

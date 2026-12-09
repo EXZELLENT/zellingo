@@ -1,0 +1,90 @@
+---
+/** Two clicks to the right lab: pick what you want, then follow the one link that answers it. */
+import labs from '../data/labs.json';
+import WishForm from './WishForm.astro';
+import type { Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const lab = Object.fromEntries(labs.map((l) => [l.id, l]));
+const t = {
+  de: { h: 'Nicht sicher, welches Labor?', sub: 'Erster Klick: Was willst du? Zweiter Klick: Du bist da.', legend: 'Was willst du gerade?', idle: 'Hier erscheint dein Labor.',
+    options: [
+      { to: 'sprachwerk', q: 'Eine telc-Prüfung bestehen.', a: 'Dann ins Sprachwerk. Dort lernst du in festen Gruppen, Teilstufe für Teilstufe, mit Blick auf die telc-Prüfung.' },
+      { to: 'sprachwerk', q: 'Strukturiert Deutsch lernen, Stufe für Stufe.', a: 'Dann ins Sprachwerk: von A1 bis C1, 40 Stunden pro Teilstufe, wochentags oder als Wochenend-Intensiv.' },
+      { to: 'sprachcafe', q: 'Einfach Deutsch sprechen und Leute treffen.', a: 'Dann ins Sprach Café: kostenlos, von 17 bis 19 Uhr, in Berlin oder Cottbus.' },
+      { to: 'other', q: 'Eine andere Sprache lernen.', a: 'Dafür gibt es noch kein Labor. Sag uns, welche Sprache du suchst, dann wissen wir, was wir als Nächstes bauen.' },
+    ] },
+  en: { h: 'Not sure which lab?', sub: 'First click: what do you want? Second click: you are there.', legend: 'What do you want right now?', idle: 'Your lab will appear here.',
+    options: [
+      { to: 'sprachwerk', q: 'Pass a telc exam.', a: 'Then Sprachwerk. You learn in a fixed group, one sub-level at a time, with the telc exam in view.' },
+      { to: 'sprachwerk', q: 'Learn German properly, level by level.', a: 'Then Sprachwerk: A1 to C1, 40 hours per sub-level, on weekdays or as a weekend intensive.' },
+      { to: 'sprachcafe', q: 'Just speak German and meet people.', a: 'Then Sprach Café: free, 17:00 to 19:00, in Berlin or Cottbus.' },
+      { to: 'other', q: 'Learn a different language.', a: 'There is no lab for that yet. Tell us which language you are looking for, so we know what to build next.' },
+    ] },
+}[lang];
+---
+<section class="chooser section wrap" aria-labelledby="choose-h" data-chooser>
+  <div class="head">
+    <h2 id="choose-h" class="h-section">{t.h}</h2>
+    <p class="lede">{t.sub}</p>
+  </div>
+  <div class="body">
+    <ul class="options" aria-label={t.legend}>
+      {t.options.map((o, i) => (
+        <li><button type="button" aria-pressed="false" aria-controls={`answer-${i}`} data-pick={i}>
+          <span class="n" aria-hidden="true">{String.fromCharCode(65 + i)}</span><span class="q">{o.q}</span>
+        </button></li>
+      ))}
+    </ul>
+    <div class="answers" aria-live="polite">
+      <p class="idle" data-idle aria-hidden="true"><span class="idle-arrow">←</span>{t.idle}</p>
+      {t.options.map((o, i) => (
+        <div id={`answer-${i}`} class="answer on-violet" hidden data-answer={i}>
+          <p class="a">{o.a}</p>
+          {o.to === 'other'
+            ? <WishForm lang={lang} id={`wish-home-${i}`} />
+            : <a class="btn" href={lab[o.to].url}>{lab[o.to].cta[lang]} <span class="arrow" aria-hidden="true">→</span></a>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  :global(html:not(.js)) .chooser { display: none; }
+  .head { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+  .body { display: grid; gap: var(--s-5); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .body { grid-template-columns: 5fr 6fr; align-items: start; } }
+  .options { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+  .options li { border-bottom: 2px solid var(--ink); }
+  button[data-pick] { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: var(--s-3); align-items: baseline; width: 100%; padding: var(--s-4) var(--s-2);
+    font-family: var(--brand-display); font-weight: 700; font-size: var(--t-md); line-height: 1.25; transition: transform 380ms var(--spring), color var(--dur-fast); }
+  button[data-pick]:hover { transform: translateX(8px); color: var(--violet); }
+  button[data-pick]:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+  button[aria-pressed='true'] { color: var(--violet); transform: translateX(14px); }
+  .n { font-size: var(--t-sm); font-family: var(--font-text); font-weight: 800; width: 1.9em; height: 1.9em; flex: none; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 50%; transform: translateY(-.15em); }
+  button[aria-pressed='true'] .n { background: var(--violet); color: #fff; border-color: var(--violet); }
+  .answers { position: relative; min-height: 12rem; }
+  .idle { display: flex; align-items: center; gap: var(--s-3); min-height: 14rem; padding: var(--s-5); border: 2px dashed var(--brand-rule); border-radius: var(--radius-m); color: var(--brand-muted); font-weight: 600; }
+  .idle[hidden] { display: none; }
+  .idle-arrow { font-family: var(--brand-display); font-size: var(--t-xl); color: var(--violet); animation: point 1.8s var(--spring) infinite; }
+  @keyframes point { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(-8px); } }
+  @media (max-width: 899px) { .idle { display: none; } }
+  .answer[hidden] { display: none; }
+  .answer { border-radius: var(--radius-m); padding: clamp(var(--s-4), 4vw, var(--s-6)); display: grid; gap: var(--s-4); justify-items: start; }
+  .answer:not([hidden]) { animation: pop 560ms var(--spring) both; }
+  @keyframes pop { from { transform: translateY(16px) rotate(-1.5deg) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  .a { font-size: var(--t-md); max-width: 40ch; }
+</style>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-chooser]')) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const answers = [...root.querySelectorAll<HTMLElement>('[data-answer]')];
+    const idle = root.querySelector<HTMLElement>('[data-idle]');
+    buttons.forEach((b, i) => b.addEventListener('click', () => {
+      buttons.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+      answers.forEach((a, k) => (a.hidden = k !== i));
+      if (idle) idle.hidden = true;
+      if (matchMedia('(max-width: 899px)').matches) answers[i].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+  }
+</script>

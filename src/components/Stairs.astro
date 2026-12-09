@@ -1,0 +1,23 @@
+---
+/** Sprachwerk's levels as a staircase. Yellow labels sit on violet only. */
+interface Props { levels: string[]; label: string }
+const { levels, label } = Astro.props;
+---
+<ol class="stairs reveal" aria-label={label} style={`--n:${levels.length}`}>
+  {levels.map((l, i) => <li style={`--i:${i}`}><span>{l}</span></li>)}
+</ol>
+<style>
+  .stairs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); align-items: end; gap: 6px; height: clamp(220px, 30vw, 340px); }
+  .stairs li { background: var(--violet); color: var(--yellow); border-radius: var(--radius-m) var(--radius-m) 0 0; height: max(4.2rem, calc((var(--i) + 1) / var(--n) * 100%));
+    display: flex; align-items: flex-start; justify-content: center; padding-top: var(--s-3); font-family: var(--brand-display); font-weight: 800; font-size: var(--t-lg);
+    transform-origin: 50% 100%; }
+  .stairs li:nth-child(even) { background: var(--violet-deep); }
+  :global(.js) .stairs li { transform: scaleY(.05); transition: transform 900ms var(--spring); transition-delay: calc(var(--i) * 90ms); }
+  :global(.js) .stairs.is-in li { transform: none; }
+  .stairs li span { display: inline-block; }
+  .stairs.is-in li span { animation: hop 700ms var(--spring) both; animation-delay: calc(var(--i) * 90ms + 500ms); }
+  @keyframes hop { 0% { transform: translateY(0); } 40% { transform: translateY(-14px) rotate(-6deg); } 100% { transform: none; } }
+  /* reveal opacity is not wanted here, the steps grow instead */
+  :global(.js) .stairs.reveal { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .stairs li { transform: none; } }
+</style>

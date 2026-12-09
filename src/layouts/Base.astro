@@ -1,12 +1,17 @@
 ---
-import '@fontsource-variable/hanken-grotesk';
-import '@fontsource-variable/bricolage-grotesque';
 import '../family/family.css';
 import '../family/zellingo.css';
+import '../styles/fonts.css';
+import '../styles/site.css';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
+import textFont from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import footer from '../family/footer.json';
-interface Props { title: string; description?: string; lang?: 'de' | 'en' }
-const { title, description = '', lang = 'de' } = Astro.props;
+import Header from '../components/Header.astro';
+import { pageUrl, type Lang } from '../lib/site';
+interface Props { title: string; description?: string; lang?: Lang; page?: '' | 'labs/' }
+const { title, description = '', lang = 'de', page = '' } = Astro.props;
 const f = footer[lang];
+const skip = lang === 'de' ? 'Zum Inhalt springen' : 'Skip to content';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -15,15 +20,23 @@ const f = footer[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#5B16D0" />
+    <link rel="alternate" hreflang="de" href={pageUrl('de', page)} />
+    <link rel="alternate" hreflang="en" href={pageUrl('en', page)} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#main">{skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main"><slot /></main>
     <footer class="wrap family-footer">
       <p>{f.partOf}</p>
       <nav aria-label={f.sisters}>
         {footer.sites.map((s) => <a href={s.url}>{s.name}</a>)}
       </nav>
-      <nav>
+      <nav aria-label={lang === 'de' ? 'Rechtliches' : 'Legal'}>
         <a href="https://exzellentgruppe.de/impressum">{f.impressum}</a>
         <a href="https://exzellentgruppe.de/datenschutz">{f.privacy}</a>
       </nav>
@@ -32,5 +45,5 @@ const f = footer[lang];
 </html>
 <style>
   .family-footer { display: flex; flex-wrap: wrap; gap: var(--s-4); padding-block: var(--s-6); border-top: 1px solid var(--brand-rule); color: var(--brand-muted); font-size: var(--t-sm); }
-  .family-footer nav { display: flex; gap: var(--s-3); }
+  .family-footer nav { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
 </style>

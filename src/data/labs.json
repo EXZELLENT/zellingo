@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sprachwerk",
+    "number": "01",
+    "name": "Sprachwerk",
+    "status": "open",
+    "url": "https://sprachwerk.exzellent.co",
+    "futureHost": "sprachwerk.zellingo.com",
+    "language": { "de": "Deutsch", "en": "German" },
+    "levels": ["A1", "A2", "B1", "B2", "C1"],
+    "format": { "de": "Kurse in festen Gruppen, mit telc-Fokus", "en": "Cohort courses with a telc focus" },
+    "cost": null,
+    "where": { "de": "Siehe Sprachwerk", "en": "See Sprachwerk" },
+    "tagline": { "de": "Deutsch von A1 bis C1, gebaut für die telc-Prüfung.", "en": "German from A1 to C1, built for the telc exam." },
+    "summary": {
+      "de": "Sprachwerk ist das Labor für alle, die ein Ziel haben: eine Stufe schaffen, eine Prüfung bestehen, mit Deutsch weiterkommen. Gelernt wird in Gruppen, Teilstufe für Teilstufe.",
+      "en": "Sprachwerk is the lab for people with a goal: pass a level, pass an exam, get further with German. You learn in a group, one sub-level at a time."
+    },
+    "tracks": [
+      { "id": "weekday", "hours": 4, "label": { "de": "Wochentags", "en": "Weekday track" } },
+      { "id": "weekend", "hours": 6, "label": { "de": "Wochenend-Intensiv", "en": "Weekend intensive" } }
+    ],
+    "hoursPerSubLevel": 40,
+    "cta": { "de": "Zu Sprachwerk", "en": "Go to Sprachwerk" }
+  },
+  {
+    "id": "sprachcafe",
+    "number": "02",
+    "name": "Sprach Café",
+    "status": "open",
+    "url": "https://sprachcafe.exzellent.co",
+    "futureHost": "cafe.zellingo.com",
+    "language": { "de": "Deutsch", "en": "German" },
+    "levels": [],
+    "format": { "de": "Treffen zum Sprechen, im Café", "en": "Conversation meetups in a café" },
+    "cost": { "de": "kostenlos", "en": "free" },
+    "where": { "de": "Berlin und Cottbus", "en": "Berlin and Cottbus" },
+    "time": "17:00–19:00",
+    "places": [
+      { "city": "Berlin", "venue": "Café Madame" },
+      { "city": "Cottbus", "venue": "Cosmix" }
+    ],
+    "tagline": { "de": "Deutsch sprechen, nicht pauken. Kostenlos, im Café.", "en": "Speak German, don't cram it. Free, in a café." },
+    "summary": {
+      "de": "Sprach Café ist das Labor für den Mund statt fürs Heft: zwei Stunden am Tisch mit anderen, die auch Deutsch sprechen wollen. Ohne Anmeldegebühr, ohne Prüfung.",
+      "en": "Sprach Café is the lab for your mouth rather than your notebook: two hours at a table with others who want to speak German too. No fee, no exam."
+    },
+    "cta": { "de": "Zum Sprach Café", "en": "Go to Sprach Café" }
+  }
+]
