@@ -1,0 +1,23 @@
+# Builds pull requests without deploying them.
+name: Check build
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+        env:
+          PAGES_SITE: https://zellingo.com
+      - name: Check the custom domain
+        run: |
+          grep -qx 'zellingo.com' dist/CNAME
+          grep -q 'rel="canonical" href="https://zellingo.com/' dist/index.html
+          ! grep -rlE '(href|src)="/zellingo/' dist
+          echo "$(find dist -name '*.html' | wc -l) pages built"
