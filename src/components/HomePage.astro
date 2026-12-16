@@ -59,6 +59,7 @@ const rooms = navPages.filter((p) => p !== 'labs');
 
     <section class="wrap section">
       <p class="statement">{t.intro}</p>
+      <p><a href={import.meta.env.BASE_URL.replace(/\/$/, '') + '/exzi-live/'}>EXZI Live · {lang === 'de' ? 'Vorstellungsgespräch auf Deutsch üben' : 'Practice a German job interview'} →</a></p>
     </section>
 
     <section class="wrap section" id={anchor} aria-labelledby="house-h">
