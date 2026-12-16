@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 202" fill="none">
+<title>EXZI, a smiling angel tutor</title>
+<style>
+#voice:target .lips { opacity:0 }
+#voice:target .mouth { opacity:1 }
+.mouth {opacity:0;transform-origin:110px 125px}
+.head {transform-origin:110px 143px}
+.expression {transform-origin:110px 98px}
+@media (prefers-reduced-motion:no-preference) {
+ #voice:target .head {animation:nod 3.8s ease-in-out infinite}
+ #voice:target .expression {animation:turn 3.8s ease-in-out infinite}
+ #voice:target .mouth {animation:speak .85s ease-in-out infinite}
+}
+@keyframes nod {0%,100%{transform:rotate(0)}32%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+@keyframes turn {0%,100%{transform:translateX(0)}32%{transform:translateX(-5px) scaleX(.97)}75%{transform:translateX(4px) scaleX(.98)}}
+@keyframes speak {0%,34%,74%,100%{transform:scale(1,.23)}14%{transform:scale(.87,.86)}48%{transform:scale(.7,1.08)}61%{transform:scale(.9,.62)}87%{transform:scale(.68,.74)}}
+</style>
+<defs>
+ <linearGradient id="hair" x2=".45" y2="1"><stop stop-color="#864631"/><stop offset="1" stop-color="#422337"/></linearGradient>
+ <linearGradient id="robe" x2="0" y2="1"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#b3deda"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f6ad7d"/><stop offset=".52" stop-color="#ffcf9c"/><stop offset="1" stop-color="#ffc190"/></linearGradient>
+ <g id="wing" stroke-linejoin="round"><path fill="url(#robe)" stroke="#fff" stroke-width="3" d="M66 197Q20 184 23 169Q8 163 14 150Q-1 135 7 110C27 134 54 124 72 163Z"/><path d="M14 150Q26 161 46 163M23 169Q39 178 47 176" stroke="#aad4d4" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<use href="#wing"/><use href="#wing" transform="translate(220 0) scale(-1 1)"/>
+<path fill="url(#hair)" d="M52 82C60 21 162 25 168 84Q174 108 168 124C196 155 173 190 139 179H82C46 186 30 157 51 130Q39 108 52 82"/>
+<path fill="url(#robe)" stroke="#fff" stroke-width="3" d="M48 204Q48 157 94 151H126Q170 157 172 204Z"/>
+<path fill="#ed956e" d="M95 135V158Q110 183 125 158V135"/>
+<path fill="#13765f" d="M70 203L76 163 89 155Q109 193 131 155L144 163 150 203"/>
+<path fill="#fffdf3" d="M92 150L110 171 94 180 81 158ZM128 150L110 171 126 180 139 158Z"/>
+<path fill="#ffc957" d="M110 169L114 178 122 181 114 184 110 193 106 184 98 181 106 178Z"/>
+<g id="voice"><g class="head">
+ <ellipse cx="110" cy="17" rx="45" ry="10" stroke="#fff6c1" stroke-width="10"/>
+ <ellipse cx="110" cy="17" rx="45" ry="10" stroke="#f5b534" stroke-width="5"/>
+ <path fill="url(#hair)" d="M49 105C33 49 82 20 112 32C146 20 187 61 171 105L152 133H65Z"/>
+ <g fill="#f3a277"><circle cx="61" cy="107" r="13"/><circle cx="159" cy="107" r="13"/></g>
+ <path fill="url(#skin)" d="M61 87C61 31 159 32 159 87L157 111C154 136 127 151 110 151S66 137 63 111Z"/>
+ <g class="expression">
+  <g stroke="#633631" stroke-width="4" stroke-linecap="round"><path d="M77 88q8-6 17-2M126 86q8-4 17 2"/></g>
+  <g fill="#372634"><ellipse cx="87" cy="101" rx="6" ry="8"/><ellipse cx="133" cy="101" rx="6" ry="8"/></g>
+  <g stroke="#372634" stroke-width="3" stroke-linecap="round"><path d="M82 97l-4-3M138 97l4-3"/></g>
+  <g fill="white"><circle cx="89" cy="98" r="2"/><circle cx="135" cy="98" r="2"/></g>
+  <g fill="#f48f77" opacity=".7"><ellipse cx="80" cy="115" rx="9" ry="5"/><ellipse cx="140" cy="115" rx="9" ry="5"/></g>
+  <path d="M108 109q-4 6 4 5" stroke="#d77e60" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="lips" d="M100 123q10 10 20 0" stroke="#9e4145" stroke-width="3.5" stroke-linecap="round"/>
+  <g class="mouth"><path fill="#7c3040" d="M97 121Q110 118 123 121C120 140 100 140 97 121"/><path fill="#f28a85" d="M102 132Q110 124 118 132Q110 140 102 132"/><path fill="white" d="M100 121H120Q110 128 100 121"/></g>
+ </g>
+ <path fill="url(#hair)" d="M54 102Q44 43 112 36Q169 32 166 100Q138 89 124 61Q107 84 54 102"/>
+ <path stroke="#b86940" stroke-width="4" stroke-linecap="round" d="M62 77Q75 43 108 44M136 48Q152 55 157 70"/>
+ <g fill="#ffd675"><path d="M149 63l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><circle cx="55" cy="120" r="4"/><circle cx="165" cy="120" r="4"/></g>
+</g></g>
+</svg>
