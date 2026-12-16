@@ -9,10 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
       - uses: withastro/action@v3
         with: { node-version: 24 }
         env:
-          PAGES_SITE: https://zellingo.com
+          PAGES_SITE: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE: ${{ steps.pages.outputs.base_path || '/' }}
   deploy:
     needs: build
     runs-on: ubuntu-latest
