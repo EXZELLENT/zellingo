@@ -52,6 +52,7 @@ el('mic').onclick = () => {
     const r = recognition = new API();
     r.lang = 'de-DE';
     r.processLocally = true;
+    if (r.processLocally !== true) { recognition = null; return unavailable(); }
     r.onresult = e => {
       if (recognition === r) el('answer').value = e.results[0][0].transcript;
     };
