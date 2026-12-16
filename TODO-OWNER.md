@@ -26,7 +26,6 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 ## Things only you can provide
 - **Logo.** There is no Zellingo logo file, so the header uses the name set in Bricolage Grotesque and the favicon is a simple yellow Z on violet.
 - **Share image.** `public/og.png` (1200 × 630) is a designed placeholder: the yellow word "Haus" on violet with the German claim. It is used for both languages. Replace the file to change it.
-- **Domain.** `astro.config.mjs` still points to `exzellent.github.io`. When zellingo.com is connected: set `site` to `https://zellingo.com`, remove `PAGES_BASE` from `.github/workflows/deploy.yml` and add `public/CNAME`. Canonical links, the sitemap and `robots.txt` all follow those two settings. Until then `robots.txt` has no effect, because search engines only read it at the root of a host and the site sits in `/zellingo/`.
 - **Search Console.** After the domain is live, submit `https://zellingo.com/sitemap-index.xml`.
 
 ## Decisions I made that you may want to change
