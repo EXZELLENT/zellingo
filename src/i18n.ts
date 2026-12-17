@@ -1,6 +1,6 @@
 // Copy and routes for both languages. Facts about the labs live in src/data/labs.json.
 export type Lang = 'de' | 'en';
-export type Page = 'home' | 'labs' | 'languages' | 'test' | 'play' | 'teachers' | 'journal' | 'contact';
+export type Page = 'home' | 'labs' | 'languages' | 'test' | 'play' | 'teachers' | 'journal' | 'contact' | 'privacy';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const routes: Record<Page, Record<Lang, string>> = {
@@ -12,14 +12,31 @@ const routes: Record<Page, Record<Lang, string>> = {
   teachers: { de: '/lehrkraefte/', en: '/en/teachers/' },
   journal: { de: '/journal/', en: '/en/journal/' },
   contact: { de: '/kontakt/', en: '/en/contact/' },
+  privacy: { de: '/datenschutz/', en: '/en/privacy/' },
 };
 /** Pages in the order of the header navigation. */
 export const navPages = ['labs', 'languages', 'test', 'play', 'teachers', 'journal', 'contact'] as const;
 export const href = (page: Page, lang: Lang, hash = '') => base + routes[page][lang] + hash;
 /** A journal post lives under the journal index of its language. */
 export const postHref = (lang: Lang, slug: string) => `${base}${routes.journal[lang]}${slug}/`;
-/** Legal pages are shared by the whole family and live on the group site. */
-export const legal = { impressum: 'https://exzellentgruppe.de/impressum', privacy: 'https://exzellentgruppe.de/datenschutz' };
+/**
+ * Legal pages on exzellentgruppe.de, checked on 2026-12-17.
+ * The canonical addresses end with a slash (the unslashed paths only redirect).
+ * English is /en/legal-notice/ and /en/privacy/. /en/impressum, /en/datenschutz,
+ * /privacy and /terms answer 404, so they are not used.
+ * There is no terms page.
+ * Impressum stays on the group site. Datenschutz for this site is the local privacy page:
+ * the group notice describes exzellentgruppe.de and says each company site has its own.
+ */
+export const groupLegal = {
+  de: { impressum: 'https://exzellentgruppe.de/impressum/', privacy: 'https://exzellentgruppe.de/datenschutz/' },
+  en: { impressum: 'https://exzellentgruppe.de/en/legal-notice/', privacy: 'https://exzellentgruppe.de/en/privacy/' },
+} as const;
+export const legal = (lang: Lang) => ({
+  impressum: groupLegal[lang].impressum,
+  privacy: href('privacy', lang),
+  groupPrivacy: groupLegal[lang].privacy,
+});
 export const asset = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 
 export const copy = {
@@ -31,7 +48,7 @@ export const copy = {
       pending: 'Das Formular ist noch nicht freigeschaltet. Deine Nachricht wurde nicht gesendet. Bitte versuch es später noch einmal.',
       ok: 'Danke! Deine Nachricht ist angekommen.',
       fail: 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal.',
-      privacy: 'Deine Angaben nutzen wir nur, um deine Nachricht zu bearbeiten.',
+      privacy: 'Deine Angaben nutzen wir nur, um deine Nachricht zu bearbeiten. Das Formular übermittelt sie über Web3Forms.',
       privacyLink: 'Datenschutz',
     },
     home: {
@@ -99,7 +116,7 @@ export const copy = {
         email: 'E-Mail (freiwillig)',
         emailHint: 'Nur wenn du eine Antwort möchtest.',
         send: 'Wunsch abschicken',
-        privacy: 'Deine Angaben nutzen wir nur, um diesen Wunsch zu bearbeiten.',
+        privacy: 'Deine Angaben nutzen wir nur, um diesen Wunsch zu bearbeiten. Das Formular übermittelt sie über Web3Forms.',
         privacyLink: 'Datenschutz',
         pending: 'Das Formular ist noch nicht freigeschaltet. Dein Wunsch wurde nicht gesendet. Bitte versuch es später noch einmal.',
         ok: 'Danke! Dein Wunsch ist angekommen.',
@@ -116,7 +133,7 @@ export const copy = {
       pending: 'This form is not switched on yet. Your message was not sent. Please try again later.',
       ok: 'Thank you! Your message has arrived.',
       fail: 'Sorry, that did not work. Please try again later.',
-      privacy: 'We use what you enter only to handle your message.',
+      privacy: 'We use what you enter only to handle your message. The form sends it through Web3Forms.',
       privacyLink: 'Privacy',
     },
     home: {
@@ -184,7 +201,7 @@ export const copy = {
         email: 'Email (optional)',
         emailHint: 'Only if you would like a reply.',
         send: 'Send my wish',
-        privacy: 'We use what you enter only to handle this wish.',
+        privacy: 'We use what you enter only to handle this wish. The form sends it through Web3Forms.',
         privacyLink: 'Privacy',
         pending: 'This form is not switched on yet. Your wish was not sent. Please try again later.',
         ok: 'Thank you! Your wish has arrived.',

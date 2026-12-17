@@ -3,9 +3,13 @@
 Everything below is missing, assumed or waiting for you. Nothing on the pages was invented; where a fact was missing the copy stays general.
 
 ## Urgent before going public
-- **Legal links lead nowhere yet.** Footer, forms and the Contact page link to `https://exzellentgruppe.de/impressum` and `/datenschutz`. On 2026-12-09 that domain did not answer at all. The site has no legal pages of its own (as agreed), so those two pages must be live before zellingo.com is promoted. Company details (representative, HRB, VAT ID) are still missing there too.
-- **Web3Forms access key.** Put it in `src/data/site.json` (`web3formsKey`). Until then **both forms** (the wish form on the Labs page and the Contact form) send nothing and say so to the visitor. Also decide which inbox receives the messages.
-- **Privacy text for the forms.** The privacy page must name Web3Forms as processor before the forms go live.
+- **Web3Forms access key.** Still the placeholder in `src/data/site.json` (`web3formsKey`). Both forms read only that field. While it is empty or still says PLACEHOLDER they do not send anything and tell the visitor so. Paste the real key there, and decide which inbox receives the messages. Do not put the key anywhere else.
+- **DNS for zellingo.com.** On 2026-12-17 the name resolved to `212.123.41.108` and the TLS handshake timed out. The built site answers at `https://exzellent.github.io/zellingo/`. `public/CNAME` is `zellingo.com`. Point the domain at GitHub Pages before promoting the custom domain. Do not treat this file as a deploy.
+- **Company details.** The Impressum on exzellentgruppe.de still has placeholders for legal form, address, representative, register, HRB, VAT ID and email (checked 2026-12-17 at `/impressum/` and `/en/legal-notice/`). The privacy pages point there and do not invent them. A lawyer has not reviewed the text; it is marked as a draft, same as the group notice.
+- **Web3Forms contract details.** Provider, seat and the data-processing agreement are still `[folgt]` / `[to follow]` on the privacy pages, the same gap as on the group notice.
+
+## Checked, no longer blocking the build
+- **Legal URLs.** On 2026-12-17 these returned 200: `https://exzellentgruppe.de/impressum/`, `/datenschutz/`, `/en/legal-notice/`, `/en/privacy/`. Unslashed paths only 301 to those. `/en/impressum`, `/en/datenschutz`, `/privacy` and `/terms` returned 404, so the site does not link to them. The group privacy notice already names Web3Forms and says each company site has its own notice, so Zellingo’s notice is `/datenschutz/` and `/en/privacy/` and names Web3Forms as the form processor. Impressum stays on the group site, in the visitor’s language.
 
 ## Facts and copy to confirm or supply
 - **Sprachwerk levels: A1 to C1 or A1 to C2?** The brief says A1 to C1, so every page says A1 to C1. The live site sprachwerk.exzellent.co says A1 to C2. If C2 is right, add it to `levels` in `src/data/labs.json` and `src/data/languages.json`.

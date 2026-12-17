@@ -1,9 +1,10 @@
 ---
-// Contact: one Web3Forms form. The access key comes from src/data/site.json; while it is still the
-// placeholder the form has no action and src/scripts/form.ts tells the visitor that nothing was sent.
+// Contact: one Web3Forms form. The access key comes from src/data/site.json. While it is empty
+// or still the placeholder, the form has no action and tells the visitor that nothing was sent.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import { copy, href, legal, type Lang } from '../i18n';
+import { web3formsReady } from '../web3forms';
 import site from '../data/site.json';
 import labsData from '../data/labs.json';
 interface Props { lang: Lang }
@@ -27,7 +28,7 @@ const t = {
     topic: 'Worum geht es?', topics: ['Allgemeine Frage', 'Sprachwerk', 'Sprach Café', 'Diese Website'],
     message: 'Deine Nachricht', send: 'Nachricht senden', subject: 'Zellingo: Nachricht über das Kontaktformular',
     required: 'Alle Felder sind Pflichtfelder.',
-    legalP: 'Impressum und Datenschutz gelten für die ganze Exzellent Gruppe und stehen auf deren Seite.',
+    legalP: 'Das Impressum der Exzellent Gruppe steht auf deren Seite. Der Datenschutz für diese Website steht hier und nennt Web3Forms als Empfänger der Formulare.',
     impressum: 'Impressum', privacy: 'Datenschutz',
   },
   en: {
@@ -47,11 +48,12 @@ const t = {
     topic: 'What is it about?', topics: ['General question', 'Sprachwerk', 'Sprach Café', 'This website'],
     message: 'Your message', send: 'Send message', subject: 'Zellingo: message from the contact form',
     required: 'All fields are required.',
-    legalP: 'Legal notice and privacy policy cover the whole Exzellent Gruppe and live on its site.',
+    legalP: 'The legal notice of Exzellent Gruppe lives on its site. The privacy notice for this website is here and names Web3Forms as the recipient of the forms.',
     impressum: 'Legal notice', privacy: 'Privacy',
   },
 }[lang];
-const keyReady = !site.web3formsKey.includes('PLACEHOLDER');
+const keyReady = web3formsReady(site.web3formsKey);
+const law = legal(lang);
 const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wish'), out: false }
   : lab ? { url: labsData.labs.find((l) => l.id === lab)!.url, out: true } : { url: '#contact-form', out: false };
 ---
@@ -67,13 +69,13 @@ const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wis
             return <li><a href={url}><b>{w.q}</b><span><span aria-hidden="true">{out ? '↗' : '→'}</span> {w.a}</span></a></li>;
           })}
         </ul>
-        <p class="contact__legal">{t.legalP} <a href={legal.impressum}>{t.impressum}</a> · <a href={legal.privacy}>{t.privacy}</a></p>
+        <p class="contact__legal">{t.legalP} <a href={law.impressum}>{t.impressum}</a> · <a href={law.privacy}>{t.privacy}</a></p>
       </div>
       <div class="contact__form" id="contact-form">
         <h2>{t.formH2}</h2>
         <form class="wish" method="post" action={keyReady ? 'https://api.web3forms.com/submit' : undefined}
           data-w3f data-ready={keyReady ? 'true' : 'false'} data-pending={f.pending} data-ok={f.ok} data-fail={f.fail}>
-          <input type="hidden" name="access_key" value={site.web3formsKey} />
+          {keyReady && <input type="hidden" name="access_key" value={site.web3formsKey} />}
           <input type="hidden" name="subject" value={t.subject} />
           <input type="hidden" name="page_language" value={lang} />
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -98,8 +100,10 @@ const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wis
             <textarea id="c-message" name="message" rows="6" required maxlength="4000"></textarea>
           </div>
           <button class="btn" type="submit">{t.send}</button>
-          <p class="wish__privacy">{f.privacy} <a href={legal.privacy}>{f.privacyLink}</a></p>
-          <p class="wish__status" role="status" data-status></p>
+          <p class="wish__privacy">{f.privacy} <a href={law.privacy}>{f.privacyLink}</a></p>
+          {keyReady
+            ? <p class="wish__status" role="status" data-status></p>
+            : <p class="wish__status" role="status" data-status>{f.pending}</p>}
         </form>
       </div>
     </section>
