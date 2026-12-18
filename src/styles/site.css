@@ -51,6 +51,8 @@ img, svg { max-width: 100%; }
 .site-header__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding-block: var(--s-3); }
 .logo { font-family: var(--z-display); font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; text-decoration: none; color: var(--brand-accent); padding-block: var(--s-1); }
 .on-accent .logo { color: var(--brand-signal); }
+.logo { display: inline-flex; align-items: center; gap: .5rem; }
+.logo__mark { width: 2.75rem; height: 2.75rem; border-radius: .7rem; flex: none; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
 .site-nav a { display: inline-block; padding: var(--s-2) 10px; font-weight: 600; font-size: 1rem; text-decoration: none; border-radius: var(--radius-m); }
