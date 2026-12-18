@@ -28,7 +28,7 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 - **Contact page.** No email address, phone number or postal address is shown, because none was given for Zellingo. Add them if you want them public.
 
 ## Things only you can provide
-- **Logo.** There is no Zellingo logo file, so the header uses the name set in Bricolage Grotesque and the favicon is a simple yellow Z on violet.
+- **Logo.** Added from the file you sent on 18 Dec 2026: header mark, browser icon (32 px) and home-screen icon (180 px). The share image (`public/og.png`) still has no logo; send a 1200 × 630 version if you want one.
 - **Share image.** `public/og.png` (1200 × 630) is a designed placeholder: the yellow word "Haus" on violet with the German claim. It is used for both languages. Replace the file to change it.
 - **Search Console.** After the domain is live, submit `https://zellingo.com/sitemap-index.xml`.
 

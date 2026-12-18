@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { copy, href, navPages, type Lang, type Page } from '../i18n';
+import logoMark from '../assets/zellingo-logo.webp';
 interface Props { lang: Lang; page: Page; onAccent?: boolean; otherHref: string }
 const { lang, page, onAccent = false, otherHref } = Astro.props;
 const t = copy[lang];
@@ -8,6 +10,7 @@ const other: Lang = lang === 'de' ? 'en' : 'de';
 <header class:list={['site-header', { 'on-accent': onAccent }]} data-header>
   <div class="wrap site-header__in">
     <a class="logo" href={href('home', lang)} aria-label={t.nav.home} aria-current={page === 'home' ? 'page' : undefined}>
+      <Image class="logo__mark" src={logoMark} alt="" width={44} height={44} densities={[1, 2]} loading="eager" />
       <span aria-hidden="true">{[...'Zellingo'].map((ch, i) => <span class="l" style={`--i:${i}`}>{ch}</span>)}</span>
     </a>
     {/* Small screens: the button opens the list. Without scripts the button stays hidden and the list is simply shown. */}
