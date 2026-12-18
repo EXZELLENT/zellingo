@@ -19,6 +19,7 @@ interface Props {
   ogType?: 'website' | 'article';
 }
 const { title, description = '', lang = 'de', page = 'home', headerOnAccent = false, alt, ogType = 'website' } = Astro.props;
+const law = legal(lang);
 const f = footer[lang];
 const t = copy[lang];
 const other: Lang = lang === 'de' ? 'en' : 'de';
@@ -73,8 +74,8 @@ const social = { de: 'Gelbes Wort „Haus“ auf Violett, darunter: Zellingo. Je
         {footer.sites.map((s) => <a href={s.url}>{s.name}</a>)}
       </nav>
       <nav aria-label={`${f.impressum}, ${f.privacy}`}>
-        <a href={legal.impressum}>{f.impressum}</a>
-        <a href={legal.privacy}>{f.privacy}</a>
+        <a href={law.impressum}>{f.impressum}</a>
+        <a href={law.privacy}>{f.privacy}</a>
       </nav>
     </footer>
     <script>

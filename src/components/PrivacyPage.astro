@@ -1,0 +1,183 @@
+---
+// Privacy notice for zellingo.com, in the same shape as the group notice on exzellentgruppe.de:
+// a draft, Art. 13 order, and square brackets where a fact is still missing. Nothing here is invented.
+// The voice is the site's ("du" / "you"), including the line under each form.
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import { groupLegal, href, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const alt = { de: href('privacy', 'de'), en: href('privacy', 'en') };
+const impressum = groupLegal[lang].impressum;
+const groupPrivacy = groupLegal[lang].privacy;
+const t = {
+  de: {
+    title: 'Datenschutz | Zellingo',
+    description: 'Datenschutzhinweise für zellingo.com: welche Daten die Seite verarbeitet und dass die Formulare über Web3Forms übermittelt werden.',
+    h1: 'Datenschutz',
+    h1Size: 'long',
+    lede: 'Welche personenbezogenen Daten zellingo.com verarbeitet, wozu, und welche Rechte du hast.',
+    draft: 'Entwurf, nicht rechtlich geprüft.',
+    draftP: 'Diese Seite ist wie die Datenschutzhinweise der Exzellent Gruppe gegliedert, aber noch nicht von einer Anwältin oder einem Anwalt geprüft. Angaben in eckigen Klammern fehlen noch und werden ergänzt. Die Gliederung folgt Art. 13 DSGVO.',
+    hController: '1. Verantwortlicher',
+    controller: 'Verantwortlich für diese Website im Sinne von Art. 4 Nr. 7 DSGVO ist die Exzellent Gruppe. Rechtsform, Anschrift, vertretungsberechtigte Person und E-Mail stehen im Impressum, sobald sie dort ergänzt sind. Wir setzen sie hier nicht ein, solange sie fehlen.',
+    impressum: 'Impressum der Exzellent Gruppe',
+    hOfficer: '2. Datenschutzbeauftragter',
+    officer: 'Art. 13 Abs. 1 lit. b DSGVO: [Kontaktdaten des Datenschutzbeauftragten, sofern einer benannt ist: folgt]',
+    hHost: '3. Bereitstellung der Website',
+    host: 'Diese Website besteht aus statischen Seiten und wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc. (USA). Beim Aufruf einer Seite verarbeitet der Anbieter technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Adresse sowie Angaben zu Browser und Betriebssystem.',
+    purpose: 'Zweck',
+    hostPurpose: 'Auslieferung der Website, Sicherheit und Stabilität des Betriebs.',
+    basis: 'Rechtsgrundlage',
+    hostBasis: 'Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren, funktionierenden Webangebot).',
+    third: 'Übermittlung in Drittländer',
+    hostThird: '[Grundlage der Übermittlung in die USA: folgt]',
+    keep: 'Speicherdauer',
+    hostKeep: '[Speicherdauer der Server-Protokolle beim Anbieter: folgt]',
+    hForms: '4. Formulare und Web3Forms',
+    forms: 'Wenn du das Kontaktformular nutzt, verarbeiten wir Name, E-Mail-Adresse, Thema und Nachricht. Wenn du auf der Labore-Seite einen Wunsch für ein neues Labor schickst, verarbeiten wir die genannte Sprache oder das Format und, falls du sie angibst, deine E-Mail-Adresse.',
+    web3: 'Beide Formulare werden über den Dienst Web3Forms übermittelt. Web3Forms ist der Auftragsverarbeiter für diese Übermittlung und leitet die Angaben per E-Mail an uns weiter. Solange das Formular nicht freigeschaltet ist, wird nichts gesendet; das Formular sagt dir das.',
+    formsPurpose: 'Beantwortung deiner Nachricht oder Bearbeitung deines Wunsches.',
+    formsBasis: 'Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen Kurs oder ein Angebot geht, und Art. 6 Abs. 1 lit. f DSGVO für allgemeine Anfragen.',
+    recipient: 'Empfänger',
+    formsRecipient: 'Web3Forms als Auftragsverarbeiter: [Anbieter, Sitz und Vertrag zur Auftragsverarbeitung: folgt]. Innerhalb der Gruppe die Stelle, die dein Anliegen betrifft.',
+    formsThird: '[Angabe nach Prüfung des Anbieters: folgt]',
+    formsKeep: '[Speicherdauer für Nachrichten und Wünsche: folgt]',
+    hQuiet: '5. Schriften, Cookies und Analyse',
+    quiet: 'Die Schriften dieser Website liegen auf demselben Server wie die Seiten selbst; beim Laden wird keine Verbindung zu Schriftanbietern aufgebaut. Die Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge.',
+    hLocal: '6. Was im Browser bleibt',
+    local: 'Der Einstufungstest speichert nichts. Das Spiel „der, die oder das“ merkt sich Serie und besten Stand nur in deinem Browser (localStorage) und schickt sie nicht an uns. Die Übungsseite EXZI Live nutzt die Spracherkennung deines Browsers nur, wenn du auf Sprechen drückst; es wird keine Aufnahme gespeichert.',
+    hLinks: '7. Andere Websites',
+    linksBefore: 'Links zu den Laboren und zu den anderen Seiten der Gruppe führen auf deren eigene Angebote. Für exzellentgruppe.de gelten die',
+    linksLink: 'Datenschutzhinweise der Exzellent Gruppe',
+    linksAfter: '.',
+    hRights: '8. Deine Rechte',
+    rightsLead: 'Du hast gegenüber dem Verantwortlichen das Recht auf',
+    rights: [
+      'Auskunft über deine Daten (Art. 15 DSGVO),',
+      'Berichtigung unrichtiger Daten (Art. 16 DSGVO),',
+      'Löschung (Art. 17 DSGVO),',
+      'Einschränkung der Verarbeitung (Art. 18 DSGVO),',
+      'Datenübertragbarkeit (Art. 20 DSGVO) und',
+      'Widerspruch gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO).',
+    ],
+    rightsTail: 'Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Zuständig für uns ist: [zuständige Aufsichtsbehörde: folgt]',
+    hDuty: '9. Pflicht zur Bereitstellung',
+    duty: 'Du bist nicht verpflichtet, uns Daten zu geben. Ohne die Pflichtfelder im Kontaktformular können wir eine Nachricht nicht beantworten. Die E-Mail im Wunschformular ist freiwillig.',
+    hAuto: '10. Automatisierte Entscheidungen',
+    auto: 'Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet auf dieser Website nicht statt.',
+  },
+  en: {
+    title: 'Privacy | Zellingo',
+    description: 'Privacy notice for zellingo.com: which data this site processes, and that the forms are sent through Web3Forms.',
+    h1: 'Privacy',
+    h1Size: 'mid',
+    lede: 'Which personal data zellingo.com processes, why, and which rights you have.',
+    draft: 'Draft, not legally reviewed.',
+    draftP: 'This page follows the structure of the Exzellent Gruppe privacy notice, but it has not yet been reviewed by a lawyer. Details in square brackets are still missing and will be added. The German version is the authoritative one. The structure follows Art. 13 GDPR.',
+    hController: '1. Controller',
+    controller: 'The controller for this website within the meaning of Art. 4 (7) GDPR is Exzellent Gruppe. Legal form, address, authorised representative and email are on the legal notice once they have been added there. We do not fill them in here while they are missing.',
+    impressum: 'Legal notice of Exzellent Gruppe',
+    hOfficer: '2. Data protection officer',
+    officer: 'Art. 13 (1) (b) GDPR: [Contact details of the data protection officer, if one is appointed: to follow]',
+    hHost: '3. Serving the website',
+    host: 'This website consists of static pages and is served through GitHub Pages, a service of GitHub, Inc. (USA). When a page is requested, the provider processes technically necessary data, in particular your IP address, the date and time of the request, the address requested, and details of your browser and operating system.',
+    purpose: 'Purpose',
+    hostPurpose: 'Delivering the website, security and stable operation.',
+    basis: 'Legal basis',
+    hostBasis: 'Art. 6 (1) (f) GDPR (legitimate interest in a secure, working website).',
+    third: 'Transfers to third countries',
+    hostThird: '[Basis for the transfer to the USA: to follow]',
+    keep: 'Retention',
+    hostKeep: '[How long the provider keeps server logs: to follow]',
+    hForms: '4. Forms and Web3Forms',
+    forms: 'If you use the contact form, we process your name, email address, topic and message. If you send a wish for a new lab on the Labs page, we process the language or format you name and, if you give it, your email address.',
+    web3: 'Both forms are sent through the Web3Forms service. Web3Forms is the processor for that submission and forwards the details to us by email. While a form is not switched on, nothing is sent; the form tells you so.',
+    formsPurpose: 'Answering your message or handling your wish.',
+    formsBasis: 'Art. 6 (1) (b) GDPR where a course or an offer is concerned, and Art. 6 (1) (f) GDPR for general enquiries.',
+    recipient: 'Recipients',
+    formsRecipient: 'Web3Forms as processor: [Provider, seat and data processing agreement: to follow]. Within the group, the team your request concerns.',
+    formsThird: '[To be stated after reviewing the provider: to follow]',
+    formsKeep: '[Retention period for messages and wishes: to follow]',
+    hQuiet: '5. Fonts, cookies and analytics',
+    quiet: 'The fonts on this website are served from the same server as the pages; no connection is made to font providers. The website sets no cookies and uses no analytics or tracking tools.',
+    hLocal: '6. What stays in the browser',
+    local: 'The placement test stores nothing. The der/die/das game keeps the streak and best score only in your browser (localStorage) and does not send them to us. The EXZI Live practice page uses your browser’s speech recognition only if you press Speak; no recording is saved.',
+    hLinks: '7. Other websites',
+    linksBefore: 'Links to the labs and to the group’s other sites lead to their own offers. For exzellentgruppe.de, the',
+    linksLink: 'privacy notice of Exzellent Gruppe',
+    linksAfter: ' applies.',
+    hRights: '8. Your rights',
+    rightsLead: 'You have the right to',
+    rights: [
+      'access your data (Art. 15 GDPR),',
+      'have incorrect data corrected (Art. 16 GDPR),',
+      'erasure (Art. 17 GDPR),',
+      'restriction of processing (Art. 18 GDPR),',
+      'data portability (Art. 20 GDPR), and',
+      'object to processing based on Art. 6 (1) (f) GDPR (Art. 21 GDPR).',
+    ],
+    rightsTail: 'You can withdraw any consent at any time with effect for the future (Art. 7 (3) GDPR). You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is: [competent supervisory authority: to follow]',
+    hDuty: '9. Whether you have to provide data',
+    duty: 'You are not obliged to give us any data. Without the required fields on the contact form we cannot answer a message. The email on the wish form is optional.',
+    hAuto: '10. Automated decisions',
+    auto: 'This website does not use automated decision-making, including profiling, within the meaning of Art. 22 GDPR.',
+  },
+}[lang];
+---
+<Base title={t.title} description={t.description} lang={lang} page="privacy" alt={alt}>
+  <main id="main">
+    <PageHero h1={t.h1} lede={t.lede} size={t.h1Size} />
+    <article class="wrap prose page-end legal">
+      <p><strong>{t.draft}</strong> {t.draftP}</p>
+
+      <h2>{t.hController}</h2>
+      <p>{t.controller} <a href={impressum}>{t.impressum}</a></p>
+
+      <h2>{t.hOfficer}</h2>
+      <p>{t.officer}</p>
+
+      <h2>{t.hHost}</h2>
+      <p>{t.host}</p>
+      <ul>
+        <li><strong>{t.purpose}.</strong> {t.hostPurpose}</li>
+        <li><strong>{t.basis}.</strong> {t.hostBasis}</li>
+        <li><strong>{t.third}.</strong> {t.hostThird}</li>
+        <li><strong>{t.keep}.</strong> {t.hostKeep}</li>
+      </ul>
+
+      <h2>{t.hForms}</h2>
+      <p>{t.forms}</p>
+      <p>{t.web3}</p>
+      <ul>
+        <li><strong>{t.purpose}.</strong> {t.formsPurpose}</li>
+        <li><strong>{t.basis}.</strong> {t.formsBasis}</li>
+        <li><strong>{t.recipient}.</strong> {t.formsRecipient}</li>
+        <li><strong>{t.third}.</strong> {t.formsThird}</li>
+        <li><strong>{t.keep}.</strong> {t.formsKeep}</li>
+      </ul>
+
+      <h2>{t.hQuiet}</h2>
+      <p>{t.quiet}</p>
+
+      <h2>{t.hLocal}</h2>
+      <p>{t.local}</p>
+
+      <h2>{t.hLinks}</h2>
+      <p>{t.linksBefore} <a href={groupPrivacy}>{t.linksLink}</a>{t.linksAfter}</p>
+
+      <h2>{t.hRights}</h2>
+      <p>{t.rightsLead}</p>
+      <ul>
+        {t.rights.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>{t.rightsTail}</p>
+
+      <h2>{t.hDuty}</h2>
+      <p>{t.duty}</p>
+
+      <h2>{t.hAuto}</h2>
+      <p>{t.auto}</p>
+    </article>
+  </main>
+</Base>

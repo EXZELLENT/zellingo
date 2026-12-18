@@ -7,5 +7,5 @@
     { "name": "Zellingo", "url": "https://zellingo.com" },
     { "name": "RRR Gruppe", "url": "https://rrrgruppe.de" }
   ],
-  "legal": { "note": "Impressum and Datenschutz live on exzellentgruppe.de/impressum and /datenschutz. Company details (representative, HRB, VAT ID) are still missing: owner to supply. Do not invent them." }
+  "legal": { "note": "Checked 2026-12-17. Impressum: https://exzellentgruppe.de/impressum/ (de) and https://exzellentgruppe.de/en/legal-notice/ (en). Both return 200. /en/impressum, /privacy and /terms return 404. Zellingo's own privacy notice is /datenschutz/ and /en/privacy/ and names Web3Forms. The group notice (https://exzellentgruppe.de/datenschutz/ and /en/privacy/) covers exzellentgruppe.de and says each company site has its own. Company details (representative, HRB, VAT ID) are still missing there. Do not invent them. npm run sync:family overwrites this file from EXZELLENT/web-family." }
 }
