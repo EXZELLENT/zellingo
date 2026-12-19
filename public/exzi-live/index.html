@@ -3,16 +3,26 @@
 <title>EXZI Live · German hotel interview | Zellingo</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:740px;padding:24px 16px 48px;background:#f5f7f4;color:#103936;font:17px/1.5 system-ui}a{color:#006750;font-weight:650}nav,header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}main{margin:28px auto;background:white;border-radius:26px;overflow:hidden;box-shadow:0 12px 50px #1539260e}header{background:linear-gradient(130deg,#d9f5eb,#fff0c8);flex-wrap:nowrap}header,section{padding:clamp(18px,4vw,36px)}img{width:32%;max-width:165px}h1,h2{line-height:1.13;letter-spacing:-.04em;margin:10px 0;font-size:clamp(26px,5vw,38px)}small{font-weight:bold;letter-spacing:.08em}button,textarea{font:inherit;border:1px solid #98bdb3;border-radius:14px;background:white;color:inherit;padding:12px 16px}button,summary{cursor:pointer;font-weight:650}button:hover,details{background:#edf7f3}button.primary{color:white;background:#06634f}details{margin:20px auto;padding:16px;border-radius:14px}textarea{width:100%;margin:8px 0}#status{color:#39615b;min-height:1.5em}button:disabled{opacity:.55}footer{font-size:15px}p{margin:10px 0}
+#upgrade{padding:24px;background:#edf7f3;border-radius:20px;margin-top:20px}
+#upgrade a,.plan{display:inline-block;background:#06634f;color:white;border-radius:14px;padding:12px 20px;margin:12px 0;font-weight:700}
+#upgrade small{display:block;color:#365953}
 </style>
 <nav><a href="../">Zellingo</a><b>EXZI Live</b></nav>
-<main><header><div><small>A1–A2 · FORMAL SIE</small><h1>Hotel job interview</h1>Guided German practice</div><img id="angel" src="angel.svg" alt="EXZI, your angel tutor"></header>
-<section>
+<main><header><div><small>A1–A2 · FORMAL SIE</small><h1>Hotel job interview</h1>3 free guided questions</div><img id="angel" src="angel.svg" alt="EXZI, your angel tutor"></header>
+<section id="practice">
 <small id="step"></small><h2 tabindex="-1" lang="de" id="question"></h2>
 <div class="row"><button id="listen">Listen</button><button id="slow">Repeat slowly</button></div>
 <details id="hint"><summary>Translation &amp; example</summary><p id="en"></p><b id="model" lang="de"></b><p id="tip"></p><button id="repeat">Hear example</button></details>
 <label for="answer">Your answer in German</label><textarea autocomplete="off" spellcheck="false" lang="de" id="answer" rows="2"></textarea>
 <p>Only press Speak if you consent to on-device transcription. No recording is saved. You can also type. This exercise uses fixed prompts and does not grade your answer.</p>
 <p role="status" id="status"></p><div class="row"><button id="mic">Speak</button><button class="primary" id="next">Next question →</button></div>
+</section>
+<section id="upgrade" hidden>
+<small>3 OF 3 QUESTIONS COMPLETE</small>
+<h2 tabindex="-1" id="finished">Keep speaking with Astra</h2>
+<p>Practice German for 17 minutes a day with guided lessons and 200 monthly credits for AI voice or text.</p>
+<a href="https://www.exzellent.co/offer#astra" rel="noreferrer">Explore Astra →</a>
+<small>€8.99 per month plus applicable tax. Renews until canceled. Your answers have been cleared.</small>
 </section></main>
 <footer><a href="https://www.exzellent.co/exzi-live.html" rel="noreferrer">EXZI Live at Exzellent ↗</a><button id="reset">Clear &amp; restart</button></footer>
-<script src="practice.js"></script></html>
+<script src="practice.js?v=astra3"></script></html>

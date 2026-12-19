@@ -63,11 +63,19 @@ el('mic').onclick = () => {
     statusText('Listening…');
   } catch { stop(); unavailable(); }
 };
-el('reset').onclick = () => { index = 0; show(); el('question').focus(); };
+el('reset').onclick = () => { index = 0; el('practice').hidden = false; el('upgrade').hidden = true; show(); el('question').focus(); };
 el('next').onclick = () => {
+  if (!el('answer').value.trim()) {
+    statusText('Type or speak your answer first.');
+    el('answer').focus();
+    return;
+  }
   if (++index === questions.length) {
-    el('reset').click();
-    statusText('Practice complete. Answers cleared. Ready for another round.');
+    stop();
+    el('answer').value = '';
+    el('practice').hidden = true;
+    el('upgrade').hidden = false;
+    el('finished').focus();
   } else { show(); el('question').focus(); }
 };
 window.addEventListener('pagehide', () => { stop(); el('answer').value = ''; });
