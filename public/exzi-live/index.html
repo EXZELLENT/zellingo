@@ -6,9 +6,15 @@
 #upgrade{padding:24px;background:#edf7f3;border-radius:20px;margin-top:20px}
 #upgrade a,.plan{display:inline-block;background:#06634f;color:white;border-radius:14px;padding:12px 20px;margin:12px 0;font-weight:700}
 #upgrade small{display:block;color:#365953}
+header{display:grid;grid-template-columns:1fr 48%;padding:0;gap:0}
+header>div:first-child{padding:clamp(16px,4vw,32px)}
+.portrait{position:relative;align-self:stretch;min-height:310px}
+.portrait img,.portrait canvas{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;object-position:center 12%}
+.portrait canvas{opacity:0}
+@media(max-width:570px){header{grid-template-columns:1fr}.portrait{grid-row:1;min-height:clamp(215px,72vw,340px)}header>div:first-child{padding:17px 20px}h1{margin:5px 0}header br{display:none}header b{margin-right:8px}main{margin:14px auto}}
 </style>
 <nav><a href="../">Zellingo</a><b>EXZI Live</b></nav>
-<main><header><div><small>A1–A2 · FORMAL SIE</small><h1>Hotel job interview</h1>3 free guided questions</div><img id="angel" src="angel.svg" alt="EXZI, your angel tutor"></header>
+<main><header><div><small>A1–A2 · FORMAL SIE</small><h1>Hotel job interview</h1><b>with Astra</b><br>3 free guided questions</div><div class="portrait"><img src="astra-rest.jpg" alt="Astra, your German tutor"><canvas width="600" height="600" aria-hidden="true"></canvas></div></header>
 <section id="practice">
 <small id="step"></small><h2 tabindex="-1" lang="de" id="question"></h2>
 <div class="row"><button id="listen">Listen</button><button id="slow">Repeat slowly</button></div>
@@ -25,4 +31,4 @@
 <small>€8.99 per month plus applicable tax. Renews until canceled. Your answers have been cleared.</small>
 </section></main>
 <footer><a href="https://www.exzellent.co/exzi-live.html" rel="noreferrer">EXZI Live at Exzellent ↗</a><button id="reset">Clear &amp; restart</button></footer>
-<script src="practice.js?v=astra3"></script></html>
+<script src="practice.js?v=alpine1"></script></html>

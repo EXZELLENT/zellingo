@@ -1,3 +1,8 @@
+let talking=false;
+import('./animateAstra.js').then(({animateAstra,deviceVoice})=>{
+  animateAstra(document.querySelector('.portrait canvas'),'astra-rest.jpg','astra-talk.jpg',
+    t=>talking ? deviceVoice(t) : [0,0]);
+}).catch(()=>{ /* The portrait and exercise work without animation. */ });
 const el = id => document.getElementById(id);
 const questions = [
   ['Wo arbeiten Sie?', 'Where do you work?', 'Ich arbeite im Hotel.', 'I work in a hotel. With ich, arbeiten becomes arbeite.'],
@@ -11,7 +16,7 @@ function stop() {
   recognition = speech = null;
   active?.abort();
   window.speechSynthesis?.cancel();
-  el('angel').src = 'angel.svg';
+  talking=false;
   el('mic').textContent = 'Speak';
 }
 function show() {
@@ -30,11 +35,11 @@ function play(field, rate) {
   const s = speech = new SpeechSynthesisUtterance(el(field).textContent);
   s.lang = 'de-DE';
   s.rate = rate;
-  s.onstart = () => { if (speech === s) el('angel').src = 'angel.svg#voice'; };
+  s.onstart = () => { if (speech === s) talking=true; };
   s.onend = s.onerror = e => {
     if (speech !== s) return;
     speech = null;
-    el('angel').src = 'angel.svg';
+    talking=false;
     if (e.error) statusText('German audio unavailable. Read the sentence aloud.');
   };
   speechSynthesis.speak(s);
