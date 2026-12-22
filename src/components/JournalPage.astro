@@ -17,7 +17,7 @@ const posts = await postsIn(lang);
 ---
 <Base title={t.title} description={t.description} lang={lang} page="journal">
   <main id="main">
-    <PageHero h1={t.h1} lede={t.lede} />
+    <PageHero h1={t.h1} lede={t.lede} scene="journal" />
     <section class="wrap page-end" aria-label={t.list}>
       {posts.length === 0 ? <p class="empty">{t.empty}</p> : (
         <ul class="posts">

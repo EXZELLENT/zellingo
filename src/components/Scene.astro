@@ -1,0 +1,95 @@
+---
+// The pictures of the house: one small scene per room. Used on the home page and in the page headings.
+// They are decoration (the text next to them says everything), so screen readers skip them.
+// Movement plays once when a scene appears and again on hover, never in an endless loop.
+import Char from './Char.astro';
+export type SceneName = 'werk' | 'cafe' | 'languages' | 'dates' | 'test' | 'play' | 'teachers' | 'journal' | 'contact' | 'free' | 'crew' | 'door';
+interface Props { name: SceneName; class?: string }
+const { name, class: cls } = Astro.props;
+const size: Partial<Record<SceneName, [number, number]>> = { werk: [560, 240], cafe: [440, 240], free: [560, 180], crew: [420, 180], door: [300, 300] };
+const [w, h] = size[name] ?? [360, 200];
+const bubbles = [['घर', 'hi', 62, 62], ['家', 'zh-Hans', 122, 28], ['дім', 'uk', 244, 30], ['집', 'ko', 304, 66], ['بيت', 'ar', 60, 122], ['ev', 'tr', 306, 124]] as const;
+---
+<svg class:list={['scene', `scene--${name}`, cls]} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false" data-scene>
+  {name === 'werk' && <>
+    {['A1', 'A2', 'B1', 'B2', 'C1'].map((lv, i) => <g>
+      <rect class={`s-step s-step--${i}`} x={96 + i * 86} y={210 - i * 30} width="87" height={30 + i * 30} />
+      <text class="s-type s-on-step" x={108 + i * 86} y={233 - i * 30} font-size="20">{lv}</text>
+    </g>)}
+    <path class="s-line" d="M514 90V14" /><path class="s-fill-coral a-flag" d="M514 14L550 26L514 40Z" />
+    <g class="a-climb"><Char l="u" x={476} y={90} s={.58} tone="yellow" /></g>
+  </>}
+  {name === 'cafe' && <>
+    <path class="s-line" d="M220 0V34" /><path class="s-fill-violet" d="M190 62a30 28 0 0 1 60 0Z" /><path class="s-glow" d="M190 62H250L312 240H128Z" />
+    <Char l="o" x={82} y={240} s={.98} tone="violet" class="a-talk-1" />
+    <Char l="a" x={358} y={240} s={.98} tone="coral" class="a-talk-2" />
+    <path class="s-fill-ink" d="M214 172h12v60h28v8h-68v-8h28Z" /><rect class="s-fill-ink" x="146" y="164" width="148" height="10" rx="5" />
+    <g class="s-steam"><path d="M184 134q-7-8 0-16t0-16" /><path d="M256 134q7-8 0-16t0-16" /></g>
+    <g class="s-fill-white s-outline"><path d="M200 146h8a8 8 0 0 1 0 15h-10" fill="none" /><path d="M168 142h34v12a11 11 0 0 1-11 11h-12a11 11 0 0 1-11-11Z" /></g>
+    <g class="s-fill-white s-outline"><path d="M240 146h-8a8 8 0 0 0 0 15h10" fill="none" /><path d="M238 142h34v12a11 11 0 0 1-11 11h-12a11 11 0 0 1-11-11Z" /></g>
+    <g class="a-say-1"><path class="s-bubble" d="M88 34h70a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14h-46l-14 16v-16h-10a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14Z" /><text class="s-type" x="123" y="69" font-size="26" text-anchor="middle">Na?</text></g>
+    <g class="a-say-2"><path class="s-bubble" d="M284 34h70a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14h-8v16l-16-16h-46a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14Z" /><text class="s-type" x="319" y="69" font-size="26" text-anchor="middle">Na!</text></g>
+  </>}
+  {name === 'languages' && <>
+    <Char l="o" x={182} y={200} s={.98} tone="violet" class="a-sing" />
+    {bubbles.map(([word, lang, x, y], i) => <g class="a-pop" style={`--i:${i}`}>
+      <circle class:list={['s-ball', { 's-ball--coral': i % 3 === 1, 's-ball--violet': i % 3 === 2 }]} cx={x} cy={y} r="27" />
+      <text class:list={['s-type', 's-script', { 's-type--white': i % 3 === 2 }]} lang={lang} x={x} y={y + 8} font-size="23" text-anchor="middle">{word}</text>
+    </g>)}
+  </>}
+  {name === 'dates' && <>
+    <path class="s-line" d="M140 34L160 16L180 34" />
+    <rect class="s-paper" x="82" y="34" width="156" height="132" rx="10" /><path class="s-fill-coral" d="M82 66V44a10 10 0 0 1 10-10h136a10 10 0 0 1 10 10v22Z" />
+    {[110, 143, 177, 210].map((x) => <circle class="s-fill-ink" cx={x} cy="50" r="5" />)}
+    <text class="s-type" x="160" y="126" font-size="38" text-anchor="middle">17–19</text>
+    <g class="a-page"><rect class="s-paper" x="82" y="66" width="156" height="100" rx="6" />{[0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => <rect class={r === 1 && c === 3 ? 's-fill-violet' : 's-fill-lilac'} x={97 + c * 27} y={80 + r * 26} width="18" height="17" rx="4" />))}</g>
+    <Char l="u" x={296} y={200} s={.82} tone="violet" class="a-hop" />
+  </>}
+  {name === 'test' && <>
+    <rect class="s-paper" x="66" y="18" width="50" height="182" />
+    {['B2', 'B1', 'A2', 'A1'].map((lv, i) => <><path class="s-line s-line--thin" d={`M66 ${44 + i * 40}H84M66 ${64 + i * 40}H76`} /><text class="s-type" x="90" y={50 + i * 40} font-size="16">{lv}</text></>)}
+    <Char l="u" x={196} y={200} s={1.02} tone="violet" class="a-stretch" />
+    <g class="a-measure"><rect class="s-fill-coral" x="60" y="52" width="196" height="9" rx="4.5" /></g>
+    <Char l="o" x={300} y={200} s={.6} tone="coral" />
+  </>}
+  {name === 'play' && <>
+    <path class="s-arm" d="M150 150Q116 146 104 112M210 150Q244 146 256 112" />
+    <Char l="a" x={180} y={200} s={.86} tone="yellow" class="a-hop" />
+    {[['der', 92, 70, -12], ['die', 180, 38, 4], ['das', 268, 70, 14]].map(([t, x, y, rot], i) => <g transform={`translate(${x} ${y}) rotate(${rot})`}><g class="a-juggle" style={`--i:${i}`}>
+      <rect class={['s-fill-white', 's-fill-coral', 's-fill-lilac'][i]} x="-32" y="-24" width="64" height="48" rx="9" /><text class="s-type" y="9" font-size="26" text-anchor="middle">{t}</text></g></g>)}
+  </>}
+  {name === 'teachers' && <>
+    <rect class="s-fill-ink" x="40" y="28" width="170" height="108" rx="6" /><rect class="s-fill-lilac" x="34" y="134" width="182" height="8" rx="4" />
+    <g class="s-chalk"><path class="a-draw" pathLength="1" d="M108 68q2-20 20-19 18 2 16 18-1 10-14 15-4 3-3 12" /><path d="M127 110v1" /></g>
+    <path class="s-glow" d="M262 0H306L346 200H222Z" />
+    <path class="s-line s-line--wood" d="M262 104V198M306 152V198M262 152H308M262 112H262" /><path class="s-fill-coral" d="M254 100h16v44h-16ZM254 146h58v11h-58Z" />
+    <Char l="o" x={86} y={200} s={.56} tone="violet" /><Char l="u" x={158} y={200} s={.56} tone="coral" class="a-hop" />
+  </>}
+  {name === 'journal' && <>
+    <path class="s-line" d="M284 200V74Q284 48 258 48" /><path class="s-fill-coral" d="M232 78L246 42H268L282 78Z" transform="rotate(8 257 60)" /><path class="s-glow" d="M234 78L280 84L246 200H96Z" />
+    <Char l="sz" x={164} y={200} s={1.1} tone="violet" class="a-read" />
+    <g><path class="s-paper" d="M112 128q26-12 50 2 24-14 50-2v42q-26-12-50 2-24-14-50-2Z" /><path class="s-line s-line--thin" d="M162 130v42M122 138q16-5 30 2M122 150q16-5 30 2M172 140q14-7 30-2M172 152q14-7 30-2" /><path class="s-paper a-turn" d="M162 130q24-14 50-2v42q-26-12-50 2Z" /></g>
+    <rect class="s-fill-ink" x="34" y="186" width="66" height="14" rx="3" /><rect class="s-fill-coral" x="40" y="172" width="56" height="14" rx="3" /><rect class="s-fill-lilac" x="36" y="158" width="60" height="14" rx="3" />
+  </>}
+  {name === 'contact' && <>
+    <path class="s-fill-ink" d="M244 140h16v60h-16Z" /><path class="s-fill-violet" d="M196 146V90a34 34 0 0 1 34-34h44a34 34 0 0 1 34 34v56Z" /><rect class="s-fill-ink" x="214" y="92" width="76" height="9" rx="4.5" />
+    <path class="s-line" d="M308 112h14V78" /><path class="s-fill-coral" d="M322 78h20v15h-20Z" />
+    <g class="a-post"><rect class="s-paper" x="126" y="62" width="58" height="38" rx="4" /><path class="s-line s-line--thin" d="M128 65l27 20 27-20" /></g>
+    <Char l="a" x={82} y={200} s={.98} tone="coral" class="a-hop" />
+  </>}
+  {name === 'free' && <>
+    <path class="s-line" d="M356 180L386 22M416 180L386 22M366 128H406M373 92H399M362 156H411" />
+    <path class="s-fill-coral" d="M118 116h84v64h-84Z" /><path class="s-tape" d="M152 116h16v64h-16Z" /><path class="s-fill-lilac-deep" d="M206 138h60v42h-60Z" /><path class="s-tape" d="M230 138h12v42h-12Z" />
+    <Char l="u" x={160} y={116} s={.68} tone="violet" class="a-hop" />
+    <path class="s-line a-roll" d="M464 90V60M440 60h48" /><rect class="s-fill-violet a-roll" x="438" y="42" width="52" height="20" rx="6" />
+    <Char l="o" x={464} y={180} s={.7} tone="coral" />
+  </>}
+  {name === 'crew' && <>
+    <Char l="a" x={56} y={180} s={1.05} tone="violet" class="a-hop" /><Char l="o" x={160} y={180} s={1.25} tone="coral" class="a-hop a-d1" /><Char l="u" x={268} y={180} s={.95} tone="violet" class="a-hop a-d2" /><Char l="sz" x={364} y={180} s={1.12} tone="ink" class="a-hop a-d3" />
+  </>}
+  {name === 'door' && <>
+    <rect class="s-fill-ink" x="68" y="20" width="164" height="280" rx="6" /><rect class="s-fill-coral" x="80" y="32" width="140" height="268" />
+    <circle class="s-fill-ink" cx="150" cy="112" r="50" /><svg x="104" y="66" width="92" height="92" viewBox="0 0 92 92"><circle class="s-fill-lilac" cx="46" cy="46" r="42" /><Char l="o" x={46} y={118} s={.86} tone="violet" class="a-peek" /></svg><circle class="s-ring" cx="150" cy="112" r="45" />
+    <circle class="s-fill-ink" cx="202" cy="196" r="8" /><rect class="s-fill-ink" x="112" y="228" width="76" height="8" rx="4" /><rect class="s-fill-ink" x="44" y="292" width="212" height="8" rx="4" />
+  </>}
+</svg>

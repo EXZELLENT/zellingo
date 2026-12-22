@@ -1,0 +1,57 @@
+---
+// The Zellingo house, cut open: the two labs on the top floor, every other page in a room below.
+import Letters from './Letters.astro';
+import Facts from './Facts.astro';
+import Char from './Char.astro';
+import Scene, { type SceneName } from './Scene.astro';
+import { copy, href, navPages, type Lang } from '../i18n';
+import labsData from '../data/labs.json';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const t = copy[lang].home;
+const labs = labsData.labs.filter((l) => l.status === 'open');
+const labScene: Record<string, SceneName> = { stairs: 'werk', clock: 'cafe' };
+const rooms = navPages.filter((p) => p !== 'labs');
+---
+<section class="wrap section" id={id} aria-labelledby="house-h">
+  <div class="section__head">
+    <h2 id="house-h" class="rise" data-reveal><Letters text={t.houseH2} /></h2>
+    <p>{t.houseP}</p>
+  </div>
+  <div class="home">
+    <svg class="home__roof" viewBox="0 0 1200 250" aria-hidden="true" focusable="false" data-scene>
+      <path class="s-moon" d="M172 18a46 46 0 1 0 44 66 38 38 0 1 1-44-66Z" />
+      {[[60, 40, 5], [270, 34, 4], [340, 86, 3], [40, 128, 3], [420, 22, 5], [770, 26, 4], [1050, 52, 5], [1130, 120, 4], [1168, 30, 3]].map(([x, y, r]) => <path class="s-star" d={`M${x} ${y - r * 2}l${r * .6} ${r * 1.4} ${r * 1.4} ${r * .6}-${r * 1.4} ${r * .6}-${r * .6} ${r * 1.4}-${r * .6}-${r * 1.4}-${r * 1.4}-${r * .6} ${r * 1.4}-${r * .6}Z`} />)}
+      <path class="s-brick" d="M890 40h84v150h-84Z" /><path class="s-frame" d="M880 26h104v20H880Z" />
+      <g class="a-smoke">{['ä', 'ö', 'ü'].map((ch, i) => <text class="s-type s-type--violet" style={`--i:${i}`} x={905 + i * 14} y="20" font-size="40">{ch}</text>)}</g>
+      <path class="roof" d="M8 249L560 14Q600 -2 640 14L1192 249Z" />
+      {[70, 118, 166, 214].map((y, r) => <path class="home__tiles" d={`M${600 - (y - 2) * 2.3} ${y}H${600 + (y - 2) * 2.3}`} />)}
+      <circle class="s-frame" cx="600" cy="150" r="72" /><svg x="534" y="84" width="132" height="132" viewBox="0 0 132 132"><circle class="s-pane" cx="66" cy="66" r="62" /><Char l="sz" x={66} y={150} s={1.02} tone="violet" class="a-peek" /></svg>
+    </svg>
+    <div class="home__rooms">
+      {labs.map((l) => (
+        <article class:list={['flat', `flat--${l.id}`, { 'on-accent': l.visual === 'stairs' }]}>
+          <div class="flat__text">
+            <h3>{l.name}</h3>
+            <p class="flat__kind">{l.kind[lang]}</p>
+            <p class="flat__tag">{l.tagline[lang]}</p>
+            <Facts facts={l.facts.filter((f) => f.home)} lang={lang} />
+            <a class="btn" href={l.url}>{t.visit} {l.name} <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <Scene name={labScene[l.visual]} />
+        </article>
+      ))}
+      {rooms.map((p) => (
+        <a class:list={['flat', 'flat--small', `flat--${p}`, { 'on-accent': p === 'play' }]} href={href(p, lang)}>
+          <span class="flat__text"><b>{copy[lang].nav[p]} <span class="arrow" aria-hidden="true">→</span></b><span>{t.rooms[p]}</span></span>
+          <Scene name={p as SceneName} />
+        </a>
+      ))}
+      <div class="flat flat--free">
+        <div class="flat__text"><h3>{t.freeH3}</h3><p>{t.freeP}</p><a class="link-arrow" href={href('labs', lang, '#wish')}>{t.freeLink} <span aria-hidden="true">→</span></a></div>
+        <Scene name="free" />
+      </div>
+    </div>
+    <div class="home__ground" aria-hidden="true"></div>
+  </div>
+</section>

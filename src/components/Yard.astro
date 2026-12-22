@@ -1,0 +1,28 @@
+---
+// The letter yard: all thirty letters of the German alphabet. Without scripts, or with reduced motion,
+// they stand in order; otherwise they drop into a pile and can be thrown around (src/scripts/yard.ts).
+import Letters from './Letters.astro';
+import Char from './Char.astro';
+import { copy, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].home.yard;
+const residents: Record<string, 'a' | 'o' | 'u' | 'sz'> = { Ä: 'a', Ö: 'o', Ü: 'u', ß: 'sz' };
+---
+<section class="yard on-accent" aria-labelledby="yard-h" data-yard>
+  <div class="wrap yard__head">
+    <h2 id="yard-h" class="rise" data-reveal><Letters text={t.h2} /></h2>
+    <p>{t.p}</p>
+    <button class="btn needs-motion" type="button" data-yard-btn data-tidy={t.tidy} data-drop={t.drop}>{t.tidy}</button>
+  </div>
+  <div class="yard__box wrap" data-yard-box aria-hidden="true">
+    {[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß'].map((ch, i) => (
+      <span class:list={['yl', `yl--${i % 5}`, { 'yl--res': residents[ch] }]}>
+        {residents[ch] ? <svg viewBox="0 0 100 130"><Char l={residents[ch]} x={50} y={130} tone={['coral', 'yellow', 'coral', 'yellow'][i - 26] as 'coral' | 'yellow'} /></svg> : ch}
+      </span>
+    ))}
+  </div>
+</section>
+<script>
+  import '../scripts/yard.ts';
+</script>

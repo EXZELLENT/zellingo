@@ -54,7 +54,7 @@ const counts = { one: t.count(1), many: t.count(2).replace('2', '{n}'), none: t.
 ---
 <Base title={t.title} description={t.description} lang={lang} page="languages">
   <main id="main">
-    <PageHero h1={t.h1} lede={t.lede} size="mid" />
+    <PageHero h1={t.h1} lede={t.lede} scene="languages" size="mid" />
 
     <section class="wrap offers" aria-labelledby="now-h" data-offers data-counts={JSON.stringify(counts)}>
       <form class="filter" aria-label={t.filter} data-filter>

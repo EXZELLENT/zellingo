@@ -42,7 +42,7 @@ const labName = (id?: string) => labsData.labs.find((l) => l.id === id)?.name;
 ---
 <Base title={t.title} description={t.description} lang={lang} page="teachers">
   <main id="main">
-    <PageHero h1={t.h1} lede={t.lede} size="mid" />
+    <PageHero h1={t.h1} lede={t.lede} scene="teachers" size="mid" />
     <section class="wrap page-end teachers">
       {teachers.length === 0 ? (
         <div class="empty">

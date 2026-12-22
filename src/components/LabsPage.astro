@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Letters from './Letters.astro';
+import PageHero from './PageHero.astro';
+import Scene from './Scene.astro';
 import Stairs from './Stairs.astro';
 import Clock from './Clock.astro';
 import Facts from './Facts.astro';
@@ -18,16 +20,15 @@ const law = legal(lang);
 ---
 <Base title={t.title} description={t.description} lang={lang} page="labs">
   <main id="main">
-    <section class="wrap labs-hero">
-      <h1 class="rise-now"><Letters text={t.h1} /></h1>
-      <p class="labs-hero__lede">{t.lede}</p>
+    <PageHero h1={t.h1} lede={t.lede} scene="crew" />
+    <div class="wrap">
       <nav class="labs-index" aria-label={t.index}>
         <ol>
           {labs.map((l, i) => <li><a href={`#${l.id}`}><span>{no(i)}</span><span>{l.name}</span></a></li>)}
           <li><a href="#wish"><span>{no(labs.length)}</span><span>{t.wish.name}</span></a></li>
         </ol>
       </nav>
-    </section>
+    </div>
 
     {labs.map((l, i) => (
       <section class:list={['wrap', 'sheet', `sheet--${l.visual}`]} id={l.id} aria-labelledby={`${l.id}-h`}>
