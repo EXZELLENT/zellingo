@@ -1,9 +1,22 @@
-let talking=false;
-import('./animateAstra.js').then(({animateAstra,deviceVoice})=>{
-  animateAstra(document.querySelector('.portrait canvas'),'astra-rest.jpg','astra-talk.jpg',
-    t=>talking ? deviceVoice(t) : [0,0]);
-}).catch(()=>{ /* The portrait and exercise work without animation. */ });
 const el = id => document.getElementById(id);
+let tracker, track, release;
+Promise.all([import("./animateAstra.js?v=angels2"), import("./tutors.js")]).then(
+  ([{animateAstra,trackSpeech},{favourite,chooseTutor}]) => {
+    track = trackSpeech;
+    const face = document.querySelector(".portrait canvas");
+    const still = document.querySelector(".portrait img");
+    function apply(tutor) {
+      release?.();
+      still.src = tutor.rest;
+      still.alt = tutor.name + ", your German tutor";
+      el("coach").textContent = "with " + tutor.name;
+      el("angels").onclick = () => chooseTutor(tutor, "", apply);
+      el("angels").hidden = false;
+      release = animateAstra(face, tutor, "", t => tracker?.sample(t) || [0,0]);
+    }
+    apply(favourite());
+  }
+).catch(() => { /* Keep the exercise available on older browsers. */ });
 const questions = [
   ['Wo arbeiten Sie?', 'Where do you work?', 'Ich arbeite im Hotel.', 'I work in a hotel. With ich, arbeiten becomes arbeite.'],
   ['Welche Aufgaben haben Sie?', 'What duties do you have?', 'Ich begrüße die Gäste.', 'I welcome the guests. Die Gäste is plural.'],
@@ -16,7 +29,7 @@ function stop() {
   recognition = speech = null;
   active?.abort();
   window.speechSynthesis?.cancel();
-  talking=false;
+  tracker=null;
   el('mic').textContent = 'Speak';
 }
 function show() {
@@ -35,11 +48,11 @@ function play(field, rate) {
   const s = speech = new SpeechSynthesisUtterance(el(field).textContent);
   s.lang = 'de-DE';
   s.rate = rate;
-  s.onstart = () => { if (speech === s) talking=true; };
+  s.onstart = () => { if (speech === s) { tracker=track?.(s); tracker?.begin(); } };
   s.onend = s.onerror = e => {
     if (speech !== s) return;
     speech = null;
-    talking=false;
+    tracker=null;
     if (e.error) statusText('German audio unavailable. Read the sentence aloud.');
   };
   speechSynthesis.speak(s);

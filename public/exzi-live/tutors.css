@@ -1,0 +1,31 @@
+dialog.angelPicker {
+  --ink: color-mix(in srgb,#10b981 28%,#0b0e1e);
+  --accent: color-mix(in srgb,#10b981 53%,#0b0e1e);
+  --tint: color-mix(in srgb,#10b981 8%,white);
+  box-sizing:border-box; position:fixed; inset:0; margin:auto;
+  width:min(94vw,640px); max-width:none; height:fit-content; max-height:94dvh;
+  border:0; border-radius:24px; padding:0 clamp(12px,3vw,24px) 20px;
+  color:var(--ink); background:white; font:16px/1.35 LiveFigtree,system-ui,sans-serif;
+  overflow:auto; overscroll-behavior:contain; color-scheme:light;
+}
+.angelPicker::backdrop {background:color-mix(in srgb,#0b0e1e 55%,transparent);backdrop-filter:blur(5px)}
+.angelPicker>div:first-child {position:sticky;top:0;z-index:1;background:white;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:18px 0 12px}
+.angelPicker h2 {margin:0;color:inherit;font:600 clamp(23px,4vw,31px)/1.1 Georgia,serif;letter-spacing:-.03em}
+.angelPicker p {margin:5px 0 0;font:400 14px/1.35 system-ui;color:inherit}
+.angelPicker button {box-sizing:border-box;font:inherit;cursor:pointer;background:white;color:var(--ink);text-align:center;display:block;padding:0;min-width:0;border:2px solid transparent;border-radius:16px}
+.angelPicker>div:first-child button {border-radius:50%;background:var(--tint);flex:none;width:44px;height:44px;font-size:26px}
+.angelPicker .angelGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.3vw,12px)}
+.angelGrid button {scroll-margin-top:125px;position:relative;overflow:hidden;padding-bottom:7px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.angelGrid button img {display:block;width:100%;height:auto;aspect-ratio:1.32;max-width:none;object-fit:cover;object-position:50% 1%;margin-bottom:5px;border-radius:13px 13px 0 0}
+.angelGrid button strong,.angelGrid button span {display:block;letter-spacing:normal;line-height:1.28}
+.angelGrid button strong {font-size:clamp(14px,3vw,17px)}
+.angelGrid button span {font-size:clamp(11px,2.4vw,14px)}
+.angelGrid button[aria-pressed=true],.angelGrid button:hover {border-color:var(--accent);background:var(--tint)}
+.angelGrid button[aria-pressed=true]::before {content:"✓";position:absolute;top:5px;right:5px;width:24px;line-height:24px;background:var(--accent);color:white;border-radius:50%;font-weight:bold}
+.angelPicker button:focus-visible {outline:3px solid var(--ink);outline-offset:2px}
+.exziLive .lxScene button.angelSwitch,header button.angelSwitch {font:600 14px/1.2 system-ui;display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:9px 14px;min-height:44px;border-radius:24px;background:white;color:color-mix(in srgb,#10b981 30%,#0b0e1e);border:1px solid currentColor;cursor:pointer;letter-spacing:normal}
+button.angelSwitch::after {content:"⌄";font-size:18px;line-height:1;transform:translateY(-2px)}
+.exziLive .lxScene.lxCompact button.angelSwitch {margin-top:5px;padding:6px 12px}
+@media (max-width:480px){.angelGrid button img{height:28vw}.angelPicker p{font-size:13px}}
+@media (max-height:650px) and (min-width:481px){dialog.angelPicker{width:min(94vw,480px)}.angelGrid button img{height:105px}}
+@media (max-width:330px){.angelPicker .angelGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
