@@ -9,9 +9,8 @@ import '../styles/site.css';
 import '../styles/pages.css';
 import displayFont from '../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import textFont from '../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
-import footer from '../family/footer.json';
 import Header from '../components/Header.astro';
-import { copy, href, asset, legal, type Lang, type Page } from '../i18n';
+import { copy, href, asset, legal, navPages, type Lang, type Page } from '../i18n';
 interface Props {
   title: string; description?: string; lang?: Lang; page?: Page; headerOnAccent?: boolean;
   /** Addresses of this exact page in both languages, when it is not one of the fixed routes (journal posts). */
@@ -20,12 +19,21 @@ interface Props {
 }
 const { title, description = '', lang = 'de', page = 'home', headerOnAccent = false, alt, ogType = 'website' } = Astro.props;
 const law = legal(lang);
-const f = footer[lang];
 const t = copy[lang];
+const f = t.footer;
 const other: Lang = lang === 'de' ? 'en' : 'de';
 const paths = alt ?? { de: href(page, 'de'), en: href(page, 'en') };
 const abs = (p: string) => new URL(p, Astro.site).href;
 const social = { de: 'Gelbes Wort „Haus“ auf Violett, darunter: Zellingo. Jede Sprache ist ein Labor.', en: 'The yellow word “Haus” on violet, with the line: Zellingo. Every language is a lab.' }[lang];
+// Tells search engines what this site is called. Name, address and logo only: company details stay in the Impressum.
+const home = abs(href('home', 'de'));
+const identity = page !== 'home' ? null : JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': home + '#website', name: 'Zellingo', url: home, inLanguage: ['de', 'en'], publisher: { '@id': home + '#zellingo' } },
+    { '@type': 'Organization', '@id': home + '#zellingo', name: 'Zellingo', url: home, logo: abs(asset('apple-touch-icon.png')) },
+  ],
+}).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -44,6 +52,8 @@ const social = { de: 'Gelbes Wort „Haus“ auf Violett, darunter: Zellingo. Je
     <link rel="alternate" hreflang="en" href={abs(paths.en)} />
     <link rel="alternate" hreflang="x-default" href={abs(paths.de)} />
     <link rel="sitemap" href={asset('sitemap-index.xml')} />
+    <meta name="application-name" content="Zellingo" />
+    {identity && <script is:inline type="application/ld+json" set:html={identity} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Zellingo" />
     <meta property="og:title" content={title} />
@@ -70,11 +80,11 @@ const social = { de: 'Gelbes Wort „Haus“ auf Violett, darunter: Zellingo. Je
     <Header lang={lang} page={page} onAccent={headerOnAccent} otherHref={paths[other]} />
     <slot />
     <footer class="wrap family-footer">
-      <p>{f.partOf}</p>
-      <nav aria-label={f.sisters}>
-        {footer.sites.map((s) => <a href={s.url}>{s.name}</a>)}
+      <p><a href={href('home', lang)}><b>Zellingo</b></a> {f.line}</p>
+      <nav aria-label={f.nav}>
+        {navPages.map((p) => <a href={href(p, lang)}>{t.nav[p]}</a>)}
       </nav>
-      <nav aria-label={`${f.impressum}, ${f.privacy}`}>
+      <nav aria-label={f.legal}>
         <a href={law.impressum}>{f.impressum}</a>
         <a href={law.privacy}>{f.privacy}</a>
       </nav>

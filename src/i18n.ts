@@ -42,6 +42,7 @@ export const asset = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 export const copy = {
   de: {
     skip: 'Zum Inhalt springen',
+    footer: { line: 'Jede Sprache ist ein Labor.', nav: 'Seiten von Zellingo', legal: 'Rechtliches', impressum: 'Impressum', privacy: 'Datenschutz' },
     nav: { label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', menu: 'Menü', other: 'English', otherLabel: 'English: switch language',
       labs: 'Labore', languages: 'Sprachen', test: 'Einstufungstest', play: 'Spielen', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' },
     form: {
@@ -53,7 +54,7 @@ export const copy = {
     },
     home: {
       title: 'Zellingo: Jede Sprache ist ein Labor',
-      description: 'Zellingo ist das Zuhause aller Sprachlabore von Exzellent: Sprachwerk für Deutschkurse von A1 bis C1 und das kostenlose Sprach Café in Berlin und Cottbus.',
+      description: 'Zellingo ist das Zuhause aller Sprachlabore unter einem Dach: Sprachwerk für Deutschkurse von A1 bis C1 und das kostenlose Sprach Café in Berlin und Cottbus.',
       h1: 'Jede Sprache ist ein Labor.',
       lede: 'Und Zellingo ist das Haus, in dem sie alle wohnen. Such dir das Labor aus, das zu dir passt.',
       hint: 'Scroll weiter: Das Wort wechselt die Schrift.',
@@ -127,6 +128,7 @@ export const copy = {
   },
   en: {
     skip: 'Skip to content',
+    footer: { line: 'Every language is a lab.', nav: 'Zellingo pages', legal: 'Legal', impressum: 'Legal notice', privacy: 'Privacy' },
     nav: { label: 'Main navigation', home: 'Zellingo, to the home page', menu: 'Menu', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln',
       labs: 'Labs', languages: 'Languages', test: 'Placement test', play: 'Play', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' },
     form: {
@@ -138,7 +140,7 @@ export const copy = {
     },
     home: {
       title: 'Zellingo: every language is a lab',
-      description: 'Zellingo is the home of every Exzellent language lab: Sprachwerk for German courses from A1 to C1, and the free Sprach Café in Berlin and Cottbus.',
+      description: 'Zellingo is one home for many language labs: Sprachwerk for German courses from A1 to C1, and the free Sprach Café in Berlin and Cottbus.',
       h1: 'Every language is a lab.',
       lede: 'And Zellingo is the house they all live in. Pick the lab that suits you.',
       hint: 'Keep scrolling: the word changes script.',
