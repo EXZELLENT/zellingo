@@ -10,7 +10,11 @@ Promise.all([import("./animateAstra.js?v=angels2"), import("./tutors.js")]).then
       still.src = tutor.rest;
       still.alt = tutor.name + ", your German tutor";
       el("coach").textContent = "with " + tutor.name;
-      el("angels").onclick = () => chooseTutor(tutor, "", apply);
+      el("angels").onclick = () => chooseTutor(tutor, "", next => {
+        apply(next);
+        // The mobile picker can be opened while the portrait is above the viewport.
+        face.scrollIntoView({block: "nearest"});
+      });
       el("angels").hidden = false;
       release = animateAstra(face, tutor, "", t => tracker?.sample(t) || [0,0]);
     }
