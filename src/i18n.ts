@@ -1,12 +1,13 @@
 // Copy and routes for both languages. Facts about the labs live in src/data/labs.json.
 export type Lang = 'de' | 'en';
-export type Page = 'home' | 'labs' | 'languages' | 'test' | 'play' | 'teachers' | 'journal' | 'contact' | 'privacy';
+export type Page = 'home' | 'labs' | 'languages' | 'dates' | 'test' | 'play' | 'teachers' | 'journal' | 'contact' | 'privacy';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const routes: Record<Page, Record<Lang, string>> = {
   home: { de: '/', en: '/en/' },
   labs: { de: '/labore/', en: '/en/labs/' },
   languages: { de: '/sprachen/', en: '/en/languages/' },
+  dates: { de: '/termine/', en: '/en/dates/' },
   test: { de: '/einstufungstest/', en: '/en/placement-test/' },
   play: { de: '/spielen/', en: '/en/play/' },
   teachers: { de: '/lehrkraefte/', en: '/en/teachers/' },
@@ -15,7 +16,7 @@ const routes: Record<Page, Record<Lang, string>> = {
   privacy: { de: '/datenschutz/', en: '/en/privacy/' },
 };
 /** Pages in the order of the header navigation. */
-export const navPages = ['labs', 'languages', 'test', 'play', 'teachers', 'journal', 'contact'] as const;
+export const navPages = ['labs', 'languages', 'dates', 'test', 'play', 'teachers', 'journal', 'contact'] as const;
 export const href = (page: Page, lang: Lang, hash = '') => base + routes[page][lang] + hash;
 /** A journal post lives under the journal index of its language. */
 export const postHref = (lang: Lang, slug: string) => `${base}${routes.journal[lang]}${slug}/`;
@@ -42,8 +43,9 @@ export const asset = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 export const copy = {
   de: {
     skip: 'Zum Inhalt springen',
+    footer: { line: 'Jede Sprache ist ein Labor.', nav: 'Seiten von Zellingo', legal: 'Rechtliches', impressum: 'Impressum', privacy: 'Datenschutz' },
     nav: { label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', menu: 'Menü', other: 'English', otherLabel: 'English: switch language',
-      labs: 'Labore', languages: 'Sprachen', test: 'Einstufungstest', play: 'Spielen', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' },
+      labs: 'Labore', languages: 'Sprachen', dates: 'Termine', test: 'Einstufungstest', play: 'Spielen', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' },
     form: {
       pending: 'Das Formular ist noch nicht freigeschaltet. Deine Nachricht wurde nicht gesendet. Bitte versuch es später noch einmal.',
       ok: 'Danke! Deine Nachricht ist angekommen.',
@@ -53,7 +55,7 @@ export const copy = {
     },
     home: {
       title: 'Zellingo: Jede Sprache ist ein Labor',
-      description: 'Zellingo ist das Zuhause aller Sprachlabore von Exzellent: Sprachwerk für Deutschkurse von A1 bis C1 und das kostenlose Sprach Café in Berlin und Cottbus.',
+      description: 'Zellingo ist das Zuhause aller Sprachlabore unter einem Dach: Sprachwerk für Deutschkurse von A1 bis C1 und das kostenlose Sprach Café in Berlin und Cottbus.',
       h1: 'Jede Sprache ist ein Labor.',
       lede: 'Und Zellingo ist das Haus, in dem sie alle wohnen. Such dir das Labor aus, das zu dir passt.',
       hint: 'Scroll weiter: Das Wort wechselt die Schrift.',
@@ -87,6 +89,7 @@ export const copy = {
       roomsP: 'Neben den Laboren gibt es Räume zum Nachschauen, Ausprobieren und Nachlesen.',
       rooms: {
         languages: 'welche Sprache, welches Niveau',
+        dates: 'die nächsten Treffen',
         test: 'zwölf Fragen zur Orientierung',
         play: 'der, die oder das?',
         teachers: 'die Menschen hinter den Laboren',
@@ -127,8 +130,9 @@ export const copy = {
   },
   en: {
     skip: 'Skip to content',
+    footer: { line: 'Every language is a lab.', nav: 'Zellingo pages', legal: 'Legal', impressum: 'Legal notice', privacy: 'Privacy' },
     nav: { label: 'Main navigation', home: 'Zellingo, to the home page', menu: 'Menu', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln',
-      labs: 'Labs', languages: 'Languages', test: 'Placement test', play: 'Play', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' },
+      labs: 'Labs', languages: 'Languages', dates: 'Dates', test: 'Placement test', play: 'Play', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' },
     form: {
       pending: 'This form is not switched on yet. Your message was not sent. Please try again later.',
       ok: 'Thank you! Your message has arrived.',
@@ -138,7 +142,7 @@ export const copy = {
     },
     home: {
       title: 'Zellingo: every language is a lab',
-      description: 'Zellingo is the home of every Exzellent language lab: Sprachwerk for German courses from A1 to C1, and the free Sprach Café in Berlin and Cottbus.',
+      description: 'Zellingo is one home for many language labs: Sprachwerk for German courses from A1 to C1, and the free Sprach Café in Berlin and Cottbus.',
       h1: 'Every language is a lab.',
       lede: 'And Zellingo is the house they all live in. Pick the lab that suits you.',
       hint: 'Keep scrolling: the word changes script.',
@@ -172,6 +176,7 @@ export const copy = {
       roomsP: 'Next to the labs there are rooms for looking things up, trying things out and reading.',
       rooms: {
         languages: 'which language, which level',
+        dates: 'the next meetups',
         test: 'twelve questions for orientation',
         play: 'der, die or das?',
         teachers: 'the people behind the labs',

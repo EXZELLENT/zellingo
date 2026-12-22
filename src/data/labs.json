@@ -1,5 +1,5 @@
 {
-  "_note": "One entry per lab. The home page and the Labs page are both built from this file. status: open | planned. visual: stairs | clock. placementUrl and gamesUrl are the lab's own placement test and games (used by the Placement test and Play pages). Only facts the owner has confirmed belong here.",
+  "_note": "One entry per lab. The home page and the Labs page are both built from this file. status: open | planned. visual: stairs | clock. placementUrl and gamesUrl are the lab's own placement test and games (used by the Placement test and Play pages). signupUrl is the lab's own sign-up form (used by the Dates page). Only facts the owner has confirmed belong here.",
   "labs": [
     {
       "id": "sprachwerk",
@@ -32,6 +32,7 @@
       "name": "Sprach Café",
       "url": "https://sprachcafe.exzellent.co",
       "urlLabel": "sprachcafe.exzellent.co",
+      "signupUrl": "https://sprachcafe.exzellent.co/#register",
       "kind": { "de": "Das Gesprächs-Labor", "en": "The conversation lab" },
       "tagline": {
         "de": "Kostenlose Sprachcafé-Treffen: dazusetzen, zuhören, mitreden.",
