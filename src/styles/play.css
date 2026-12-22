@@ -185,3 +185,5 @@
 /* nine dashes beside the visitor on phones; no room for the speech bubble on the smallest ones */
 @media (max-width: 899.98px) { .stage-live .rail li { width: 15px; } .stage-live .rail li.is-on { width: 34px; } }
 @media (max-width: 359.98px), (max-width: 899.98px) and (max-height: 660px) { .stage-live .visitor__say { display: none; } }
+/* on phones the picture is as wide as the line it stands on */
+@media (max-width: 479.98px) { .page-hero--scene .scene { width: 100%; } }

@@ -60,13 +60,14 @@ const law = legal(lang);
         </div>
         <div class="sheet__body">
           {/* Web3Forms: the access key comes from src/data/site.json. Empty or placeholder keys
-              leave the form without an action, and the note below tells the visitor nothing was sent. */}
+              leave the form without an action, and a note at the top says so before anyone starts typing. */}
           <form class="wish" method="post" action={keyReady ? 'https://api.web3forms.com/submit' : undefined}
             data-w3f data-ready={keyReady ? 'true' : 'false'} data-pending={t.wish.pending} data-ok={t.wish.ok} data-fail={t.wish.fail}>
             {keyReady && <input type="hidden" name="access_key" value={site.web3formsKey} />}
             <input type="hidden" name="subject" value={t.wish.subject} />
             <input type="hidden" name="page_language" value={lang} />
             <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            {!keyReady && <p class="wish__status">{t.wish.notReady}</p>}
             <div class="field">
               <label for="wish-what">{t.wish.what}</label>
               <input id="wish-what" name="wish" type="text" required maxlength="200" autocomplete="off" aria-describedby="wish-what-hint" />
@@ -79,9 +80,7 @@ const law = legal(lang);
             </div>
             <button class="btn" type="submit">{t.wish.send}</button>
             <p class="wish__privacy">{t.wish.privacy} <a href={law.privacy}>{t.wish.privacyLink}</a></p>
-            {keyReady
-              ? <p class="wish__status" role="status" data-status></p>
-              : <p class="wish__status" role="status" data-status>{t.wish.pending}</p>}
+            <p class="wish__status" role="status" data-status></p>
           </form>
         </div>
       </div>
