@@ -1,0 +1,4 @@
+{
+  "_note": "The Dates page is built from this file. Only add dates the owner has confirmed. One entry per meetup: { \"lab\": \"sprachcafe\", \"date\": \"YYYY-MM-DD\", \"start\": \"17:00\", \"end\": \"19:00\", \"city\": \"\", \"venue\": \"\", \"address\": \"\", \"confirmed\": true }. address is optional. Times are Berlin time. Entries without confirmed: true are never shown, past dates disappear by themselves, and a mistyped date or time stops the build. Sign-up happens on the lab's own site (signupUrl in labs.json).",
+  "events": []
+}

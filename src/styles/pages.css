@@ -1,4 +1,4 @@
-/* Styles for the inner pages (Languages, Placement test, Play, Teachers, Journal, Contact).
+/* Styles for the inner pages (Languages, Dates, Placement test, Play, Teachers, Journal, Contact).
    Same tokens and the same few shapes as site.css: ink rules, the violet panel, the dashed "still free" outline, the stairs. */
 
 /* ---------- shared ---------- */
@@ -159,6 +159,20 @@ html:not(.js) .game { display: none; }
 .wordlist__cols li { padding-block: 3px; border-top: 1px solid var(--brand-rule); }
 @media (min-width: 860px) { .game-more { grid-template-columns: 7fr 5fr; gap: var(--gutter); } .game-more > div + div { padding-top: 0; border-top: 0; padding-left: var(--gutter); border-left: 2px solid var(--brand-ink); } }
 @media (max-width: 420px) { .wordlist__cols { font-size: var(--t-sm); } }
+
+/* ---------- Dates ---------- */
+.dates { display: grid; gap: var(--s-6); align-items: start; }
+.dates [hidden] { display: none; }
+.dates__list { list-style: none; margin: var(--s-4) 0 0; padding: 0; border-bottom: 2px solid var(--brand-ink); }
+.dates__list li { display: grid; gap: var(--s-3); padding-block: var(--s-5); border-top: 2px solid var(--brand-ink); justify-items: start; }
+.dates__day { display: grid; }
+.dates__day b { font-family: var(--z-display); font-weight: 800; font-size: var(--t-lg); line-height: 1.1; letter-spacing: -0.02em; color: var(--brand-accent); }
+.dates__day span { font-size: var(--t-sm); color: var(--brand-muted); }
+.dates h3 { font-size: var(--t-lg); }
+.dates__aside { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 2px solid var(--brand-ink); }
+.dates__aside h2 { font-size: var(--t-lg); }
+.dates__links { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; margin-top: var(--s-2); }
+@media (min-width: 860px) { .dates { grid-template-columns: 8fr 4fr; gap: var(--s-7); } .dates__list li { grid-template-columns: 12rem minmax(0, 1fr) auto; align-items: center; } }
 
 /* ---------- Teachers ---------- */
 .teachers { display: grid; gap: var(--s-6); align-items: start; }

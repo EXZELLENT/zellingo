@@ -20,6 +20,9 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 - **The eight words** (`src/data/words.json`): Haus, घर (ghar), 家 (jiā), بيت (bayt), дім (dim), 집 (jip), ቤት (bet), ev. Please have native speakers confirm each word and its romanisation. After any change run `npm run fonts`.
 - **Future labs and languages.** `src/data/languages.json` has no planned offers, so the Languages page shows "nothing announced yet" and a wish link. Add an offer with `"status": "planned"` only once it is decided.
 
+- **Meetup dates** (`src/data/events.json`): empty until you confirm dates. The Dates pages `/termine/` and `/en/dates/` say so until then. Each entry needs the day, start, end, city and venue; the file explains the format. Sign-up buttons lead to the form on sprachcafe.exzellent.co, opened on that day.
+- **Own identity.** Zellingo is a separate entity from Exzellent, so the shared group footer (`src/family/footer.json`) is no longer used here, and the search description no longer mentions Exzellent. The Impressum link and the operator named in the privacy notice are unchanged. The two Sprach Café journal posts still say "Sprach Café von Exzellent" / "Exzellent's Sprach Café", as the café site itself does: tell me if you want that changed.
+
 ## Content written by Claude that a teacher should read once
 - **Placement test** (`src/data/placement.json`): 12 gap sentences, three each for A1, A2, B1 and B2. A level counts as reached with 2 of 3 right; the suggested starting level is the first level not reached. The sentences were written so that only one option is correct German, but no teacher has checked them, and the level labels are my judgement. The page says clearly that it is a quick orientation and not an official test.
 - **Der/die/das game** (`src/data/nouns.json`): 45 nouns chosen because their gender does not vary (no Joghurt, Butter, Laptop and the like). English glosses are mine.
@@ -33,7 +36,7 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 - **Search Console.** After the domain is live, submit `https://zellingo.com/sitemap-index.xml`.
 
 ## Decisions I made that you may want to change
-- German addresses: `/labore/`, `/sprachen/`, `/einstufungstest/`, `/spielen/`, `/lehrkraefte/`, `/journal/`, `/kontakt/`. English: `/en/labs/`, `/en/languages/`, `/en/placement-test/`, `/en/play/`, `/en/teachers/`, `/en/journal/`, `/en/contact/`.
+- German addresses: `/labore/`, `/sprachen/`, `/termine/`, `/einstufungstest/`, `/spielen/`, `/lehrkraefte/`, `/journal/`, `/kontakt/`. English: `/en/labs/`, `/en/languages/`, `/en/dates/`, `/en/placement-test/`, `/en/play/`, `/en/teachers/`, `/en/journal/`, `/en/contact/`.
 - The site speaks to visitors with "du", like the Sprach Café site.
 - The "Welches Labor? / Which lab?" chooser on the home page (idea from the Opus entry) replaced the earlier "Was hast du vor?" list. It has five sentences; two of them lead inside the site (placement test, wish form).
 - The placement test stores nothing. The game stores only the streak and best score, in the visitor's browser (`localStorage`), and says so.
