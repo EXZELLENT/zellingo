@@ -41,7 +41,9 @@ img, svg { max-width: 100%; }
 @keyframes z-hop { 0% { transform: none; } 30% { transform: translateY(-.26em) rotate(-5deg); } 100% { transform: none; } }
 @keyframes z-rise { from { opacity: 0; transform: translateY(.55em) rotate(9deg) scale(.8); } to { opacity: 1; transform: none; } }
 .motion a:hover .l, .motion a:focus-visible .l { animation: z-hop .55s var(--z-spring) both; animation-delay: calc(var(--i) * 26ms); }
-.motion .rise-now .l { animation: z-rise .8s var(--z-spring) both; animation-delay: calc(120ms + var(--i) * 24ms); }
+/* The main heading is readable from the first frame: its letters only settle, they never start invisible. */
+@keyframes z-settle { from { transform: translateY(.09em) rotate(5deg); } to { transform: none; } }
+.motion .rise-now .l { animation: z-settle .8s var(--z-spring) both; animation-delay: calc(120ms + var(--i) * 24ms); }
 .motion .rise[data-reveal] .l { transition: transform .8s var(--z-spring), opacity .25s linear; transition-delay: calc(var(--i) * 20ms); }
 .motion .rise[data-reveal]:not(.in) .l { opacity: 0; transform: translateY(.55em) rotate(9deg) scale(.8); }
 
@@ -155,7 +157,7 @@ img, svg { max-width: 100%; }
 .stage-live .rail li > * { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (min-width: 900px) {
-  .stage { --word-size: min(25vw, 40svh); --label-gutter: 7rem; }
+  .stage { --word-size: min(25vw, 40svh, 21rem); --label-gutter: 7rem; }
   .stage h1 { font-size: min(var(--t-2xl), 8.5svh); }
   .word-box { padding-left: var(--label-gutter); }
   .g b { display: block; }
@@ -180,29 +182,7 @@ img, svg { max-width: 100%; }
 /* ---------- intro statement ---------- */
 .statement { font-family: var(--z-display); font-weight: 600; font-size: var(--t-lg); line-height: 1.3; letter-spacing: -0.01em; max-width: 26em; }
 
-/* ---------- the house ---------- */
-.house__roof { display: block; width: 100%; height: clamp(44px, 9vw, 110px); margin-bottom: -2px; overflow: visible; }
-.house__roof path { fill: var(--z-tint); stroke: var(--brand-ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.house__rooms { display: grid; grid-template-columns: minmax(0, 1fr); border: 2px solid var(--brand-ink); }
-.room { display: grid; gap: var(--s-4); align-content: start; padding: clamp(var(--s-4), 4vw, var(--s-6)); min-width: 0; }
-.room + .room { border-top: 2px solid var(--brand-ink); }
-.room h3 { font-size: var(--t-xl); }
-.room__kind { font-size: var(--t-sm); font-weight: 600; letter-spacing: .04em; }
-.room__tag { font-size: var(--t-md); line-height: 1.45; max-width: 26rem; }
-.room .btn { justify-self: start; margin-top: var(--s-2); }
-.room--clock .room__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); align-items: start; }
-.room--clock .clock { width: clamp(104px, 28vw, 168px); }
-.room--clock .room__kind, .room--free p { color: var(--brand-muted); }
-.room--free { background: var(--z-tint); grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--s-3); position: relative; }
-.room--free::before { content: ""; position: absolute; inset: var(--s-2); border: 2px dashed color-mix(in oklab, var(--brand-accent) 45%, var(--brand-bg)); pointer-events: none; }
-.room--free > * { position: relative; }
-.room--free h3 { font-size: var(--t-lg); color: var(--brand-accent); }
 .link-arrow { font-weight: 700; color: var(--brand-accent); display: inline-block; padding-block: var(--s-1); }
-@media (min-width: 860px) {
-  .house__rooms { grid-template-columns: 7fr 5fr; }
-  .room--clock { border-top: 0 !important; border-left: 2px solid var(--brand-ink); }
-  .room--free { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-5); padding-block: var(--s-5); }
-}
 
 /* ---------- facts ---------- */
 .facts { margin: 0; display: grid; }
@@ -267,21 +247,6 @@ img, svg { max-width: 100%; }
 }
 @keyframes z-point { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(-8px); } }
 
-/* ---------- more rooms ---------- */
-.rooms { display: grid; gap: var(--s-5); }
-.rooms h2 { font-size: var(--t-xl); }
-.rooms__head { display: grid; gap: var(--s-3); align-content: start; }
-.rooms__head p { color: var(--brand-muted); max-width: 30rem; }
-.rooms ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0 var(--gutter); }
-.rooms li { border-top: 2px solid var(--brand-ink); }
-.rooms a { display: grid; gap: 2px; padding-block: var(--s-3) var(--s-4); text-decoration: none; }
-.rooms a b { font-family: var(--z-display); font-weight: 700; font-size: var(--t-md); }
-.rooms a b span { display: inline-block; color: var(--brand-accent); transition: transform var(--dur-slow) var(--z-spring); }
-.rooms a:hover b { color: var(--brand-accent); }
-.rooms a:hover b span { transform: translateX(6px); }
-.rooms a > span { color: var(--brand-muted); font-size: var(--t-sm); }
-@media (min-width: 860px) { .rooms { grid-template-columns: 5fr 7fr; gap: var(--gutter); } }
-
 /* ---------- inner pages: hero ---------- */
 .page-hero { padding-block: clamp(var(--s-5), 6vw, var(--s-8)) var(--s-6); display: grid; gap: var(--s-4); }
 .page-hero h1 { font-size: clamp(4.5rem, 2rem + 13vw, 12rem); line-height: .9; letter-spacing: -0.045em; color: var(--brand-accent); }
@@ -298,9 +263,6 @@ img, svg { max-width: 100%; }
 .empty p { max-width: 38rem; }
 
 /* ---------- Labs page ---------- */
-.labs-hero { padding-block: clamp(var(--s-5), 6vw, var(--s-8)) var(--s-6); display: grid; gap: var(--s-4); }
-.labs-hero h1 { font-size: clamp(4.5rem, 2rem + 13vw, 12rem); line-height: .9; letter-spacing: -0.045em; color: var(--brand-accent); }
-.labs-hero__lede { font-family: var(--z-display); font-weight: 600; font-size: var(--t-lg); line-height: 1.3; max-width: 24em; }
 .labs-index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); border-top: 2px solid var(--brand-ink); padding-top: var(--s-3); }
 .labs-index a { display: inline-flex; gap: var(--s-2); align-items: baseline; padding-block: var(--s-2); font-weight: 700; text-decoration: none; }
 .labs-index a:hover { text-decoration: underline; text-decoration-thickness: 2px; }

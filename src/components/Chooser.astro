@@ -3,6 +3,7 @@
 // Idea brought over from the Opus bake-off entry, rebuilt here in the Zellingo language.
 // Without scripts every answer is simply shown under its sentence.
 import Letters from './Letters.astro';
+import Scene from './Scene.astro';
 import { copy, href, type Lang } from '../i18n';
 import labsData from '../data/labs.json';
 interface Props { lang: Lang }
@@ -20,7 +21,7 @@ const target = (to: string) => {
     <p>{t.p}</p>
   </div>
   <div class="chooser__body" role="group" aria-label={t.legend}>
-    <p class="chooser__idle" data-idle aria-hidden="true"><span class="chooser__hand">←</span> {t.idle}</p>
+    <p class="chooser__idle" data-idle aria-hidden="true"><span><span class="chooser__hand">←</span> {t.idle}</span><Scene name="door" /></p>
     {t.options.map((o, i) => {
       const { url, out } = target(o.to);
       return (

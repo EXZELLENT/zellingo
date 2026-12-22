@@ -7,6 +7,8 @@ import '../family/family.css';
 import '../family/zellingo.css';
 import '../styles/site.css';
 import '../styles/pages.css';
+import '../styles/play.css';
+import '../styles/colors.css';
 import displayFont from '../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import textFont from '../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
@@ -24,7 +26,7 @@ const f = t.footer;
 const other: Lang = lang === 'de' ? 'en' : 'de';
 const paths = alt ?? { de: href(page, 'de'), en: href(page, 'en') };
 const abs = (p: string) => new URL(p, Astro.site).href;
-const social = { de: 'Gelbes Wort „Haus“ auf Violett, darunter: Zellingo. Jede Sprache ist ein Labor.', en: 'The yellow word “Haus” on violet, with the line: Zellingo. Every language is a lab.' }[lang];
+const social = { de: 'Zellingo. Jede Sprache ist ein Labor. Darunter stehen Ä, Ö, Ü und ß als kleine Figuren mit Augen.', en: 'Zellingo, with the line “Jede Sprache ist ein Labor.” Below it stand Ä, Ö, Ü and ß as small characters with eyes.' }[lang];
 // Tells search engines what this site is called. Name, address and logo only: company details stay in the Impressum.
 const home = abs(href('home', 'de'));
 const identity = page !== 'home' ? null : JSON.stringify({
@@ -42,7 +44,7 @@ const identity = page !== 'home' ? null : JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#5B16D0" />
+    <meta name="theme-color" content="#270133" />
     <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
@@ -91,6 +93,7 @@ const identity = page !== 'home' ? null : JSON.stringify({
     </footer>
     <script>
       import '../scripts/reveal.ts';
+      import '../scripts/residents.ts';
     </script>
   </body>
 </html>

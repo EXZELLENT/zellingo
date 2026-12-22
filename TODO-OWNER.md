@@ -17,7 +17,8 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 - **Sprachwerk.** No prices, start dates, group sizes or results are shown. "Teilstufe / sub-level" is used without an example (such as A1.1): confirm the term.
 - **Sprach Café.** Shown: free, 17:00 to 19:00, Berlin at Café Madame, Cottbus at Cosmix (from the brief). Two more things are taken from the live site sprachcafe.exzellent.co and not from the brief: that the café is for **German**, and that **every level is welcome** (Languages page, `src/data/languages.json`). Please confirm both. Still missing: weekdays or dates, street addresses, whether registration is needed. Also confirm the spelling "Sprach Café" (the live site writes both).
 - **Lab addresses.** Buttons link to `sprachwerk.exzellent.co` and `sprachcafe.exzellent.co`. The Placement test page links to `sprachwerk.exzellent.co/placement` and the Play page to `sprachwerk.exzellent.co/spiele` (both answered on 2026-12-09). Change `url`, `urlLabel`, `placementUrl` and `gamesUrl` in `labs.json` when the labs move to `sprachwerk.zellingo.com` and `cafe.zellingo.com`.
-- **The eight words** (`src/data/words.json`): Haus, घर (ghar), 家 (jiā), بيت (bayt), дім (dim), 집 (jip), ቤት (bet), ev. Please have native speakers confirm each word and its romanisation. After any change run `npm run fonts`.
+- **The nine words** (`src/data/words.json`): Haus, house, घर (ghar), 家 (jiā), بيت (bayt), дім (dim), 집 (jip), ቤት (bet), ev. Please have native speakers confirm each word and its romanisation. After any change run `npm run fonts`.
+- **The nine greetings** (`hello` in `src/data/words.json`): Hallo, Hello, नमस्ते, 你好, مرحبا, Привіт, 안녕, ሰላም, Merhaba. The raspberry Ö on the home page says them. Please have native speakers confirm them together with the nine words.
 - **Future labs and languages.** `src/data/languages.json` has no planned offers, so the Languages page shows "nothing announced yet" and a wish link. Add an offer with `"status": "planned"` only once it is decided.
 
 - **Meetup dates** (`src/data/events.json`): empty until you confirm dates. The Dates pages `/termine/` and `/en/dates/` say so until then. Each entry needs the day, start, end, city and venue; the file explains the format. Sign-up buttons lead to the form on sprachcafe.exzellent.co, opened on that day.
@@ -31,14 +32,17 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 - **Contact page.** No email address, phone number or postal address is shown, because none was given for Zellingo. Add them if you want them public.
 
 ## Things only you can provide
-- **Logo.** Added from the file you sent on 18 Dec 2026: header mark, browser icon (32 px) and home-screen icon (180 px). The share image (`public/og.png`) still has no logo; send a 1200 × 630 version if you want one.
-- **Share image.** `public/og.png` (1200 × 630) is a designed placeholder: the yellow word "Haus" on violet with the German claim. It is used for both languages. Replace the file to change it.
+- **Logo.** Added from the file you sent on 18 Dec 2026: header mark, browser icon (32 px) and home-screen icon (180 px).
+- **Share image.** `public/og.png` (1200 × 630) shows the Zellingo name, the line "Jede Sprache ist ein Labor." and the four residents. It is used for both languages. Replace the file to change it.
 - **Search Console.** After the domain is live, submit `https://zellingo.com/sitemap-index.xml`.
 
 ## Decisions I made that you may want to change
 - German addresses: `/labore/`, `/sprachen/`, `/termine/`, `/einstufungstest/`, `/spielen/`, `/lehrkraefte/`, `/journal/`, `/kontakt/`. English: `/en/labs/`, `/en/languages/`, `/en/dates/`, `/en/placement-test/`, `/en/play/`, `/en/teachers/`, `/en/journal/`, `/en/contact/`.
 - The site speaks to visitors with "du", like the Sprach Café site.
 - The "Welches Labor? / Which lab?" chooser on the home page (idea from the Opus entry) replaced the earlier "Was hast du vor?" list. It has five sentences; two of them lead inside the site (placement test, wish form).
+- **The residents.** Ä, Ö, Ü (their dots are eyes) and ß (with glasses) live in the house on the home page and in the page headings. They are drawn in code (`src/components/Char.astro`, `Scene.astro`), so there are no picture licences. Colours: at your request (22 Dec 2026) the site now uses the logo's own colours: aubergine `#270133`, gold `#F2B847`, raspberry `#EE306D`, with Exzellent's violet `#5B16D0` as an accent. They live in `src/styles/colors.css` and replace the violet and yellow named in BRIEF.md.
+- **Movement.** Scenes play once and again on hover, always under five seconds. With reduced motion everything stands still.
+- **Astra** on the home page uses the portrait from the EXZI Live page and is called a virtual tutor. Please confirm that wording.
 - The placement test stores nothing. The game stores only the streak and best score, in the visitor's browser (`localStorage`), and says so.
 - Fonts: the local workaround `src/styles/fonts.css` is gone. The pages now load the `@fontsource-variable` styles directly, which match the corrected names in `src/family/`. The Noto script subsets are unchanged.
 - New dependency: `@astrojs/sitemap`. Dev-only as before: `subset-font` and six `@fontsource-variable/noto-*` packages for `npm run fonts`.

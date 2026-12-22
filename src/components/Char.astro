@@ -1,0 +1,22 @@
+---
+// The residents of the house: Ä, Ö and Ü, whose two dots are eyes, and ß, who wears glasses.
+// Drawn inside an <svg>. x, y is where the feet stand; s is the size (1 = 130 units tall).
+// src/scripts/residents.ts lets the eyes follow the pointer.
+interface Props { l: 'a' | 'o' | 'u' | 'sz'; x?: number; y?: number; s?: number; tone?: 'violet' | 'yellow' | 'coral' | 'ink'; flip?: boolean; class?: string }
+const { l, x = 0, y = 0, s = 1, tone = 'violet', flip = false, class: cls } = Astro.props;
+const eyes = l === 'sz' ? [[37, 40], [67, 40]] : [[31, 15], [69, 15]];
+const r = l === 'sz' ? 10 : 13;
+---
+<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+  <g class:list={['res', `res--${tone}`, cls]}>
+    <g transform="translate(-50 -130)">
+      <path class="res__legs" d="M36 108V127H27M64 108V127H73" />
+      {l === 'a' && <><path class="res__ink" d="M50 52L37 86H63Z" /><path class="res__tongue" d="M42 86a8 7 0 0 1 16 0Z" /><path class="res__body" d="M14 114L50 38L86 114M30 90H70" /></>}
+      {l === 'o' && <><ellipse class="res__ink" cx="50" cy="74" rx="22" ry="24" /><ellipse class="res__tongue" cx="50" cy="90" rx="12" ry="8" /><ellipse class="res__body" cx="50" cy="74" rx="31" ry="32" /></>}
+      {l === 'u' && <><path class="res__body" d="M20 36V76a30 30 0 0 0 60 0V36" /><path class="res__smile" d="M41 101q9 8 18 0" /></>}
+      {l === 'sz' && <><path class="res__body" d="M24 116V44a26 26 0 0 1 52 0c0 14-18 15-18 24s24 10 24 28-14 20-30 18" /></>}
+      {eyes.map(([cx, cy]) => <g class="eye"><circle class="eye__white" cx={cx} cy={cy} r={r} /><circle class="eye__pupil" cx={cx} cy={cy} r={r * .48} /></g>)}
+      {l === 'sz' && <path class="res__glasses" d="M47 40h10M27 40l-9-4M77 40l8-4" />}
+    </g>
+  </g>
+</g>
