@@ -79,6 +79,7 @@ const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wis
           <input type="hidden" name="subject" value={t.subject} />
           <input type="hidden" name="page_language" value={lang} />
           <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          {!keyReady && <p class="wish__status">{f.notReady}</p>}
           <p class="wish__privacy">{t.required}</p>
           <div class="field">
             <label for="c-name">{t.name}</label>
@@ -101,9 +102,7 @@ const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wis
           </div>
           <button class="btn" type="submit">{t.send}</button>
           <p class="wish__privacy">{f.privacy} <a href={law.privacy}>{f.privacyLink}</a></p>
-          {keyReady
-            ? <p class="wish__status" role="status" data-status></p>
-            : <p class="wish__status" role="status" data-status>{f.pending}</p>}
+          <p class="wish__status" role="status" data-status></p>
         </form>
       </div>
     </section>

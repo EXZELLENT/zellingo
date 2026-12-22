@@ -47,6 +47,7 @@ export const copy = {
     nav: { label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', menu: 'Menü', other: 'English', otherLabel: 'English: switch language',
       labs: 'Labore', languages: 'Sprachen', dates: 'Termine', test: 'Einstufungstest', play: 'Spielen', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' },
     form: {
+      notReady: 'Dieses Formular ist noch nicht freigeschaltet. Im Moment kannst du hier noch nichts abschicken.',
       pending: 'Das Formular ist noch nicht freigeschaltet. Deine Nachricht wurde nicht gesendet. Bitte versuch es später noch einmal.',
       ok: 'Danke! Deine Nachricht ist angekommen.',
       fail: 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal.',
@@ -121,6 +122,7 @@ export const copy = {
         send: 'Wunsch abschicken',
         privacy: 'Deine Angaben nutzen wir nur, um diesen Wunsch zu bearbeiten. Das Formular übermittelt sie über Web3Forms.',
         privacyLink: 'Datenschutz',
+        notReady: 'Dieses Formular ist noch nicht freigeschaltet. Im Moment kannst du hier noch nichts abschicken.',
         pending: 'Das Formular ist noch nicht freigeschaltet. Dein Wunsch wurde nicht gesendet. Bitte versuch es später noch einmal.',
         ok: 'Danke! Dein Wunsch ist angekommen.',
         fail: 'Das hat leider nicht geklappt. Bitte versuch es später noch einmal.',
@@ -134,6 +136,7 @@ export const copy = {
     nav: { label: 'Main navigation', home: 'Zellingo, to the home page', menu: 'Menu', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln',
       labs: 'Labs', languages: 'Languages', dates: 'Dates', test: 'Placement test', play: 'Play', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' },
     form: {
+      notReady: 'This form is not switched on yet. You cannot send anything here at the moment.',
       pending: 'This form is not switched on yet. Your message was not sent. Please try again later.',
       ok: 'Thank you! Your message has arrived.',
       fail: 'Sorry, that did not work. Please try again later.',
@@ -208,6 +211,7 @@ export const copy = {
         send: 'Send my wish',
         privacy: 'We use what you enter only to handle this wish. The form sends it through Web3Forms.',
         privacyLink: 'Privacy',
+        notReady: 'This form is not switched on yet. You cannot send anything here at the moment.',
         pending: 'This form is not switched on yet. Your wish was not sent. Please try again later.',
         ok: 'Thank you! Your wish has arrived.',
         fail: 'Sorry, that did not work. Please try again later.',
