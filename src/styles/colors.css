@@ -1,71 +1,78 @@
 /* Zellingo's own colours, taken from the logo (src/assets/zellingo-logo.webp): the aubergine it stands on,
-   the gold of the ribbon and the raspberry of its underside. Exzellent's violet stays as an accent.
+   the gold of the ribbon and the raspberry of its underside. The page is white; Exzellent's violet is an accent.
+   Gold is for surfaces, lines and the big word: as small text on white it would be too pale to read.
    This file is loaded after the family colours and replaces them, so `npm run sync:family` cannot undo it. */
 :root {
-  color-scheme: dark;
-  --l-night: #270133; --l-deep: #1E0127; --l-dusk: #3D0D4F;
+  color-scheme: light;
+  --l-night: #270133; --l-deep: #1E0127; --l-dusk: #4A1060;
   --l-gold: #F2B847; --l-gold-light: #FDE491; --l-gold-dark: #D58F27;
   --l-berry: #EE306D; --l-berry-dark: #B60F46; --l-violet: #5B16D0;
-  --l-cream: #FFF3D9; --l-honey: #FBD98A; --l-blush: #FFD6DF; --l-lilac: #E2D0FF;
+  --l-cream: #FFF3D9; --l-honey: #FBD98A; --l-blush: #FFD6DF; --l-lilac: #E2D0FF; --l-mist: #FAF5FD;
 
-  --brand-bg: var(--l-night); --brand-ink: var(--l-cream); --brand-muted: #CFBBD8; --brand-rule: #532766;
-  --brand-accent: var(--l-gold); --brand-on-accent: var(--l-night); --brand-signal: var(--l-gold);
+  --brand-bg: #FFFFFF; --brand-ink: var(--l-night); --brand-muted: #6A4A77; --brand-rule: #E9DDEF;
+  --brand-accent: var(--l-night); --brand-on-accent: #fff; --brand-signal: var(--l-gold);
   --z-coral: var(--l-berry); --z-lilac: var(--l-lilac); --z-lilac-deep: #C39BF5;
-  --z-tint: var(--l-dusk); --z-deep: var(--l-gold-light);
+  --z-tint: var(--l-mist); --z-deep: var(--l-dusk);
 }
 /* violet panels: Sprachwerk, the game, the open door, the test result */
 .on-accent { --brand-accent: var(--l-violet); --brand-on-accent: #fff; --brand-ink: var(--l-night);
   --z-on-accent-soft: #E6DAFB; --z-on-accent-line: #8C5BE0; --z-deep: #6E2BE0; }
-/* the stage and the yard stand on the ground of the logo */
-.stage.on-accent, .site-header.on-accent { --brand-accent: var(--l-night); --z-on-accent-soft: #DCC9E4; --z-on-accent-line: #64347A; }
-.yard.on-accent { --brand-accent: var(--l-deep); --z-on-accent-line: #64347A; }
-.site-header.on-accent { --brand-ink: var(--l-cream); }
-@media (max-width: 1099.98px) { .js .site-header .site-nav { background: var(--l-dusk); } }
+/* the stage and the yard are white like the page */
+.stage.on-accent, .yard.on-accent { --brand-accent: #fff; --brand-on-accent: var(--l-night); --brand-signal: var(--l-berry-dark); --z-on-accent-soft: #6A4A77; --z-on-accent-line: #E0CFE8; }
 /* lit rooms: light ground, dark lines, violet accents */
 .flat:not(.on-accent), .page-hero .scene, .is-live .chooser__idle, .sheet--clock .sheet__panel {
   --brand-bg: var(--l-cream); --brand-ink: var(--l-night); --brand-muted: #5E3B6B; --brand-rule: #D9B773;
   --brand-accent: var(--l-violet); --brand-on-accent: #fff; --z-deep: #470FA6; color: var(--brand-ink);
 }
 
-/* gold leaf: the big word shines like the ribbon of the logo */
-.stage .word, .rail__word { color: var(--l-gold); }
+/* the big word: gold leaf like the ribbon of the logo, cut out of aubergine so it stands out on white */
+.stage .word, .rail__word { color: var(--l-night); }
+.stage-live .stage .word { filter: drop-shadow(0 0 .006em var(--l-night)) drop-shadow(.012em .014em 0 var(--l-night)) drop-shadow(.016em .02em 0 var(--l-night)); }
 .stage .word .ch { padding: .3em .06em; margin: -.3em -.06em; background: linear-gradient(105deg, var(--l-gold-dark) 8%, var(--l-gold-light) 38%, var(--l-gold) 58%, #E0A033 82%, var(--l-gold-light) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* controls */
-.skip-link { color: var(--l-night); }
+.skip-link { color: #fff; }
+.btn { background: var(--l-night); color: #fff; }
+.btn:hover { background: var(--l-berry-dark); }
+.on-accent .btn { background: var(--l-gold); color: var(--l-night); }
 .on-accent .btn:hover { background: var(--l-gold-light); }
-.q__options label { background: var(--l-dusk); border-color: #8A5C9C; }
-.q__options label:hover { border-color: var(--l-gold); }
-.q__options label:has(input:checked) input { accent-color: var(--l-violet); }
-.q__verdict--wrong, .wish__status { background: var(--l-dusk); }
-.field input, .field textarea, .field select { background: var(--l-deep); color: var(--l-cream); border-color: #8A5C9C; }
-.contact__form, .sheet--wish .sheet__panel { background: var(--l-dusk); border-color: var(--l-gold-dark); }
-.quiz__rail li.is-done { background: var(--l-gold-dark); }
+.yard.on-accent .btn { background: var(--l-night); color: #fff; } .yard.on-accent .btn:hover { background: var(--l-berry-dark); }
+.link-arrow { color: var(--l-berry-dark); }
+.q__options label { background: #fff; border-color: #8A5C9C; }
+.q__options label:hover { border-color: var(--l-night); background: var(--l-mist); }
+.q__options label:has(input:checked) { background: var(--l-night); border-color: var(--l-night); color: #fff; }
+.q__options label:has(input:checked) input { accent-color: var(--l-gold); }
+.q__verdict--wrong, .wish__status { background: #fff; }
+.wish__status, .note { border-left-color: var(--l-gold); }
+.field input, .field textarea, .field select { background: #fff; color: var(--l-night); border-color: #8A5C9C; }
+.contact__form, .sheet--wish .sheet__panel { background: var(--l-mist); border-color: var(--l-gold); }
+.quiz__rail li.is-on { background: var(--l-berry); } .quiz__rail li.is-done { background: var(--l-gold); }
 .sheet--clock .sheet__panel { background: var(--l-honey); border-color: transparent; }
-.empty::before { border-color: var(--l-gold-dark); }
+.empty::before { border-color: var(--l-gold); }
 
 /* residents and scenes */
 .res--yellow { --c: var(--l-gold); }
 .eye__white, .eye__pupil { --brand-ink: var(--l-night); }
 .res__ink { fill: var(--l-night); } .res__smile { stroke: var(--l-night); } .res__glasses { stroke: var(--l-night); }
-.stage .res__legs, .yard .res__legs { stroke: var(--l-cream); }
+.stage .res__legs, .yard .res__legs { stroke: var(--l-night); }
 .s-step { fill: var(--l-gold); } .s-step--1, .s-step--3 { fill: #F8CB6B; }
 .s-type--on-berry { fill: #fff; }
-.visitor__say { background: var(--l-cream); color: var(--l-night); }
-.yl--1 { color: var(--l-cream); } .yl--2 { color: var(--l-gold-dark); } .yl--3 { color: var(--l-berry); } .yl--4 { color: #A97BF0; }
-.yard h2 { color: var(--l-gold); }
+.visitor__say { background: var(--l-night); color: #fff; }
+.yl--0 { color: var(--l-night); } .yl--1 { color: var(--l-violet); } .yl--2 { color: #C77C1B; } .yl--3 { color: var(--l-berry); } .yl--4 { color: #8C4FE8; }
+.yard h2 { color: var(--l-night); }
+.yard__box { border-bottom: 4px solid var(--l-gold); }
 
 /* Astra */
 .astra { background: var(--l-violet); } .astra__go { color: var(--l-gold); } .astra__text > span:first-child { color: #E6DAFB; }
 
-/* the house at night, windows lit, framed in the gold of the ribbon */
+/* the house by day, framed in the gold of the ribbon */
 .home__rooms { background: var(--l-gold); --wall: 5px; }
-.home__ground { background: var(--l-dusk); height: 26px; }
+.home__ground { background: var(--l-lilac); height: 26px; }
 .home__roof .roof { fill: var(--l-berry-dark); stroke: var(--l-gold); stroke-width: 6; stroke-linejoin: round; }
 .home__tiles { stroke: var(--l-berry); stroke-opacity: .55; }
-.home__roof .s-frame { fill: var(--l-gold); } .home__roof .s-pane { fill: var(--l-cream); } .home__roof .s-brick { fill: var(--l-dusk); stroke: var(--l-gold); stroke-width: 5; }
-.home__roof .s-moon { fill: var(--l-gold-light); } .home__roof .s-star { fill: var(--l-gold); }
-.home__roof .a-smoke text { fill: var(--l-gold-light); }
+.home__roof .s-frame { fill: var(--l-gold); } .home__roof .s-pane { fill: var(--l-cream); } .home__roof .s-brick { fill: var(--l-night); stroke: var(--l-gold); stroke-width: 5; }
+.home__roof .s-sun { fill: var(--l-gold); } .home__roof .s-ray { stroke: var(--l-gold); stroke-width: 8; stroke-linecap: round; } .home__roof .s-cloud { fill: #EFE5FB; }
+.home__roof .a-smoke text { fill: #8C4FE8; }
 .flat { background: var(--l-cream); }
 .flat--sprachcafe { background: var(--l-honey); }
 .flat--dates { background: var(--l-blush); } .flat--test { background: var(--l-lilac); } .flat--teachers { background: var(--l-honey); }
@@ -81,3 +88,9 @@
 .page-hero .scene--dates, .page-hero .scene--contact { background: var(--l-blush); } .page-hero .scene--test { background: var(--l-lilac); }
 .page-hero .scene--teachers, .page-hero .scene--crew { background: var(--l-honey); }
 .page-hero .s-glow { fill: #fff; opacity: .5; }
+
+/* the level stairs are gold, step by step */
+.filter__levels span { background: color-mix(in oklab, var(--l-gold) calc(25% + var(--i) * 13%), #fff); }
+.filter__levels label:hover span { background: var(--l-gold-light); }
+.filter__levels input:checked + span { background: var(--l-night); color: #fff; }
+.steps li.is-on { background: color-mix(in oklab, var(--l-gold) calc(25% + var(--i) * 13%), #fff); }

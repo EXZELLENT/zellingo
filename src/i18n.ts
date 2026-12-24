@@ -16,6 +16,8 @@ const routes: Record<Page, Record<Lang, string>> = {
   privacy: { de: '/datenschutz/', en: '/en/privacy/' },
 };
 /** Pages in the order of the header navigation. */
+/** The way back to Exzellent, in the header, the phone menu and the footer. */
+export const exzellent = 'https://www.exzellent.co/';
 export const navPages = ['labs', 'languages', 'dates', 'test', 'play', 'teachers', 'journal', 'contact'] as const;
 export const href = (page: Page, lang: Lang, hash = '') => base + routes[page][lang] + hash;
 /** A journal post lives under the journal index of its language. */
@@ -44,7 +46,7 @@ export const copy = {
   de: {
     skip: 'Zum Inhalt springen',
     footer: { line: 'Jede Sprache ist ein Labor.', nav: 'Seiten von Zellingo', legal: 'Rechtliches', impressum: 'Impressum', privacy: 'Datenschutz' },
-    nav: { label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', menu: 'Menü', other: 'English', otherLabel: 'English: switch language',
+    nav: { toExzellent: 'Zu Exzellent', label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', menu: 'Menü', other: 'English', otherLabel: 'English: switch language',
       labs: 'Labore', languages: 'Sprachen', dates: 'Termine', test: 'Einstufungstest', play: 'Spielen', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' },
     form: {
       notReady: 'Dieses Formular ist noch nicht freigeschaltet. Im Moment kannst du hier noch nichts abschicken.',
@@ -133,7 +135,7 @@ export const copy = {
   en: {
     skip: 'Skip to content',
     footer: { line: 'Every language is a lab.', nav: 'Zellingo pages', legal: 'Legal', impressum: 'Legal notice', privacy: 'Privacy' },
-    nav: { label: 'Main navigation', home: 'Zellingo, to the home page', menu: 'Menu', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln',
+    nav: { toExzellent: 'Go to Exzellent', label: 'Main navigation', home: 'Zellingo, to the home page', menu: 'Menu', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln',
       labs: 'Labs', languages: 'Languages', dates: 'Dates', test: 'Placement test', play: 'Play', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' },
     form: {
       notReady: 'This form is not switched on yet. You cannot send anything here at the moment.',
