@@ -9,17 +9,18 @@ import '../styles/site.css';
 import '../styles/pages.css';
 import '../styles/play.css';
 import '../styles/colors.css';
+import '../styles/header.css';
 import displayFont from '../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import textFont from '../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
-import { copy, href, asset, legal, navPages, type Lang, type Page } from '../i18n';
+import { copy, href, asset, legal, navPages, exzellent, type Lang, type Page } from '../i18n';
 interface Props {
-  title: string; description?: string; lang?: Lang; page?: Page; headerOnAccent?: boolean;
+  title: string; description?: string; lang?: Lang; page?: Page; headerOver?: boolean;
   /** Addresses of this exact page in both languages, when it is not one of the fixed routes (journal posts). */
   alt?: Record<Lang, string>;
   ogType?: 'website' | 'article';
 }
-const { title, description = '', lang = 'de', page = 'home', headerOnAccent = false, alt, ogType = 'website' } = Astro.props;
+const { title, description = '', lang = 'de', page = 'home', headerOver = false, alt, ogType = 'website' } = Astro.props;
 const law = legal(lang);
 const t = copy[lang];
 const f = t.footer;
@@ -44,7 +45,7 @@ const identity = page !== 'home' ? null : JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#270133" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
@@ -79,13 +80,14 @@ const identity = page !== 'home' ? null : JSON.stringify({
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
-    <Header lang={lang} page={page} onAccent={headerOnAccent} otherHref={paths[other]} />
+    <Header lang={lang} page={page} over={headerOver} otherHref={paths[other]} />
     <slot />
     <footer class="wrap family-footer">
       <p><a href={href('home', lang)}><b>Zellingo</b></a> {f.line}</p>
       <nav aria-label={f.nav}>
         {navPages.map((p) => <a href={href(p, lang)}>{t.nav[p]}</a>)}
       </nav>
+      <nav aria-label="Exzellent"><a href={exzellent}>{t.nav.toExzellent}</a></nav>
       <nav aria-label={f.legal}>
         <a href={law.impressum}>{f.impressum}</a>
         <a href={law.privacy}>{f.privacy}</a>

@@ -19,7 +19,7 @@ const words = wordsData.words.map((w) => ({
 }));
 const total = String(words.length).padStart(2, '0');
 ---
-<Base title={t.title} description={t.description} lang={lang} page="home" headerOnAccent>
+<Base title={t.title} description={t.description} lang={lang} page="home" headerOver>
   <main id="main">
     <section class="stage on-accent" data-stage data-words={JSON.stringify(words)} style={`--steps:${words.length - 1}`}>
       <div class="stage__pin">
