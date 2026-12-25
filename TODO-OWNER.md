@@ -33,7 +33,7 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 
 ## Things only you can provide
 - **Logo.** Added from the file you sent on 18 Dec 2026: header mark, browser icon (32 px) and home-screen icon (180 px).
-- **Share image.** `public/og.png` (1200 × 630) shows the Zellingo name, the line "Jede Sprache ist ein Labor." and the four residents. It is used for both languages. Replace the file to change it.
+- **Share image.** `public/og.png` (1200 × 630, white since 25 Dec 2026) shows the Zellingo name, the line "Jede Sprache ist ein Labor." and the four residents. It is used for both languages. Replace the file to change it, and raise the number in `og.png?v=2` in `src/layouts/Base.astro`, because apps remember the old picture.
 - **Search Console.** After the domain is live, submit `https://zellingo.com/sitemap-index.xml`.
 
 ## Decisions I made that you may want to change
