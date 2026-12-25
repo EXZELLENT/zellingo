@@ -1,4 +1,4 @@
-# zellingo.com: build brief
+# zellingo.de: build brief
 
 Zellingo is the home for every language lab of Exzellent (part of Exzellent Gruppe). The first two labs are **Sprachwerk** (telc-focused German courses A1 to C1, today at sprachwerk.exzellent.co, later sprachwerk.zellingo.com) and **Sprach Café** (free language café meetups in Berlin and Cottbus, today at sprachcafe.exzellent.co, later cafe.zellingo.com). More languages and formats will be added as labs. The hub gets people to the right lab within two clicks.
 
