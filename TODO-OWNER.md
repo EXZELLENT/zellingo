@@ -4,7 +4,7 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 
 ## Urgent before going public
 - **Web3Forms access key.** Still the placeholder in `src/data/site.json` (`web3formsKey`). Both forms read only that field. While it is empty or still says PLACEHOLDER they do not send anything and tell the visitor so. Paste the real key there, and decide which inbox receives the messages. Do not put the key anywhere else.
-- **DNS for zellingo.com.** On 2026-12-17 the name resolved to `212.123.41.108` and the TLS handshake timed out. The built site answers at `https://exzellent.github.io/zellingo/`. `public/CNAME` is `zellingo.com`. Point the domain at GitHub Pages before promoting the custom domain. Do not treat this file as a deploy.
+- **zellingo.com is still locked.** The site is live at `https://zellingo.de` since 25 Dec 2026, and zellingo.app forwards there. zellingo.com does not load until the owner confirms the registrant email; then it can forward to zellingo.de.
 - **Company details.** The Impressum on exzellentgruppe.de still has placeholders for legal form, address, representative, register, HRB, VAT ID and email (checked 2026-12-17 at `/impressum/` and `/en/legal-notice/`). The privacy pages point there and do not invent them. A lawyer has not reviewed the text; it is marked as a draft, same as the group notice.
 - **Web3Forms contract details.** Provider, seat and the data-processing agreement are still `[folgt]` / `[to follow]` on the privacy pages, the same gap as on the group notice.
 
@@ -34,7 +34,7 @@ Everything below is missing, assumed or waiting for you. Nothing on the pages wa
 ## Things only you can provide
 - **Logo.** Added from the file you sent on 18 Dec 2026: header mark, browser icon (32 px) and home-screen icon (180 px).
 - **Share image.** `public/og.png` (1200 × 630, white since 25 Dec 2026) shows the Zellingo name, the line "Jede Sprache ist ein Labor." and the four residents. It is used for both languages. Replace the file to change it, and raise the number in `og.png?v=2` in `src/layouts/Base.astro`, because apps remember the old picture.
-- **Search Console.** After the domain is live, submit `https://zellingo.com/sitemap-index.xml`.
+- **Search Console.** After the domain is live, submit `https://zellingo.de/sitemap-index.xml`.
 
 ## Decisions I made that you may want to change
 - German addresses: `/labore/`, `/sprachen/`, `/termine/`, `/einstufungstest/`, `/spielen/`, `/lehrkraefte/`, `/journal/`, `/kontakt/`. English: `/en/labs/`, `/en/languages/`, `/en/dates/`, `/en/placement-test/`, `/en/play/`, `/en/teachers/`, `/en/journal/`, `/en/contact/`.

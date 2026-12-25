@@ -32,15 +32,15 @@ jobs:
           bad=$(grep -rhoE '(href|src)="[^"]+"' dist | grep -E '(href|src)="/' | grep -vE '(href|src)="/zellingo/' || true)
           if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
           echo "$(find dist -name '*.html' | wc -l) pages built for github.io"
-      - name: Build for the custom domain (zellingo.com/)
+      - name: Build for the custom domain (zellingo.de/)
         run: npm run build
         env:
-          PAGES_SITE: https://zellingo.com
+          PAGES_SITE: https://zellingo.de
           PAGES_BASE: /
       - name: Check the custom domain
         run: |
-          grep -qx 'zellingo.com' dist/CNAME
-          grep -q 'rel="canonical" href="https://zellingo.com/' dist/index.html
+          grep -qx 'zellingo.de' dist/CNAME
+          grep -q 'rel="canonical" href="https://zellingo.de/' dist/index.html
           grep -q 'href="/datenschutz/' dist/index.html
           grep -q 'href="/en/privacy/' dist/en/index.html
           grep -q 'https://exzellentgruppe.de/impressum/' dist/index.html
@@ -51,4 +51,4 @@ jobs:
           ! grep -q 'name="access_key"' dist/kontakt/index.html
           ! grep -q 'name="access_key"' dist/labore/index.html
           ! grep -rlE '(href|src)="/zellingo/' dist
-          echo "$(find dist -name '*.html' | wc -l) pages built for zellingo.com"
+          echo "$(find dist -name '*.html' | wc -l) pages built for zellingo.de"
