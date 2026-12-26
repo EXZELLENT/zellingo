@@ -10,6 +10,8 @@ import '../styles/pages.css';
 import '../styles/play.css';
 import '../styles/colors.css';
 import '../styles/header.css';
+import '../styles/tongues.css';
+import welcome from '../data/welcome.json';
 import displayFont from '../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import textFont from '../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
@@ -19,13 +21,16 @@ interface Props {
   /** Addresses of this exact page in both languages, when it is not one of the fixed routes (journal posts). */
   alt?: Record<Lang, string>;
   ogType?: 'website' | 'article';
+  /** A welcome page in another language: its own language and address. Header and footer stay in `lang`. */
+  tongue?: { code: string; dir: string; path: string };
 }
-const { title, description = '', lang = 'de', page = 'home', headerOver = false, alt, ogType = 'website' } = Astro.props;
+const { title, description = '', lang = 'de', page = 'home', headerOver = false, alt, ogType = 'website', tongue } = Astro.props;
 const law = legal(lang);
 const t = copy[lang];
 const f = t.footer;
 const other: Lang = lang === 'de' ? 'en' : 'de';
 const paths = alt ?? { de: href(page, 'de'), en: href(page, 'en') };
+const self = tongue?.path ?? paths[lang];
 const abs = (p: string) => new URL(p, Astro.site).href;
 const social = { de: 'Zellingo. Jede Sprache ist ein Labor. Darunter stehen Ä, Ö, Ü und ß als kleine Figuren mit Augen.', en: 'Zellingo, with the line “Jede Sprache ist ein Labor.” Below it stand Ä, Ö, Ü and ß as small characters with eyes.' }[lang];
 // Tells search engines what this site is called. Name, address and logo only: company details stay in the Impressum.
@@ -39,7 +44,7 @@ const identity = page !== 'home' ? null : JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={tongue?.code ?? lang} dir={tongue?.dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,10 +55,12 @@ const identity = page !== 'home' ? null : JSON.stringify({
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
-    <link rel="canonical" href={abs(paths[lang])} />
-    <link rel="alternate" hreflang="de" href={abs(paths.de)} />
-    <link rel="alternate" hreflang="en" href={abs(paths.en)} />
-    <link rel="alternate" hreflang="x-default" href={abs(paths.de)} />
+    <link rel="canonical" href={abs(self)} />
+    {!tongue && <>
+      <link rel="alternate" hreflang="de" href={abs(paths.de)} />
+      <link rel="alternate" hreflang="en" href={abs(paths.en)} />
+      <link rel="alternate" hreflang="x-default" href={abs(paths.de)} />
+    </>}
     <link rel="sitemap" href={asset('sitemap-index.xml')} />
     <meta name="application-name" content="Zellingo" />
     {identity && <script is:inline type="application/ld+json" set:html={identity} />}
@@ -61,9 +68,9 @@ const identity = page !== 'home' ? null : JSON.stringify({
     <meta property="og:site_name" content="Zellingo" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={abs(paths[lang])} />
-    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
-    <meta property="og:locale:alternate" content={lang === 'de' ? 'en_GB' : 'de_DE'} />
+    <meta property="og:url" content={abs(self)} />
+    {!tongue && <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />}
+    {!tongue && <meta property="og:locale:alternate" content={lang === 'de' ? 'en_GB' : 'de_DE'} />}
     <meta property="og:image" content={abs(asset('og.png'))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -79,10 +86,12 @@ const identity = page !== 'home' ? null : JSON.stringify({
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">{t.skip}</a>
-    <Header lang={lang} page={page} over={headerOver} otherHref={paths[other]} />
+    <div class="as-is" lang={lang} dir={tongue ? 'ltr' : undefined}>
+      <a class="skip-link" href="#main">{t.skip}</a>
+      <Header lang={lang} page={page} over={headerOver} otherHref={paths[other]} />
+    </div>
     <slot />
-    <footer class="wrap family-footer">
+    <footer class="wrap family-footer" lang={lang} dir={tongue ? 'ltr' : undefined}>
       <p><a href={href('home', lang)}><b>Zellingo</b></a> {f.line}</p>
       <nav aria-label={f.nav}>
         {navPages.map((p) => <a href={href(p, lang)}>{t.nav[p]}</a>)}
@@ -91,6 +100,9 @@ const identity = page !== 'home' ? null : JSON.stringify({
       <nav aria-label={f.legal}>
         <a href={law.impressum}>{f.impressum}</a>
         <a href={law.privacy}>{f.privacy}</a>
+      </nav>
+      <nav class="in-tongues" aria-label={f.tongues}>
+        {welcome.pages.map((p) => <a class="in-tongue" href={asset(`${p.path}/`)} lang={p.lang} hreflang={p.lang} dir={p.dir} aria-current={tongue?.code === p.lang ? 'page' : undefined}>{p.endonym}</a>)}
       </nav>
     </footer>
     <script>

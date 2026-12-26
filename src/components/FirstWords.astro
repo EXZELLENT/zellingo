@@ -1,0 +1,99 @@
+---
+// The languages without a course yet: their names, written large in their own script. Opening one
+// shows its first four sentences and a tiny quiz. Works without scripts (details); scripts add the
+// quiz and, where the visitor's device has a voice for the language, a button that says the sentence.
+import world from '../data/world.json';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  de: { listen: 'Anhören', quiz: 'Was heißt das?', right: 'Richtig!', wrong: 'Noch nicht. Versuch es noch einmal.', again: 'Nächster Satz', wait: 'Die ersten Sätze kommen, sobald ein Mensch mit dieser Muttersprache sie geprüft hat.', unchecked: 'Von einer KI geschrieben und noch nicht von Muttersprachlern geprüft.' },
+  en: { listen: 'Listen', quiz: 'What does this mean?', right: 'Right!', wrong: 'Not yet. Try once more.', again: 'Next sentence', wait: 'The first sentences will come once a native speaker has checked them.', unchecked: 'Written by an AI and not checked by native speakers yet.' },
+}[lang];
+const meanings = world.meanings.map((m) => m[lang]);
+---
+<div class="tongues" data-tongues data-texts={JSON.stringify({ ...t, meanings })}>
+  {world.regions.map((r) => (
+    <section class="tongues__region" aria-labelledby={`region-${r.id}`}>
+      <h3 id={`region-${r.id}`}>{r.name[lang]}</h3>
+      <div class="tongues__list">
+        {world.languages.filter((l) => l.region === r.id).map((l) => (
+          <details class="tongue" name="tongue">
+            <summary>
+              <span class="tongue__own" lang={l.id} dir={l.dir}>{l.endonym}</span>
+              {l.endonym !== l.name[lang] && <span class="tongue__name">{l.name[lang]}</span>}
+            </summary>
+            {l.phrases ? (
+              <div class="tongue__in">
+                <ul class="tongue__words" lang={lang}>
+                  {l.phrases.map((p, i) => (
+                    <li>
+                      <p class="tongue__say"><span lang={l.id} dir={l.dir} data-say>{p.text}</span></p>
+                      <p class="tongue__mean">{p.roman && <i lang={l.id}>{p.roman}</i>}<span>{meanings[i]}</span></p>
+                    </li>
+                  ))}
+                </ul>
+                <div class="tongue__quiz" data-quiz hidden></div>
+              </div>
+            ) : <div class="tongue__in"><p class="tongue__wait">{t.wait}</p></div>}
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+  <p class="tongues__note">{t.unchecked}</p>
+</div>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-tongues]')) {
+    const t = JSON.parse(root.dataset.texts!) as { listen: string; quiz: string; right: string; wrong: string; again: string; meanings: string[] };
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
+      const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e;
+    };
+    const mix = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+
+    for (const d of root.querySelectorAll<HTMLDetailsElement>('details')) {
+      const says = [...d.querySelectorAll<HTMLElement>('[data-say]')], box = d.querySelector<HTMLElement>('[data-quiz]');
+      if (!box) continue;
+      let at = Math.floor(Math.random() * says.length);
+      const ask = (focus: boolean) => {
+        const s = says[at], word = el('p', 'tongue__ask', s.textContent!), opts = el('div', 'tongue__opts'), out = el('p', 'tongue__out');
+        word.lang = s.lang; word.dir = s.dir; word.tabIndex = -1; out.setAttribute('role', 'status');
+        const others = mix(t.meanings.filter((_, i) => i !== at)).slice(0, 2);
+        for (const m of mix([t.meanings[at], ...others])) {
+          const b = el('button', '', m); b.type = 'button';
+          b.addEventListener('click', () => {
+            if (m !== t.meanings[at]) { b.disabled = true; out.textContent = t.wrong; opts.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus(); return; }
+            out.textContent = t.right;
+            b.classList.add('is-right');
+            opts.querySelectorAll('button').forEach((x) => { if (x !== b) x.disabled = true; });
+            const next = el('button', 'tongue__next', t.again); next.type = 'button';
+            next.addEventListener('click', () => { at = (at + 1) % says.length; ask(true); });
+            out.after(next);
+          });
+          opts.append(b);
+        }
+        box.replaceChildren(el('p', 'tongue__q', t.quiz), word, opts, out);
+        if (focus) word.focus();
+      };
+      d.addEventListener('toggle', () => { if (d.open && box.hidden) { box.hidden = false; ask(false); } });
+    }
+
+    // A voice only where the device has one for exactly this language.
+    const synth = window.speechSynthesis;
+    const voices = () => {
+      if (!synth) return;
+      const have = synth.getVoices();
+      for (const s of root.querySelectorAll<HTMLElement>('[data-say]')) {
+        const code = s.lang.split('-')[0], v = have.find((x) => x.lang.toLowerCase().split(/[-_]/)[0] === code);
+        if (!v || s.parentElement!.querySelector('button')) continue;
+        const b = el('button', 'tongue__listen'); b.type = 'button';
+        b.setAttribute('aria-label', `${t.listen}: ${s.textContent}`);
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+        b.addEventListener('click', () => { synth.cancel(); const u = new SpeechSynthesisUtterance(s.textContent!.replace(/…/g, '').split('/')[0]); u.voice = v; u.lang = v.lang; u.rate = .9; synth.speak(u); });
+        s.after(b);
+      }
+    };
+    voices();
+    synth?.addEventListener?.('voiceschanged', voices);
+  }
+</script>

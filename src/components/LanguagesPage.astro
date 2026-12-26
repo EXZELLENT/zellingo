@@ -3,6 +3,7 @@
 // The filter is a small island; without scripts every offer is simply listed.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
+import FirstWords from './FirstWords.astro';
 import { href, type Lang } from '../i18n';
 import data from '../data/languages.json';
 import labsData from '../data/labs.json';
@@ -19,8 +20,8 @@ const t = {
     count: (n: number) => (n === 1 ? '1 Angebot passt.' : `${n} Angebote passen.`),
     none: 'Dazu gibt es noch kein Angebot.',
     covered: 'dabei', notCovered: 'nicht dabei',
-    plannedH2: 'Geplant',
-    plannedEmpty: 'Noch ist keine weitere Sprache angekündigt. Wir versprechen hier nichts, was noch nicht feststeht.',
+    plannedH2: 'Geplant: probier schon mal',
+    plannedEmpty: 'Für diese Sprachen gibt es noch keine Kurse und keine Termine. Bei den meisten kannst du aber jetzt schon die ersten vier Sätze lernen.',
     wishH3: 'Welche Sprache als Nächstes?',
     wishP: 'Sag uns, welche Sprache du lernen möchtest. Deine Wünsche entscheiden mit, welches Labor als nächstes einzieht.',
     wishLink: 'Sprache wünschen',
@@ -37,8 +38,8 @@ const t = {
     count: (n: number) => (n === 1 ? '1 offer fits.' : `${n} offers fit.`),
     none: 'There is no offer for that yet.',
     covered: 'covered', notCovered: 'not covered',
-    plannedH2: 'Planned',
-    plannedEmpty: 'No further language has been announced yet. We promise nothing here that is not settled.',
+    plannedH2: 'Planned: try them already',
+    plannedEmpty: 'There are no courses and no dates for these languages yet. But for most of them you can learn the first four sentences right now.',
     wishH3: 'Which language next?',
     wishP: 'Tell us which language you want to learn. Your wishes help decide which lab moves in next.',
     wishLink: 'Wish for a language',
@@ -111,6 +112,8 @@ const counts = { one: t.count(1), many: t.count(2).replace('2', '{n}'), none: t.
 
     <section class="wrap planned page-end" aria-labelledby="planned-h">
       <h2 id="planned-h">{t.plannedH2}</h2>
+      <p class="planned__p">{t.plannedEmpty}</p>
+      <FirstWords lang={lang} />
       {planned.length > 0 && (
         <ul class="offers__list">
           {planned.map((o) => (
@@ -122,7 +125,6 @@ const counts = { one: t.count(1), many: t.count(2).replace('2', '{n}'), none: t.
         </ul>
       )}
       <div class="empty">
-        {planned.length === 0 && <p>{t.plannedEmpty}</p>}
         <h3>{t.wishH3}</h3>
         <p>{t.wishP}</p>
         <a class="btn" href={href('labs', lang, '#wish')}>{t.wishLink} <span class="arrow" aria-hidden="true">→</span></a>

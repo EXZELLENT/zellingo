@@ -45,7 +45,7 @@ export const asset = (path: string) => `${base}/${path.replace(/^\//, '')}`;
 export const copy = {
   de: {
     skip: 'Zum Inhalt springen',
-    footer: { line: 'Jede Sprache ist ein Labor.', nav: 'Seiten von Zellingo', legal: 'Rechtliches', impressum: 'Impressum', privacy: 'Datenschutz' },
+    footer: { tongues: 'Zellingo in weiteren Sprachen', line: 'Jede Sprache ist ein Labor.', nav: 'Seiten von Zellingo', legal: 'Rechtliches', impressum: 'Impressum', privacy: 'Datenschutz' },
     nav: { toExzellent: 'Zu Exzellent', label: 'Hauptnavigation', home: 'Zellingo, zur Startseite', menu: 'Menü', other: 'English', otherLabel: 'English: switch language',
       labs: 'Labore', languages: 'Sprachen', dates: 'Termine', test: 'Einstufungstest', play: 'Spielen', teachers: 'Lehrkräfte', journal: 'Journal', contact: 'Kontakt' },
     form: {
@@ -134,7 +134,7 @@ export const copy = {
   },
   en: {
     skip: 'Skip to content',
-    footer: { line: 'Every language is a lab.', nav: 'Zellingo pages', legal: 'Legal', impressum: 'Legal notice', privacy: 'Privacy' },
+    footer: { tongues: 'Zellingo in more languages', line: 'Every language is a lab.', nav: 'Zellingo pages', legal: 'Legal', impressum: 'Legal notice', privacy: 'Privacy' },
     nav: { toExzellent: 'Go to Exzellent', label: 'Main navigation', home: 'Zellingo, to the home page', menu: 'Menu', other: 'Deutsch', otherLabel: 'Deutsch: Sprache wechseln',
       labs: 'Labs', languages: 'Languages', dates: 'Dates', test: 'Placement test', play: 'Play', teachers: 'Teachers', journal: 'Journal', contact: 'Contact' },
     form: {
