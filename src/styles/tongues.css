@@ -1,0 +1,61 @@
+/* The first words (FirstWords.astro), the welcome pages ([tongue].astro) and the list of languages
+   in the footer. The site's script fonts hold only the letters of the nine words on the home page, and
+   half a font breaks the joining of letters, so these texts use the device's own fonts. */
+:root { --tongue-fonts: "Hanken Grotesk Variable", "Nirmala UI", "Noto Sans", "Noto Sans Bengali", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gurmukhi", "Kohinoor Bangla", "Segoe UI", system-ui, sans-serif; }
+.tongues [lang]:not([lang="de"], [lang="en"]), .tongues [lang], .welcome, .in-tongue { font-family: var(--tongue-fonts); }
+[lang="ur"]:is(.tongues *, .in-tongue, .welcome *) , html[lang="ur"] .welcome { font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", "Segoe UI", system-ui, sans-serif; line-height: 1.9; }
+
+.tongues { display: grid; gap: var(--s-6); margin-top: var(--s-4); }
+.tongues__region h3 { font-size: var(--t-lg); color: var(--l-berry-dark); }
+.tongues__list { display: grid; margin-top: var(--s-3); border-bottom: 2px solid var(--brand-ink); }
+.tongue { border-top: 2px solid var(--brand-ink); }
+.tongue summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-4); padding-block: var(--s-3); cursor: pointer; list-style: none; }
+.tongue summary::-webkit-details-marker { display: none; }
+.tongue summary::after { content: "+"; margin-inline-start: auto; font-size: var(--t-xl); font-weight: 700; line-height: 1; color: var(--l-berry-dark); }
+.tongue[open] summary::after { content: "–"; }
+.tongue summary:hover .tongue__own { color: var(--l-violet); }
+.tongue summary:focus-visible { outline: 3px solid var(--l-violet); outline-offset: 3px; }
+.tongue__own { font-size: clamp(1.9rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.3; }
+.tongue__name { color: var(--brand-muted); }
+.tongue__in { display: grid; gap: var(--s-5); padding: var(--s-4) clamp(var(--s-4), 3vw, var(--s-6)) var(--s-5); margin-bottom: var(--s-4); background: var(--l-cream); }
+.tongue__words { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.tongue__words p { margin: 0; }
+.tongue__say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); font-size: var(--t-md); font-weight: 700; line-height: 1.5; }
+.tongue__mean { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); color: #5E3B6B; }
+.tongue__listen { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--l-gold); color: var(--l-night); cursor: pointer; }
+.tongue__listen:hover { background: var(--l-gold-light); }
+.tongue__listen svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tongue__quiz { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-4); background: #fff; border: 2px solid var(--l-gold); }
+.tongue__quiz[hidden] { display: none; }
+.tongue__quiz p { margin: 0; }
+.tongue__q { font-weight: 700; }
+.tongue__ask { font-size: var(--t-lg); font-weight: 800; line-height: 1.45; text-align: start; }
+.tongue__opts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.tongue__opts button, .tongue__next { min-height: 44px; padding: 8px 16px; border: 2px solid #8A5C9C; border-radius: var(--radius-m); background: #fff; color: var(--l-night); font: inherit; font-weight: 600; cursor: pointer; }
+.tongue__opts button:hover:not(:disabled), .tongue__next:hover { border-color: var(--l-night); background: var(--l-mist); }
+.tongue__opts button:disabled { color: #6A4A77; border-color: var(--brand-rule); cursor: default; }
+.tongue__opts .is-right { background: var(--l-night); border-color: var(--l-night); color: #fff; }
+.tongue__next { justify-self: start; }
+.tongue__out { min-height: 1.5em; }
+.tongue__quiz button:focus-visible, .tongue__listen:focus-visible { outline: 3px solid var(--l-violet); outline-offset: 2px; }
+.tongues__note { margin: 0; color: var(--brand-muted); font-size: var(--t-sm); }
+@media (min-width: 860px) {
+  .tongue__in:has(.tongue__quiz:not([hidden])) { grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+}
+
+.welcome__top { padding-block: clamp(var(--s-7), 9vw, var(--s-9)) var(--s-6); }
+.welcome h1 { max-width: 18em; font-family: inherit; font-size: clamp(2.1rem, 6.2vw, 4.4rem); font-weight: 800; line-height: 1.25; letter-spacing: 0; text-wrap: balance; }
+html[lang="ur"] .welcome h1 { line-height: 1.8; }
+.welcome__top p { max-width: 38rem; margin-top: var(--s-4); font-size: var(--t-md); }
+.welcome__row { display: grid; gap: var(--s-3); padding-block: var(--s-5); border-top: 2px solid var(--brand-ink); align-items: start; }
+.welcome__row h2 { font-size: var(--t-xl); }
+.welcome__row p { margin: 0; max-width: 38rem; }
+.welcome__row .btn { justify-self: start; }
+.welcome__more { padding-top: var(--s-5); border-top: 2px solid var(--brand-ink); }
+.welcome__more a { display: inline-block; padding-block: var(--s-1); font-weight: 700; }
+.welcome__note { color: var(--brand-muted); font-size: var(--t-sm); }
+@media (min-width: 860px) { .welcome__row { grid-template-columns: 4fr 5fr 3fr; gap: var(--gutter); } .welcome__row .btn { justify-self: end; } }
+
+.as-is { display: contents; }
+.family-footer .in-tongues { flex-basis: 100%; gap: 0 var(--s-3); }
+.family-footer .in-tongues a { min-height: 32px; }

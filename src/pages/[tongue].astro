@@ -1,0 +1,31 @@
+---
+// One welcome page per language of src/data/welcome.json: /bn/, /es/, /zh/ …
+import Base from '../layouts/Base.astro';
+import data from '../data/welcome.json';
+import labsData from '../data/labs.json';
+import { href, asset } from '../i18n';
+export function getStaticPaths() { return data.pages.map((p) => ({ params: { tongue: p.path }, props: { p } })); }
+const { p } = Astro.props;
+const lab = (id: string) => labsData.labs.find((l) => l.id === id)!;
+const rows = [
+  { h: 'Sprachwerk', text: p.course, link: p.courseA, url: lab('sprachwerk').url, out: true },
+  { h: 'Sprach Café', text: p.cafe, link: p.cafeA, url: lab('sprachcafe').url, out: true },
+  { h: 'A1 – B2', text: p.test, link: p.testA, url: href('test', 'en'), out: false },
+];
+---
+<Base title={`${p.h1} | Zellingo`} description={p.lede} lang="en" page="languages" tongue={{ code: p.lang, dir: p.dir, path: asset(`${p.path}/`) }}>
+  <main id="main" class="welcome">
+    <section class="wrap welcome__top"><h1>{p.h1}</h1><p>{p.lede}</p></section>
+    <section class="wrap page-end">
+      {rows.map((r) => (
+        <div class="welcome__row">
+          <h2><bdi lang="de">{r.h}</bdi></h2>
+          <p>{r.text}</p>
+          <a class="btn" href={r.url}>{r.link} <span aria-hidden="true">{r.out ? '↗' : p.dir === 'rtl' ? '←' : '→'}</span></a>
+        </div>
+      ))}
+      <p class="welcome__more">{p.more} <a href={href('home', 'en')} lang="en" hreflang="en">English</a> · <a href={href('home', 'de')} lang="de" hreflang="de">Deutsch</a></p>
+      {!p.checked && <p class="welcome__note">{p.note}</p>}
+    </section>
+  </main>
+</Base>

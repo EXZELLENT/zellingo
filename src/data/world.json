@@ -1,0 +1,611 @@
+{
+  "_note": "Languages without a course yet, with their first words (Languages page). phrases follow the order of `meanings`; roman is how it is said, for scripts other than Latin. Everything here was written by an AI and needs a native speaker's check (TODO-OWNER.md). phrases: null shows only the name: Quechua, Aymara and Asháninka stay that way until a native speaker has supplied or checked the words. When a language gets a real course, move it to languages.json.",
+  "regions": [
+    {
+      "id": "southasia",
+      "name": {
+        "de": "Südasien",
+        "en": "South Asia"
+      }
+    },
+    {
+      "id": "peru",
+      "name": {
+        "de": "Peru",
+        "en": "Peru"
+      }
+    },
+    {
+      "id": "world",
+      "name": {
+        "de": "Rund um die Welt",
+        "en": "Around the world"
+      }
+    }
+  ],
+  "meanings": [
+    {
+      "de": "Hallo!",
+      "en": "Hello!"
+    },
+    {
+      "de": "Danke!",
+      "en": "Thank you!"
+    },
+    {
+      "de": "Einen Kaffee, bitte.",
+      "en": "A coffee, please."
+    },
+    {
+      "de": "Ich heiße …",
+      "en": "My name is …"
+    }
+  ],
+  "languages": [
+    {
+      "id": "en",
+      "region": "world",
+      "endonym": "English",
+      "dir": "ltr",
+      "name": {
+        "de": "Englisch",
+        "en": "English"
+      },
+      "phrases": [
+        {
+          "text": "Hello!",
+          "roman": ""
+        },
+        {
+          "text": "Thank you!",
+          "roman": ""
+        },
+        {
+          "text": "I’d like a coffee, please.",
+          "roman": ""
+        },
+        {
+          "text": "My name is …",
+          "roman": ""
+        }
+      ]
+    },
+    {
+      "id": "es",
+      "region": "world",
+      "endonym": "Español",
+      "dir": "ltr",
+      "name": {
+        "de": "Spanisch",
+        "en": "Spanish"
+      },
+      "phrases": [
+        {
+          "text": "¡Hola!",
+          "roman": ""
+        },
+        {
+          "text": "¡Gracias!",
+          "roman": ""
+        },
+        {
+          "text": "Quisiera un café, por favor.",
+          "roman": ""
+        },
+        {
+          "text": "Me llamo …",
+          "roman": ""
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "region": "world",
+      "endonym": "Français",
+      "dir": "ltr",
+      "name": {
+        "de": "Französisch",
+        "en": "French"
+      },
+      "phrases": [
+        {
+          "text": "Bonjour !",
+          "roman": ""
+        },
+        {
+          "text": "Merci !",
+          "roman": ""
+        },
+        {
+          "text": "Je voudrais un café, s’il vous plaît.",
+          "roman": ""
+        },
+        {
+          "text": "Je m’appelle …",
+          "roman": ""
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "region": "world",
+      "endonym": "Italiano",
+      "dir": "ltr",
+      "name": {
+        "de": "Italienisch",
+        "en": "Italian"
+      },
+      "phrases": [
+        {
+          "text": "Ciao!",
+          "roman": ""
+        },
+        {
+          "text": "Grazie!",
+          "roman": ""
+        },
+        {
+          "text": "Vorrei un caffè, per favore.",
+          "roman": ""
+        },
+        {
+          "text": "Mi chiamo …",
+          "roman": ""
+        }
+      ]
+    },
+    {
+      "id": "pt",
+      "region": "world",
+      "endonym": "Português",
+      "dir": "ltr",
+      "name": {
+        "de": "Portugiesisch",
+        "en": "Portuguese"
+      },
+      "phrases": [
+        {
+          "text": "Olá!",
+          "roman": ""
+        },
+        {
+          "text": "Obrigado! / Obrigada!",
+          "roman": ""
+        },
+        {
+          "text": "Queria um café, por favor.",
+          "roman": ""
+        },
+        {
+          "text": "O meu nome é …",
+          "roman": ""
+        }
+      ]
+    },
+    {
+      "id": "zh-Hans",
+      "region": "world",
+      "endonym": "中文",
+      "dir": "ltr",
+      "name": {
+        "de": "Chinesisch",
+        "en": "Chinese"
+      },
+      "phrases": [
+        {
+          "text": "你好！",
+          "roman": "nǐ hǎo"
+        },
+        {
+          "text": "谢谢！",
+          "roman": "xièxie"
+        },
+        {
+          "text": "我想要一杯咖啡。",
+          "roman": "wǒ xiǎng yào yì bēi kāfēi"
+        },
+        {
+          "text": "我叫…",
+          "roman": "wǒ jiào …"
+        }
+      ]
+    },
+    {
+      "id": "ja",
+      "region": "world",
+      "endonym": "日本語",
+      "dir": "ltr",
+      "name": {
+        "de": "Japanisch",
+        "en": "Japanese"
+      },
+      "phrases": [
+        {
+          "text": "こんにちは",
+          "roman": "konnichiwa"
+        },
+        {
+          "text": "ありがとうございます",
+          "roman": "arigatō gozaimasu"
+        },
+        {
+          "text": "コーヒーをください。",
+          "roman": "kōhī o kudasai"
+        },
+        {
+          "text": "私は…です。",
+          "roman": "watashi wa … desu"
+        }
+      ]
+    },
+    {
+      "id": "ko",
+      "region": "world",
+      "endonym": "한국어",
+      "dir": "ltr",
+      "name": {
+        "de": "Koreanisch",
+        "en": "Korean"
+      },
+      "phrases": [
+        {
+          "text": "안녕하세요!",
+          "roman": "annyeonghaseyo"
+        },
+        {
+          "text": "감사합니다!",
+          "roman": "gamsahamnida"
+        },
+        {
+          "text": "커피 한 잔 주세요.",
+          "roman": "keopi han jan juseyo"
+        },
+        {
+          "text": "제 이름은 …입니다.",
+          "roman": "je ireumeun … imnida"
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "region": "world",
+      "endonym": "Русский",
+      "dir": "ltr",
+      "name": {
+        "de": "Russisch",
+        "en": "Russian"
+      },
+      "phrases": [
+        {
+          "text": "Здравствуйте!",
+          "roman": "zdravstvuyte"
+        },
+        {
+          "text": "Спасибо!",
+          "roman": "spasibo"
+        },
+        {
+          "text": "Кофе, пожалуйста.",
+          "roman": "kofe, pozhaluysta"
+        },
+        {
+          "text": "Меня зовут …",
+          "roman": "menya zovut …"
+        }
+      ]
+    },
+    {
+      "id": "ar",
+      "region": "world",
+      "endonym": "العربية",
+      "dir": "rtl",
+      "name": {
+        "de": "Arabisch",
+        "en": "Arabic"
+      },
+      "phrases": [
+        {
+          "text": "مرحبًا!",
+          "roman": "marḥaban"
+        },
+        {
+          "text": "شكرًا!",
+          "roman": "shukran"
+        },
+        {
+          "text": "أريد قهوة، من فضلك.",
+          "roman": "urīdu qahwa, min faḍlik"
+        },
+        {
+          "text": "اسمي …",
+          "roman": "ismī …"
+        }
+      ]
+    },
+    {
+      "id": "tr",
+      "region": "world",
+      "endonym": "Türkçe",
+      "dir": "ltr",
+      "name": {
+        "de": "Türkisch",
+        "en": "Turkish"
+      },
+      "phrases": [
+        {
+          "text": "Merhaba!",
+          "roman": ""
+        },
+        {
+          "text": "Teşekkür ederim!",
+          "roman": ""
+        },
+        {
+          "text": "Bir kahve, lütfen.",
+          "roman": ""
+        },
+        {
+          "text": "Benim adım …",
+          "roman": ""
+        }
+      ]
+    },
+    {
+      "id": "uk",
+      "region": "world",
+      "endonym": "Українська",
+      "dir": "ltr",
+      "name": {
+        "de": "Ukrainisch",
+        "en": "Ukrainian"
+      },
+      "phrases": [
+        {
+          "text": "Добрий день!",
+          "roman": "dobryi den"
+        },
+        {
+          "text": "Дякую!",
+          "roman": "diakuiu"
+        },
+        {
+          "text": "Каву, будь ласка.",
+          "roman": "kavu, bud laska"
+        },
+        {
+          "text": "Мене звати …",
+          "roman": "mene zvaty …"
+        }
+      ]
+    },
+    {
+      "id": "bn",
+      "region": "southasia",
+      "endonym": "বাংলা",
+      "dir": "ltr",
+      "name": {
+        "de": "Bengalisch",
+        "en": "Bangla"
+      },
+      "phrases": [
+        {
+          "text": "হ্যালো!",
+          "roman": "hyalo"
+        },
+        {
+          "text": "ধন্যবাদ!",
+          "roman": "dhonnobad"
+        },
+        {
+          "text": "আমি এক কাপ কফি চাই।",
+          "roman": "ami ek kap kofi chai"
+        },
+        {
+          "text": "আমার নাম …",
+          "roman": "amar nam …"
+        }
+      ]
+    },
+    {
+      "id": "hi",
+      "region": "southasia",
+      "endonym": "हिन्दी",
+      "dir": "ltr",
+      "name": {
+        "de": "Hindi",
+        "en": "Hindi"
+      },
+      "phrases": [
+        {
+          "text": "नमस्ते!",
+          "roman": "namaste"
+        },
+        {
+          "text": "धन्यवाद!",
+          "roman": "dhanyavād"
+        },
+        {
+          "text": "मुझे एक कॉफ़ी चाहिए।",
+          "roman": "mujhe ek kofī chāhie"
+        },
+        {
+          "text": "मेरा नाम … है।",
+          "roman": "merā nām … hai"
+        }
+      ]
+    },
+    {
+      "id": "ur",
+      "region": "southasia",
+      "endonym": "اردو",
+      "dir": "rtl",
+      "name": {
+        "de": "Urdu",
+        "en": "Urdu"
+      },
+      "phrases": [
+        {
+          "text": "السلام علیکم!",
+          "roman": "assalāmu alaikum"
+        },
+        {
+          "text": "شکریہ!",
+          "roman": "shukriya"
+        },
+        {
+          "text": "مجھے ایک کافی چاہیے۔",
+          "roman": "mujhe ek kāfī chāhiye"
+        },
+        {
+          "text": "میرا نام … ہے۔",
+          "roman": "merā nām … hai"
+        }
+      ]
+    },
+    {
+      "id": "ta",
+      "region": "southasia",
+      "endonym": "தமிழ்",
+      "dir": "ltr",
+      "name": {
+        "de": "Tamil",
+        "en": "Tamil"
+      },
+      "phrases": [
+        {
+          "text": "வணக்கம்!",
+          "roman": "vaṇakkam"
+        },
+        {
+          "text": "நன்றி!",
+          "roman": "naṉṟi"
+        },
+        {
+          "text": "எனக்கு ஒரு காபி வேண்டும்.",
+          "roman": "eṉakku oru kāpi vēṇṭum"
+        },
+        {
+          "text": "என் பெயர் …",
+          "roman": "eṉ peyar …"
+        }
+      ]
+    },
+    {
+      "id": "te",
+      "region": "southasia",
+      "endonym": "తెలుగు",
+      "dir": "ltr",
+      "name": {
+        "de": "Telugu",
+        "en": "Telugu"
+      },
+      "phrases": [
+        {
+          "text": "నమస్కారం!",
+          "roman": "namaskāram"
+        },
+        {
+          "text": "ధన్యవాదాలు!",
+          "roman": "dhanyavādālu"
+        },
+        {
+          "text": "నాకు ఒక కాఫీ కావాలి.",
+          "roman": "nāku oka kāfī kāvāli"
+        },
+        {
+          "text": "నా పేరు …",
+          "roman": "nā pēru …"
+        }
+      ]
+    },
+    {
+      "id": "pa",
+      "region": "southasia",
+      "endonym": "ਪੰਜਾਬੀ",
+      "dir": "ltr",
+      "name": {
+        "de": "Panjabi",
+        "en": "Punjabi"
+      },
+      "phrases": [
+        {
+          "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ!",
+          "roman": "sat srī akāl"
+        },
+        {
+          "text": "ਧੰਨਵਾਦ!",
+          "roman": "dhannvād"
+        },
+        {
+          "text": "ਮੈਨੂੰ ਇੱਕ ਕੌਫ਼ੀ ਚਾਹੀਦੀ ਹੈ।",
+          "roman": "mainū ikk kaufī chāhīdī hai"
+        },
+        {
+          "text": "ਮੇਰਾ ਨਾਂ … ਹੈ।",
+          "roman": "merā nā̃ … hai"
+        }
+      ]
+    },
+    {
+      "id": "ne",
+      "region": "southasia",
+      "endonym": "नेपाली",
+      "dir": "ltr",
+      "name": {
+        "de": "Nepali",
+        "en": "Nepali"
+      },
+      "phrases": [
+        {
+          "text": "नमस्ते!",
+          "roman": "namaste"
+        },
+        {
+          "text": "धन्यवाद!",
+          "roman": "dhanyabād"
+        },
+        {
+          "text": "मलाई एउटा कफी दिनुहोस्।",
+          "roman": "malāī euṭā kaphī dinuhos"
+        },
+        {
+          "text": "मेरो नाम … हो।",
+          "roman": "mero nām … ho"
+        }
+      ]
+    },
+    {
+      "id": "qu",
+      "region": "peru",
+      "endonym": "Runasimi",
+      "dir": "ltr",
+      "name": {
+        "de": "Quechua",
+        "en": "Quechua"
+      },
+      "phrases": null
+    },
+    {
+      "id": "ay",
+      "region": "peru",
+      "endonym": "Aymar aru",
+      "dir": "ltr",
+      "name": {
+        "de": "Aymara",
+        "en": "Aymara"
+      },
+      "phrases": null
+    },
+    {
+      "id": "cni",
+      "region": "peru",
+      "endonym": "Asháninka",
+      "dir": "ltr",
+      "name": {
+        "de": "Asháninka",
+        "en": "Asháninka"
+      },
+      "phrases": null
+    }
+  ]
+}
