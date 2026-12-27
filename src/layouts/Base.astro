@@ -63,6 +63,8 @@ const identity = page !== 'home' ? null : JSON.stringify({
     </>}
     <link rel="sitemap" href={asset('sitemap-index.xml')} />
     <meta name="application-name" content="Zellingo" />
+    {/* Proves to Google Search Console that the site is ours. It must stay, or the access ends. */}
+    {page === 'home' && <meta name="google-site-verification" content="ez6d7YYEbEaHUDS2azIPM0-zGKCKDXd1MD9YbjrBj7A" />}
     {identity && <script is:inline type="application/ld+json" set:html={identity} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Zellingo" />
