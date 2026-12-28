@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import { href, type Lang } from '../i18n';
 import data from '../data/placement.json';
-import labsData from '../data/labs.json';
+import { askHref } from '../ask';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const n = data.questions.length;
@@ -17,9 +17,9 @@ const t = {
     h1: 'Einstufungstest',
     lede: `${n} kurze Fragen von A1 bis B2. Am Ende sagen wir dir, wo du ungefähr einsteigen könntest.`,
     noteB: 'Eine schnelle Orientierung, kein offizieller Test.',
-    note: 'Das Ergebnis ist eine grobe Schätzung aus wenigen Lückensätzen. Sprechen, Hören und Schreiben prüft es nicht, und es wird nirgends gespeichert. Die richtige Einstufung macht das Sprachwerk.',
-    real: 'Zur Einstufung im Sprachwerk',
-    noscript: 'Für die Auswertung braucht dieser Test JavaScript. Du kannst die Fragen trotzdem für dich lösen; die richtige Einstufung findest du im Sprachwerk.',
+    note: 'Das Ergebnis ist eine grobe Schätzung aus wenigen Lückensätzen. Sprechen, Hören und Schreiben prüft es nicht, und es wird nirgends gespeichert. Genauer geht es im Gespräch mit uns.',
+    real: 'Niveau genauer klären',
+    noscript: 'Für die Auswertung braucht dieser Test JavaScript. Du kannst die Fragen trotzdem für dich lösen; genauer klären wir dein Niveau im Gespräch.',
     formLabel: 'Fragen', question: 'Frage', of: 'von', pick: 'Welches Wort passt in die Lücke?', gap: 'Lücke',
     back: 'Zurück', next: 'Weiter', finish: 'Auswerten', choose: 'Wähl zuerst eine Antwort.',
     resultH2: 'Dein Ergebnis',
@@ -29,10 +29,10 @@ const t = {
       A2: { h: 'Ungefähr A2.', p: 'A1 scheint zu sitzen. Dein nächster Schritt wäre ein Kurs auf dem Niveau A2.' },
       B1: { h: 'Ungefähr B1.', p: 'A1 und A2 scheinen zu sitzen. Dein nächster Schritt wäre ein Kurs auf dem Niveau B1.' },
       B2: { h: 'Ungefähr B2.', p: 'Bis B1 scheint alles zu sitzen. Dein nächster Schritt wäre ein Kurs auf dem Niveau B2.' },
-      C1: { h: 'B2 scheint zu sitzen.', p: 'Dieser Test endet bei B2. Dein nächster Schritt könnte C1 sein: Lass das im Sprachwerk genauer prüfen.' },
+      C1: { h: 'B2 scheint zu sitzen.', p: 'Dieser Test endet bei B2. Dein nächster Schritt könnte C1 sein: Lass uns das im Gespräch genauer klären.' },
     },
     labH3: 'Welches Labor?',
-    labP: 'Für einen Kurs auf deinem Niveau: Sprachwerk. Dort wirst du vor dem Kurs richtig eingestuft.',
+    labP: 'Für einen Kurs auf deinem Niveau: Sprachwerk. Schick uns dein Ergebnis oder lass dich anrufen, dann klären wir, welcher Kurs passt.',
     cafeP: 'Zum Sprechen ohne Kurs: Sprach Café, kostenlos von 17 bis 19 Uhr in Berlin und Cottbus.',
     cafeLink: 'Zum Sprach Café',
     perLevel: 'Richtige Antworten je Niveau', level: 'Niveau', right: 'richtig',
@@ -45,9 +45,9 @@ const t = {
     h1: 'Placement test',
     lede: `${n} short questions from A1 to B2. At the end we tell you roughly where you could start.`,
     noteB: 'A quick orientation, not an official test.',
-    note: 'The result is a rough estimate from a few gap sentences. It does not test speaking, listening or writing, and it is not stored anywhere. The real placement is done by Sprachwerk.',
-    real: 'Go to the Sprachwerk placement',
-    noscript: 'This test needs JavaScript to work out a result. You can still answer the questions for yourself; the real placement is at Sprachwerk.',
+    note: 'The result is a rough estimate from a few gap sentences. It does not test speaking, listening or writing, and it is not stored anywhere. A conversation with us tells you more.',
+    real: 'Ask about my level',
+    noscript: 'This test needs JavaScript to work out a result. You can still answer the questions for yourself; we work out your level more exactly in a conversation.',
     formLabel: 'Questions', question: 'Question', of: 'of', pick: 'Which word fits the gap?', gap: 'gap',
     back: 'Back', next: 'Next', finish: 'See my result', choose: 'Please choose an answer first.',
     resultH2: 'Your result',
@@ -57,10 +57,10 @@ const t = {
       A2: { h: 'Roughly A2.', p: 'A1 seems secure. Your next step would be a course at level A2.' },
       B1: { h: 'Roughly B1.', p: 'A1 and A2 seem secure. Your next step would be a course at level B1.' },
       B2: { h: 'Roughly B2.', p: 'Everything up to B1 seems secure. Your next step would be a course at level B2.' },
-      C1: { h: 'B2 seems secure.', p: 'This test stops at B2. Your next step could be C1: have Sprachwerk check it properly.' },
+      C1: { h: 'B2 seems secure.', p: 'This test stops at B2. Your next step could be C1: let us talk it through with you.' },
     },
     labH3: 'Which lab?',
-    labP: 'For a course at your level: Sprachwerk. They place you properly before the course starts.',
+    labP: 'For a course at your level: Sprachwerk. Send us your result or ask for a call, and we work out which course fits.',
     cafeP: 'To speak without a course: Sprach Café, free from 17:00 to 19:00 in Berlin and Cottbus.',
     cafeLink: 'Go to Sprach Café',
     perLevel: 'Correct answers per level', level: 'Level', right: 'correct',
@@ -68,8 +68,6 @@ const t = {
     again: 'Start again', you: 'your starting point',
   },
 }[lang];
-const werk = labsData.labs.find((l) => l.id === 'sprachwerk')!;
-const cafe = labsData.labs.find((l) => l.id === 'sprachcafe')!;
 const tested = [...new Set(data.questions.map((q) => q.level))];
 const stairs = [...tested, 'C1'];
 const parts = (text: string) => text.split('___');
@@ -77,7 +75,7 @@ const parts = (text: string) => text.split('___');
 <Base title={t.title} description={t.description} lang={lang} page="test">
   <main id="main">
     <PageHero h1={t.h1} lede={t.lede} scene="test" size="long">
-      <p class="note"><b>{t.noteB}</b> {t.note} <a href={werk.placementUrl}>{t.real} <span aria-hidden="true">↗</span></a></p>
+      <p class="note"><b>{t.noteB}</b> {t.note} <a href={askHref(lang, 'level')}>{t.real} <span aria-hidden="true">→</span></a></p>
     </PageHero>
 
     <section class="wrap quiz page-end" data-quiz data-pass={data.passMark} data-levels={tested.join(' ')} data-score={t.scoreLine}>
@@ -141,11 +139,11 @@ const parts = (text: string) => text.split('___');
           <div>
             <h3>{t.labH3}</h3>
             <p>{t.labP}</p>
-            <a class="btn" href={werk.placementUrl}>{t.real} <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn" href={askHref(lang, 'level')} data-ask-level>{t.real} <span class="arrow" aria-hidden="true">→</span></a>
           </div>
           <div>
             <p>{t.cafeP}</p>
-            <a class="link-arrow" href={cafe.url}>{t.cafeLink} <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow" href={href('labs', lang, '#sprachcafe')}>{t.cafeLink} <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <h3 class="result__review">{t.reviewH3}</h3>

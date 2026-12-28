@@ -7,7 +7,7 @@ key: sprach-cafe-tipps
 
 A language café is not a lesson. There are no grades and no homework: people sit together and speak the language they are learning. That is exactly what many learners are missing when they keep up in class and still stay silent in everyday life.
 
-Exzellent's Sprach Café is free and runs from 17:00 to 19:00, in Berlin at Café Madame and in Cottbus at Cosmix. Dates and everything else are on the [Sprach Café site](https://sprachcafe.exzellent.co).
+Sprach Café is free and runs from 17:00 to 19:00, in Berlin at Café Madame and in Cottbus at Cosmix. You can find out about the next meetup [under Dates](../../dates/).
 
 These six tips help on a first visit. They work for any language café.
 

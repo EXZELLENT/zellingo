@@ -1,4 +1,4 @@
 {
-  "_note": "Site-wide settings. web3formsKey: paste the real Web3Forms access key here. Forms read only this field. While it is empty or still says PLACEHOLDER, both forms (wish form on the Labs page, contact form) do not send anything and tell the visitor so.",
-  "web3formsKey": "WEB3FORMS_ACCESS_KEY_PLACEHOLDER"
+  "_note": "Site-wide settings. formsApi: the server that receives the enquiry form (POST /api/contact, source zellingo-enquiry). It only accepts the form from the Zellingo addresses listed in the server's shared/middleware/formOrigins.js.",
+  "formsApi": "https://exzellent-backend-1.onrender.com"
 }

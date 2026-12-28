@@ -51,6 +51,11 @@ if (root) {
     result.querySelectorAll<HTMLElement>('[data-stair]').forEach((s) => s.classList.toggle('is-you', s.dataset.stair === start));
     for (const [lv, tally] of perLevel) result.querySelector<HTMLElement>(`[data-level-score="${lv}"]`)!.textContent = `${tally.right} / ${tally.total}`;
     result.querySelector<HTMLElement>('[data-scoreline]')!.textContent = root.dataset.score!.replace('{n}', String(right)).replace('{total}', String(qs.length));
+    // The button to the enquiry form takes the level along; nothing is sent until the visitor sends it.
+    const ask = result.querySelector<HTMLAnchorElement>('[data-ask-level]')!;
+    const url = new URL(ask.href);
+    url.searchParams.set('level', start);
+    ask.href = url.href;
     form.hidden = true;
     result.hidden = false;
     result.querySelector<HTMLElement>('[data-outcome]:not([hidden]) h2')!.focus();

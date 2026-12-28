@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { copy, href, navPages, exzellent, type Lang, type Page } from '../i18n';
+import { copy, href, navPages, type Lang, type Page } from '../i18n';
 import logoMark from '../assets/zellingo-logo.webp';
-import emblem from '../assets/exzellent-emblem.png';
 interface Props { lang: Lang; page: Page; over?: boolean; otherHref: string }
 const { lang, page, over = false, otherHref } = Astro.props;
 const t = copy[lang];
@@ -20,14 +19,12 @@ const other: Lang = lang === 'de' ? 'en' : 'de';
       <ul>
         {navPages.map((p) => <li><a href={href(p, lang)} aria-current={page === p ? 'page' : undefined}>{t.nav[p]}</a></li>)}
       </ul>
-      {/* In the phone menu only: the wide bar shows both links at its right end. */}
+      {/* In the phone menu only: the wide bar shows it at its right end. */}
       <p class="site-nav__more">
-        <a class="to-exz" href={exzellent}><Image src={emblem} alt="" width={60} height={40} /><b>{t.nav.toExzellent}</b></a>
         <a class="lang-row" href={otherHref} hreflang={other} lang={other} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
       </p>
     </nav>
     <div class="site-header__side">
-      <a class="to-exz" href={exzellent} aria-label={t.nav.toExzellent} title={t.nav.toExzellent}><Image src={emblem} alt="" width={60} height={40} loading="eager" /><b aria-hidden="true">Exzellent</b></a>
       <a class="lang" href={otherHref} hreflang={other} lang={other} aria-label={t.nav.otherLabel}>{t.nav.other}</a>
       {/* Small screens: the button opens the list. Without scripts it stays hidden and the list is simply shown. */}
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>

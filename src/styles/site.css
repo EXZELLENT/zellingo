@@ -245,8 +245,6 @@ img, svg { max-width: 100%; }
 .on-accent .sheet__kind { color: var(--z-on-accent-soft); }
 .sheet__tag { font-size: var(--t-md); line-height: 1.45; max-width: 28rem; }
 .sheet__head .btn { margin-top: var(--s-2); }
-.sheet__url { font-size: var(--t-sm); color: var(--brand-muted); }
-.on-accent .sheet__url { color: var(--z-on-accent-soft); }
 .sheet__body { display: grid; gap: var(--s-5); align-content: start; min-width: 0; }
 .sheet--clock .clock { width: clamp(140px, 40vw, 230px); }
 @media (min-width: 860px) {
