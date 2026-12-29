@@ -37,7 +37,7 @@ const rooms = navPages.filter((p) => p !== 'labs');
             <p class="flat__kind">{l.kind[lang]}</p>
             <p class="flat__tag">{l.tagline[lang]}</p>
             <Facts facts={l.facts.filter((f) => f.home)} lang={lang} />
-            <a class="btn" href={l.url}>{t.visit} {l.name} <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn" href={href('labs', lang, `#${l.id}`)}>{t.visit} {l.name} <span class="arrow" aria-hidden="true">→</span></a>
           </div>
           <Scene name={labScene[l.visual]} />
         </article>

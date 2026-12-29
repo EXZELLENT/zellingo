@@ -24,11 +24,6 @@ jobs:
           grep -q 'href="/zellingo/en/privacy/' dist/en/index.html
           grep -q 'https://exzellentgruppe.de/impressum/' dist/index.html
           grep -q 'https://exzellentgruppe.de/en/legal-notice/' dist/en/index.html
-          grep -q 'Web3Forms' dist/datenschutz/index.html
-          grep -q 'Web3Forms' dist/en/privacy/index.html
-          ! grep -q 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER' dist/kontakt/index.html
-          ! grep -q 'name="access_key"' dist/kontakt/index.html
-          ! grep -q 'name="access_key"' dist/labore/index.html
           bad=$(grep -rhoE '(href|src)="[^"]+"' dist | grep -E '(href|src)="/' | grep -vE '(href|src)="/zellingo/' || true)
           if [ -n "$bad" ]; then echo "$bad"; exit 1; fi
           echo "$(find dist -name '*.html' | wc -l) pages built for github.io"
@@ -45,10 +40,9 @@ jobs:
           grep -q 'href="/en/privacy/' dist/en/index.html
           grep -q 'https://exzellentgruppe.de/impressum/' dist/index.html
           grep -q 'https://exzellentgruppe.de/en/legal-notice/' dist/en/index.html
-          grep -q 'Web3Forms' dist/datenschutz/index.html
-          grep -q 'Web3Forms' dist/en/privacy/index.html
-          ! grep -q 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER' dist/kontakt/index.html
-          ! grep -q 'name="access_key"' dist/kontakt/index.html
-          ! grep -q 'name="access_key"' dist/labore/index.html
-          ! grep -rlE '(href|src)="/zellingo/' dist
+          grep -q 'data-to="https://exzellent-backend-1.onrender.com/api/contact"' dist/kontakt/index.html
+          grep -q 'data-to="https://exzellent-backend-1.onrender.com/api/contact"' dist/en/contact/index.html
+          # Visitors stay on Zellingo: no page may lead to exzellent.co or one of its subdomains.
+          if grep -rnoE 'https?://([a-z0-9-]+\.)*exzellent\.co\b[^"]*' dist --include=*.html; then exit 1; fi
+          if grep -rlE '(href|src)="/zellingo/' dist; then exit 1; fi
           echo "$(find dist -name '*.html' | wc -l) pages built for zellingo.de"

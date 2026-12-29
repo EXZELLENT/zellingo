@@ -3,7 +3,7 @@ import data from './data/events.json';
 import labsData from './data/labs.json';
 
 interface RawEvent { lab: string; date: string; start: string; end: string; city: string; venue: string; address?: string; confirmed?: boolean }
-export interface LabEvent extends RawEvent { labName: string; signup: string; startsAt: Date; endsAt: Date }
+export interface LabEvent extends RawEvent { labName: string; startsAt: Date; endsAt: Date }
 
 /** The moment a Berlin wall-clock time stands for, in summer and winter time. */
 function berlin(date: string, time: string): Date {
@@ -20,10 +20,7 @@ function read(e: RawEvent): LabEvent {
   if (e.end <= e.start) fail('end must be after start');
   if (!e.city || !e.venue) fail('city or venue is missing');
   const lab = labsData.labs.find((l) => l.id === e.lab) ?? fail('unknown lab');
-  const signup = new URL(lab.signupUrl ?? lab.url);
-  // The Sprach Café form opens on the chosen day when the address carries ?date=.
-  if (lab.signupUrl) signup.searchParams.set('date', e.date);
-  return { ...e, labName: lab.name, signup: signup.href, startsAt: berlin(e.date, e.start), endsAt: berlin(e.date, e.end) };
+  return { ...e, labName: lab.name, startsAt: berlin(e.date, e.start), endsAt: berlin(e.date, e.end) };
 }
 
 export const upcoming = (now = new Date()): LabEvent[] =>

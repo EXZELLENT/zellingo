@@ -5,14 +5,14 @@
 import Letters from './Letters.astro';
 import Scene from './Scene.astro';
 import { copy, href, type Lang } from '../i18n';
-import labsData from '../data/labs.json';
+import { askHref } from '../ask';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang].home.chooser;
 const target = (to: string) => {
-  if (to === 'test') return { url: href('test', lang), out: false };
-  if (to === 'wish') return { url: href('labs', lang, '#wish'), out: false };
-  return { url: labsData.labs.find((l) => l.id === to)!.url, out: true };
+  if (to === 'test') return href('test', lang);
+  if (to === 'wish') return askHref(lang, 'wish');
+  return href('labs', lang, `#${to}`);
 };
 ---
 <section class="wrap section chooser" aria-labelledby="chooser-h" data-chooser>
@@ -22,9 +22,7 @@ const target = (to: string) => {
   </div>
   <div class="chooser__body" role="group" aria-label={t.legend}>
     <p class="chooser__idle" data-idle aria-hidden="true"><span><span class="chooser__hand">←</span> {t.idle}</span><Scene name="door" /></p>
-    {t.options.map((o, i) => {
-      const { url, out } = target(o.to);
-      return (
+    {t.options.map((o, i) => (
         <Fragment>
           <h3 class="chooser__say">
             <button type="button" aria-expanded="false" aria-controls={`door-${i}`} data-pick={i}>
@@ -34,11 +32,10 @@ const target = (to: string) => {
           </h3>
           <div class="chooser__door on-accent" id={`door-${i}`} data-door={i}>
             <p>{o.answer}</p>
-            <a class="btn" href={url}>{o.cta} <span class="arrow" aria-hidden="true">{out ? '↗' : '→'}</span></a>
+            <a class="btn" href={target(o.to)}>{o.cta} <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </Fragment>
-      );
-    })}
+    ))}
   </div>
 </section>
 <script>

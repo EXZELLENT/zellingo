@@ -249,3 +249,18 @@ html:not(.js) .game { display: none; }
   .game__articles { grid-area: articles; } .game__after { grid-area: after; } .game__stored { grid-area: stored; }
   .game { --word-size: clamp(5rem, 9.5vw, 9rem); }
 }
+
+/* ---------- the enquiry form: the wish for a call, and the thank-you ---------- */
+.contact__where > p:not(.contact__legal) { margin-block: 0 var(--s-3); }
+.ask-call { display: grid; gap: 6px; padding: var(--s-3); border: 2px solid var(--l-gold); border-radius: var(--radius-m); background: #fff; }
+.ask-call__tick { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: var(--t-md); cursor: pointer; }
+.ask-call__tick input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--l-violet); }
+.ask-call__tick input:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; }
+.ask-call small { color: var(--brand-muted); font-size: var(--t-sm); }
+.ask-call__fields { display: grid; gap: var(--s-4); margin-top: var(--s-3); }
+.ask-call__fields[hidden], .ask-done[hidden], .wish[hidden] { display: none; }
+.field__optional { font-weight: 400; color: var(--brand-muted); }
+.btn:disabled { opacity: .55; cursor: default; }
+.ask-done { display: grid; gap: var(--s-3); justify-items: start; }
+.ask-done:focus { outline: none; }
+.ask-done h3 { font-size: var(--t-lg); }

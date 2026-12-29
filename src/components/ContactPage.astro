@@ -1,61 +1,82 @@
 ---
-// Contact: one Web3Forms form. The access key comes from src/data/site.json. While it is empty
-// or still the placeholder, the form has no action and tells the visitor that nothing was sent.
+// Contact: the one enquiry form of the site, with a wish to be called back. src/ask.ts holds the topics
+// and the address it is sent to, src/scripts/form.ts sends it.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
-import { copy, href, legal, type Lang } from '../i18n';
-import { web3formsReady } from '../web3forms';
-import site from '../data/site.json';
-import labsData from '../data/labs.json';
+import { href, legal, type Lang } from '../i18n';
+import { askHref, formAddress, topics } from '../ask';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const f = copy[lang].form;
 const t = {
   de: {
-    title: 'Kontakt | Zellingo',
-    description: 'Schreib Zellingo: Fragen zu den Laboren, zu einer neuen Sprache oder zur Seite. Fragen zu Kursen und Terminen beantworten die Labore direkt.',
+    title: 'Kontakt und Rückruf | Zellingo',
+    description: 'Schreib Zellingo oder lass dich anrufen: Fragen zu Deutschkursen, zu deinem Niveau, zum Sprach Café oder zu einer neuen Sprache.',
     h1: 'Kontakt',
-    lede: 'Schreib uns. Manche Fragen sind im Labor selbst schneller beantwortet.',
-    whereH2: 'Wohin mit welcher Frage?',
+    lede: 'Schreib uns, oder lass dich anrufen. Beides landet beim selben Team.',
+    whereH2: 'Worum geht es?',
+    whereP: 'Such dir ein Thema aus, dann ist das Formular schon vorbereitet.',
     where: [
-      { q: 'Kurse, Einstufung, Anmeldung', a: 'direkt beim Sprachwerk', lab: 'sprachwerk' },
-      { q: 'Termine und Plätze im Sprach Café', a: 'direkt beim Sprach Café', lab: 'sprachcafe' },
-      { q: 'Eine Sprache, die noch fehlt', a: 'über das Wunschformular', lab: 'wish' },
-      { q: 'Alles andere', a: 'über das Formular auf dieser Seite', lab: '' },
+      { topic: 'sprachwerk', q: 'Ich möchte einen Deutschkurs.', a: 'Kurse und Anmeldung' },
+      { topic: 'level', q: 'Ich weiß nicht, welches Niveau ich habe.', a: 'Einstufung' },
+      { topic: 'sprachcafe', q: 'Ich möchte ins Sprach Café.', a: 'Termine und Plätze' },
+      { topic: 'wish', q: 'Mir fehlt eine Sprache.', a: 'Sprache wünschen' },
     ],
+    legalP: 'Zellingo gehört zur Exzellent Gruppe. Dort steht das Impressum.',
+    impressum: 'Impressum', privacy: 'Datenschutz',
     formH2: 'Nachricht an Zellingo',
     name: 'Dein Name', email: 'E-Mail', emailHint: 'Damit wir dir antworten können.',
-    topic: 'Worum geht es?', topics: ['Allgemeine Frage', 'Sprachwerk', 'Sprach Café', 'Diese Website'],
-    message: 'Deine Nachricht', send: 'Nachricht senden', subject: 'Zellingo: Nachricht über das Kontaktformular',
-    required: 'Alle Felder sind Pflichtfelder.',
-    legalP: 'Das Impressum der Exzellent Gruppe steht auf deren Seite. Der Datenschutz für diese Website steht hier und nennt Web3Forms als Empfänger der Formulare.',
-    impressum: 'Impressum', privacy: 'Datenschutz',
+    topic: 'Thema', message: 'Deine Nachricht', optional: '(freiwillig)',
+    call: 'Bitte ruft mich an.', callHint: 'Nur wenn du das ankreuzt, rufen wir an.',
+    phone: 'Telefonnummer', phoneHint: 'Mit Ländervorwahl, zum Beispiel +49.',
+    when: 'Wann passt es dir?',
+    times: { any: 'Egal, wann', morning: 'Vormittags (9 bis 12 Uhr)', afternoon: 'Nachmittags (12 bis 17 Uhr)', evening: 'Abends (17 bis 20 Uhr)' },
+    consent: 'Mit dem Häkchen bist du einverstanden, dass Zellingo (Exzellent Gruppe) dich unter dieser Nummer wegen deiner Anfrage anruft. Du kannst das jederzeit widerrufen.',
+    send: 'Abschicken', noscript: 'Das Formular braucht JavaScript.',
+    privacyP: 'Wir nutzen deine Angaben nur, um deine Anfrage zu bearbeiten. Mehr dazu:', privacyLink: 'Datenschutzhinweise',
+    say: {
+      sending: 'Wird gesendet …', fail: 'Das hat leider nicht geklappt. Dein Text steht noch hier: Bitte versuch es in ein paar Minuten noch einmal.',
+      many: 'Das waren viele Nachrichten in kurzer Zeit. Bitte versuch es später noch einmal.', check: 'Bitte prüf deine E-Mail-Adresse und deine Telefonnummer.',
+      'call-only': 'Bitte ruft mich an.', level: 'Mein Ergebnis im Einstufungstest: ungefähr {level}.', day: 'Ich möchte am {day} dabei sein.', locale: 'de-DE',
+    },
+    doneH3: 'Danke! Deine Nachricht ist angekommen.', doneP: 'Wir melden uns so bald wie möglich. Eine Bestätigung kommt per E-Mail; schau auch im Spam-Ordner nach.',
+    doneCall: 'Du hast dir einen Anruf gewünscht. Wir rufen dich unter deiner Nummer an.', another: 'Noch eine Nachricht schreiben',
   },
   en: {
-    title: 'Contact | Zellingo',
-    description: 'Write to Zellingo: questions about the labs, a new language or this site. The labs answer questions about courses and dates themselves.',
+    title: 'Contact and callback | Zellingo',
+    description: 'Write to Zellingo or ask for a call: questions about German courses, your level, Sprach Café or a new language.',
     h1: 'Contact',
-    lede: 'Write to us. Some questions are answered faster by the lab itself.',
-    whereH2: 'Which question goes where?',
+    lede: 'Write to us, or ask us to call you. Both reach the same team.',
+    whereH2: 'What is it about?',
+    whereP: 'Pick a topic and the form is ready for it.',
     where: [
-      { q: 'Courses, placement, enrolment', a: 'straight to Sprachwerk', lab: 'sprachwerk' },
-      { q: 'Dates and seats at Sprach Café', a: 'straight to Sprach Café', lab: 'sprachcafe' },
-      { q: 'A language that is still missing', a: 'through the wish form', lab: 'wish' },
-      { q: 'Everything else', a: 'through the form on this page', lab: '' },
+      { topic: 'sprachwerk', q: 'I would like a German course.', a: 'Courses and enrolment' },
+      { topic: 'level', q: 'I do not know my level.', a: 'Placement' },
+      { topic: 'sprachcafe', q: 'I would like to come to Sprach Café.', a: 'Dates and seats' },
+      { topic: 'wish', q: 'A language is missing.', a: 'Wish for a language' },
     ],
+    legalP: 'Zellingo is part of Exzellent Gruppe. The legal notice is on its site.',
+    impressum: 'Legal notice', privacy: 'Privacy',
     formH2: 'Message to Zellingo',
     name: 'Your name', email: 'Email', emailHint: 'So that we can reply to you.',
-    topic: 'What is it about?', topics: ['General question', 'Sprachwerk', 'Sprach Café', 'This website'],
-    message: 'Your message', send: 'Send message', subject: 'Zellingo: message from the contact form',
-    required: 'All fields are required.',
-    legalP: 'The legal notice of Exzellent Gruppe lives on its site. The privacy notice for this website is here and names Web3Forms as the recipient of the forms.',
-    impressum: 'Legal notice', privacy: 'Privacy',
+    topic: 'Topic', message: 'Your message', optional: '(optional)',
+    call: 'Please call me.', callHint: 'We only call if you tick this.',
+    phone: 'Phone number', phoneHint: 'With the country code, for example +49.',
+    when: 'When suits you?',
+    times: { any: 'Any time', morning: 'Mornings (9:00 to 12:00)', afternoon: 'Afternoons (12:00 to 17:00)', evening: 'Evenings (17:00 to 20:00)' },
+    consent: 'By ticking the box you agree that Zellingo (Exzellent Gruppe) may call you on this number about your enquiry. You can withdraw this at any time. Times are German time.',
+    send: 'Send', noscript: 'The form needs JavaScript.',
+    privacyP: 'We use what you enter only to handle your enquiry. More about that:', privacyLink: 'privacy notice',
+    say: {
+      sending: 'Sending…', fail: 'Sorry, that did not work. Your text is still here: please try again in a few minutes.',
+      many: 'Those were many messages in a short time. Please try again later.', check: 'Please check your email address and your phone number.',
+      'call-only': 'Please call me.', level: 'My placement test result: roughly {level}.', day: 'I would like to join on {day}.', locale: 'en-GB',
+    },
+    doneH3: 'Thank you! Your message has arrived.', doneP: 'We will get back to you as soon as possible. A confirmation is on its way by email; please check your spam folder too.',
+    doneCall: 'You asked for a call. We will ring you on your number.', another: 'Write another message',
   },
 }[lang];
-const keyReady = web3formsReady(site.web3formsKey);
 const law = legal(lang);
-const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wish'), out: false }
-  : lab ? { url: labsData.labs.find((l) => l.id === lab)!.url, out: true } : { url: '#contact-form', out: false };
+const say = Object.fromEntries(Object.entries(t.say).map(([k, v]) => [`data-${k}`, v]));
 ---
 <Base title={t.title} description={t.description} lang={lang} page="contact">
   <main id="main">
@@ -63,47 +84,65 @@ const target = (lab: string) => lab === 'wish' ? { url: href('labs', lang, '#wis
     <section class="wrap contact page-end">
       <div class="contact__where">
         <h2>{t.whereH2}</h2>
+        <p>{t.whereP}</p>
         <ul>
-          {t.where.map((w) => {
-            const { url, out } = target(w.lab);
-            return <li><a href={url}><b>{w.q}</b><span><span aria-hidden="true">{out ? '↗' : '→'}</span> {w.a}</span></a></li>;
-          })}
+          {t.where.map((w) => <li><a href={askHref(lang, w.topic as 'level')} data-topic={w.topic}><b>{w.q}</b><span><span aria-hidden="true">→</span> {w.a}</span></a></li>)}
         </ul>
         <p class="contact__legal">{t.legalP} <a href={law.impressum}>{t.impressum}</a> · <a href={law.privacy}>{t.privacy}</a></p>
       </div>
       <div class="contact__form" id="contact-form">
         <h2>{t.formH2}</h2>
-        <form class="wish" method="post" action={keyReady ? 'https://api.web3forms.com/submit' : undefined}
-          data-w3f data-ready={keyReady ? 'true' : 'false'} data-pending={f.pending} data-ok={f.ok} data-fail={f.fail}>
-          {keyReady && <input type="hidden" name="access_key" value={site.web3formsKey} />}
-          <input type="hidden" name="subject" value={t.subject} />
-          <input type="hidden" name="page_language" value={lang} />
-          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          {!keyReady && <p class="wish__status">{f.notReady}</p>}
-          <p class="wish__privacy">{t.required}</p>
-          <div class="field">
-            <label for="c-name">{t.name}</label>
-            <input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name" />
-          </div>
-          <div class="field">
-            <label for="c-email">{t.email}</label>
-            <input id="c-email" name="email" type="email" required autocomplete="email" aria-describedby="c-email-hint" />
-            <small id="c-email-hint">{t.emailHint}</small>
-          </div>
+        <form class="wish" method="post" data-ask data-to={formAddress} {...say}>
+          <input type="hidden" name="source" value="zellingo-enquiry" />
+          <input type="hidden" name="lang" value={lang} />
+          {/* A field people cannot see or reach: whoever fills it is a script. */}
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <noscript><p class="wish__status">{t.noscript}</p></noscript>
           <div class="field">
             <label for="c-topic">{t.topic}</label>
-            <select id="c-topic" name="topic" required>
-              {t.topics.map((o) => <option>{o}</option>)}
+            <select id="c-topic" name="service" required>
+              {topics.map((o) => <option value={o.team} data-key={o.key}>{o[lang]}</option>)}
             </select>
           </div>
           <div class="field">
-            <label for="c-message">{t.message}</label>
-            <textarea id="c-message" name="message" rows="6" required maxlength="4000"></textarea>
+            <label for="c-name">{t.name}</label>
+            <input id="c-name" name="name" type="text" required maxlength="100" autocomplete="name" />
           </div>
-          <button class="btn" type="submit">{t.send}</button>
-          <p class="wish__privacy">{f.privacy} <a href={law.privacy}>{f.privacyLink}</a></p>
+          <div class="field">
+            <label for="c-email">{t.email}</label>
+            <input id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="c-email-hint" />
+            <small id="c-email-hint">{t.emailHint}</small>
+          </div>
+          <div class="ask-call">
+            <label class="ask-call__tick"><input type="checkbox" data-call aria-describedby="c-call-hint" /> <b>{t.call}</b></label>
+            <small id="c-call-hint">{t.callHint}</small>
+            <div class="ask-call__fields" data-call-fields hidden>
+              <div class="field">
+                <label for="c-phone">{t.phone}</label>
+                <input id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" pattern="[+]?[0-9 \(\)\/\-]{6,}" title={t.phoneHint} aria-describedby="c-phone-hint" />
+                <small id="c-phone-hint">{t.phoneHint}</small>
+              </div>
+              <div class="field">
+                <label for="c-when">{t.when}</label>
+                <select id="c-when" name="callback">{Object.entries(t.times).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+              </div>
+              <p class="wish__privacy">{t.consent}</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-message">{t.message} <span class="field__optional" data-optional hidden>{t.optional}</span></label>
+            <textarea id="c-message" name="message" rows="5" required maxlength="4000"></textarea>
+          </div>
+          <button class="btn" type="submit" disabled>{t.send}</button>
+          <p class="wish__privacy">{t.privacyP} <a href={law.privacy}>{t.privacyLink}</a>.</p>
           <p class="wish__status" role="status" data-status></p>
         </form>
+        <div class="ask-done" data-ask-done tabindex="-1" hidden>
+          <h3>{t.doneH3}</h3>
+          <p>{t.doneP}</p>
+          <p data-done-call hidden>{t.doneCall}</p>
+          <button class="btn btn--quiet" type="button">{t.another}</button>
+        </div>
       </div>
     </section>
   </main>

@@ -1,41 +1,40 @@
 ---
 // Dates: built from src/data/events.json. Only confirmed dates are shown; without any, the page says so.
-// Sign-up stays on the lab's own site, so there is no form here.
+// Sign-up goes through the enquiry form, opened with the topic and the day.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
 import { href, type Lang } from '../i18n';
 import { upcoming } from '../events';
-import labsData from '../data/labs.json';
+import { askHref } from '../ask';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
   de: {
     title: 'Termine | Zellingo',
-    description: 'Die nächsten bestätigten Treffen der Zellingo-Labore mit Tag, Uhrzeit und Ort. Anmelden kannst du dich direkt beim Labor.',
+    description: 'Die nächsten bestätigten Treffen der Zellingo-Labore mit Tag, Uhrzeit und Ort. Deinen Platz fragst du direkt hier an.',
     h1: 'Termine',
     lede: 'Wann und wo du als Nächstes dabei sein kannst.',
     listH2: 'Die nächsten Treffen',
     emptyH2: 'Gerade steht hier kein Termin.',
     emptyP: 'Hier erscheinen nur bestätigte Treffen, mit Tag, Uhrzeit und Ort.',
     asideH2: 'So bist du dabei',
-    asideP: 'Die Treffen im Sprach Café sind kostenlos. Anmelden kannst du dich auf der Seite des Sprach Cafés.',
-    signup: 'Anmelden', signupFor: 'am', cafe: 'Zum Sprach Café', labs: 'Alle Labore ansehen', to: 'bis', clock: 'Uhr',
+    asideP: 'Die Treffen im Sprach Café sind kostenlos. Schreib uns, wann du kommen möchtest, oder lass dich anrufen.',
+    signup: 'Platz anfragen', signupFor: 'am', cafe: 'Termin anfragen', labs: 'Alle Labore ansehen', to: 'bis', clock: 'Uhr',
   },
   en: {
     title: 'Dates | Zellingo',
-    description: 'The next confirmed meetups of the Zellingo labs, with day, time and place. You sign up directly with the lab.',
+    description: 'The next confirmed meetups of the Zellingo labs, with day, time and place. You ask for your seat right here.',
     h1: 'Dates',
     lede: 'When and where you can join in next.',
     listH2: 'The next meetups',
     emptyH2: 'There is no date here right now.',
     emptyP: 'Only confirmed meetups appear here, with day, time and place.',
     asideH2: 'How to join',
-    asideP: 'Sprach Café meetups are free. You sign up on the Sprach Café site.',
-    signup: 'Sign up', signupFor: 'on', cafe: 'Go to Sprach Café', labs: 'See all labs', to: 'to', clock: '',
+    asideP: 'Sprach Café meetups are free. Tell us when you would like to come, or ask us to call you.',
+    signup: 'Ask for a seat', signupFor: 'on', cafe: 'Ask for a date', labs: 'See all labs', to: 'to', clock: '',
   },
 }[lang];
 const events = upcoming();
-const cafe = labsData.labs.find((l) => l.id === 'sprachcafe')!;
 const locale = lang === 'de' ? 'de-DE' : 'en-GB';
 const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { timeZone: 'Europe/Berlin', ...o }).format(d);
 ---
@@ -60,7 +59,7 @@ const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(
                     <p>{e.start} {t.to} {e.end} {t.clock}</p>
                     <p>{e.venue}{e.address && `, ${e.address}`}</p>
                   </div>
-                  <a class="btn" href={e.signup} aria-label={`${t.signup}: ${e.labName} ${e.city}, ${t.signupFor} ${fmt(e.startsAt, { day: 'numeric', month: 'long' })}`}>{t.signup} <span class="arrow" aria-hidden="true">↗</span></a>
+                  <a class="btn" href={askHref(lang, e.lab as 'sprachcafe', { date: e.date })} aria-label={`${t.signup}: ${e.labName} ${e.city}, ${t.signupFor} ${fmt(e.startsAt, { day: 'numeric', month: 'long' })}`}>{t.signup} <span class="arrow" aria-hidden="true">→</span></a>
                 </li>
               ))}
             </ul>
@@ -75,7 +74,7 @@ const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(
         <h2>{t.asideH2}</h2>
         <p>{t.asideP}</p>
         <p class="dates__links">
-          <a class="btn" href={cafe.url}>{t.cafe} <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href={askHref(lang, 'sprachcafe')}>{t.cafe} <span class="arrow" aria-hidden="true">→</span></a>
           <a class="link-arrow" href={href('labs', lang)}>{t.labs} <span aria-hidden="true">→</span></a>
         </p>
       </div>

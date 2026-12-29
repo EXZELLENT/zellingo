@@ -7,7 +7,7 @@ key: sprach-cafe-tipps
 
 Ein Sprachcafé ist kein Unterricht. Es gibt keine Noten und keine Hausaufgaben: Menschen sitzen zusammen und sprechen die Sprache, die sie lernen. Genau das fehlt vielen, die im Kurs gut mitkommen und im Alltag trotzdem stumm bleiben.
 
-Das Sprach Café von Exzellent ist kostenlos und läuft von 17 bis 19 Uhr, in Berlin im Café Madame und in Cottbus im Cosmix. Die Termine und alles Weitere stehen auf der [Seite des Sprach Cafés](https://sprachcafe.exzellent.co).
+Das Sprach Café ist kostenlos und läuft von 17 bis 19 Uhr, in Berlin im Café Madame und in Cottbus im Cosmix. Wann das nächste Treffen ist, erfährst du [unter Termine](../../termine/).
 
 Diese sechs Tipps helfen dir beim ersten Besuch. Sie gelten für jedes Sprachcafé.
 

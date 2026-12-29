@@ -3,15 +3,14 @@
 // The streak is kept in this browser only (localStorage). Without scripts the word list is still readable.
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
-import { href, postHref, type Lang } from '../i18n';
+import { asset, href, postHref, type Lang } from '../i18n';
 import data from '../data/nouns.json';
-import labsData from '../data/labs.json';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = {
   de: {
     title: 'Spielen: der, die oder das? | Zellingo',
-    description: 'Ein kleines deutsches Wortspiel zum Ausprobieren: der, die oder das? Mit Serienzähler im Browser und einem Link zu den Spielen im Sprachwerk.',
+    description: 'Ein kleines deutsches Wortspiel zum Ausprobieren: der, die oder das? Mit Serienzähler im Browser und einem Übungsgespräch auf Deutsch.',
     h1: 'Spielen',
     lede: 'Eine Kostprobe: Welcher Artikel gehört zum Wort? Jede richtige Antwort verlängert deine Serie.',
     gameLabel: 'Wortspiel: der, die oder das?', ask: 'Der, die oder das?', articles: 'Artikel wählen',
@@ -26,14 +25,14 @@ const t = {
     noscript: 'Das Spiel braucht JavaScript. Die Wörter mit ihren Artikeln findest du unten in der Liste.',
     listH2: 'Alle Wörter dieser Kostprobe', listP: (n: number) => `${n} Wörter, nach Artikel geordnet.`,
     moreH2: 'Lust auf mehr?',
-    moreP: 'Das war nur ein Vorgeschmack. Weitere Spiele findest du im Sprachwerk.',
-    moreLink: 'Zu den Spielen im Sprachwerk',
+    moreP: 'Dann sprich: Astra, eine virtuelle Tutorin, stellt dir drei Fragen für einen Job im Hotel. Kostenlos.',
+    moreLink: 'Vorstellungsgespräch üben',
     rulesP: 'Warum „die Zeitung“, aber „das Mädchen“? Drei Regeln helfen fast immer.',
     rulesLink: 'Zum Journal-Beitrag',
   },
   en: {
     title: 'Play: der, die or das? | Zellingo',
-    description: 'A small German word game to try: der, die or das? With a streak counter in your browser and a link to the games at Sprachwerk.',
+    description: 'A small German word game to try: der, die or das? With a streak counter in your browser and a practice interview in German.',
     h1: 'Play',
     lede: 'A taster: which article goes with the word? Every right answer makes your streak longer.',
     gameLabel: 'Word game: der, die or das?', ask: 'Der, die or das?', articles: 'Choose the article',
@@ -48,13 +47,12 @@ const t = {
     noscript: 'The game needs JavaScript. You will find the words with their articles in the list below.',
     listH2: 'Every word in this taster', listP: (n: number) => `${n} words, sorted by article.`,
     moreH2: 'Want more?',
-    moreP: 'This was only a taste. You will find more games at Sprachwerk.',
-    moreLink: 'Go to the Sprachwerk games',
+    moreP: 'Then speak: Astra, a virtual tutor, asks you three questions for a hotel job. Free of charge.',
+    moreLink: 'Practise a job interview',
     rulesP: 'Why “die Zeitung” but “das Mädchen”? Three rules help almost every time.',
     rulesLink: 'Read the journal post',
   },
 }[lang];
-const werk = labsData.labs.find((l) => l.id === 'sprachwerk')!;
 const articles = ['der', 'die', 'das'] as const;
 const first = data.nouns[0];
 const postSlug = { de: 'der-die-das-drei-regeln', en: 'der-die-das-three-rules' }[lang];
@@ -94,7 +92,7 @@ const postSlug = { de: 'der-die-das-drei-regeln', en: 'der-die-das-three-rules' 
       <div>
         <h2>{t.moreH2}</h2>
         <p>{t.moreP}</p>
-        <a class="btn" href={werk.gamesUrl}>{t.moreLink} <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href={asset('exzi-live/')}>{t.moreLink} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div>
         <p>{t.rulesP}</p>
